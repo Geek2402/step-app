@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
 
+import { paths } from '@/paths'
+
 const TYPE_SPEED = 55
 const DELETE_SPEED = 30
 const HOLD_MS = 1600
@@ -146,7 +148,7 @@ export default function LandingHero() {
 
         <div style={{ display: 'flex', gap: '16px', marginTop: '8px' }}>
           <Link
-            href="/signup"
+            href={paths.auth.signup}
             style={{
               background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
               color: '#0a0b0f',
@@ -159,7 +161,8 @@ export default function LandingHero() {
           >
             {t.cta1}
           </Link>
-          <button
+          <Link
+            href={paths.dashboard.docs}
             style={{
               border: '1px solid oklch(32% 0.01 264)',
               color: 'oklch(90% 0.01 264)',
@@ -168,10 +171,11 @@ export default function LandingHero() {
               fontSize: '16px',
               background: 'transparent',
               cursor: 'pointer',
+              textDecoration: 'none',
             }}
           >
             {t.cta2}
-          </button>
+          </Link>
         </div>
       </div>
 
