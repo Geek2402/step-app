@@ -6,6 +6,8 @@ import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
 import LangToggle from '@/components/ui/lang-toggle'
 
+import { paths } from '@/paths'
+
 export default function LandingNav() {
   const { lang } = useLanguage()
   const t = DICT[lang].landing
@@ -23,7 +25,8 @@ export default function LandingNav() {
         boxSizing: 'border-box',
       }}
     >
-      <div
+      <Link
+        href={paths.root}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -31,28 +34,32 @@ export default function LandingNav() {
           fontWeight: 700,
           fontSize: '21px',
           color: 'oklch(97% 0.01 264)',
+          textDecoration: 'none',
         }}
       >
         <Image src="/image/logo/icon.svg" alt="" width={26} height={26} priority />
         Step
-      </div>
+      </Link>
 
       <div style={{ display: 'flex', gap: '40px', fontSize: '15px', color: 'oklch(70% 0.02 264)' }}>
-        <span style={{ cursor: 'pointer' }}>{t.navProduct}</span>
-        <span style={{ cursor: 'pointer' }}>{t.navDocs}</span>
-        <span style={{ cursor: 'pointer' }}>{t.navPricing}</span>
+        <Link href={paths.dashboard.docs} style={{ color: 'inherit', textDecoration: 'none', cursor: 'pointer' }}>
+          {t.navDocs}
+        </Link>
+        <Link href={paths.pricing} style={{ color: 'inherit', textDecoration: 'none', cursor: 'pointer' }}>
+          {t.navPricing}
+        </Link>
       </div>
 
       <div style={{ display: 'flex', gap: '16px', alignItems: 'center', fontSize: '15px', flexShrink: 0 }}>
         <LangToggle size="md" />
         <Link
-          href="/login"
+          href={paths.auth.login}
           style={{ color: 'oklch(88% 0.01 264)', whiteSpace: 'nowrap', flexShrink: 0, textDecoration: 'none' }}
         >
           {t.navLogin}
         </Link>
         <Link
-          href="/signup"
+          href={paths.auth.signup}
           style={{
             background: 'oklch(97% 0.01 264)',
             color: '#0a0b0f',

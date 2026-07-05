@@ -7,6 +7,8 @@ import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
 import LangToggle from '@/components/ui/lang-toggle'
 
+import { paths } from '@/paths'
+
 const navDefs = [
   { key: '/dashboard', icon: '◧', labelKey: 'navOverview' },
   { key: '/dashboard/apps', icon: '▦', labelKey: 'navApps' },
@@ -37,7 +39,8 @@ export default function DashboardSidebar() {
     >
       {/* Logo + Lang */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 8px' }}>
-        <div
+        <Link
+          href={paths.root}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -45,11 +48,12 @@ export default function DashboardSidebar() {
             fontWeight: 700,
             fontSize: '19px',
             color: 'oklch(97% 0.01 264)',
+            textDecoration: 'none',
           }}
         >
           <Image src="/image/logo/icon.svg" alt="" width={24} height={24} priority />
           Step
-        </div>
+        </Link>
         <LangToggle size="sm" />
       </div>
 

@@ -1,12 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
 import LangToggle from '@/components/ui/lang-toggle'
 import OtpInputs from './otp-inputs'
+
+import { paths } from '@/paths'
 
 type AuthStep = 'login' | 'signup' | 'otp' | 'done'
 
@@ -110,7 +113,8 @@ export default function AuthCard({ initialStep = 'login' }: AuthCardProps) {
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ width: '78px' }} />
-          <div
+          <Link
+            href={paths.root}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -119,11 +123,12 @@ export default function AuthCard({ initialStep = 'login' }: AuthCardProps) {
               fontWeight: 700,
               fontSize: '22px',
               color: 'oklch(97% 0.01 264)',
+              textDecoration: 'none',
             }}
           >
             <Image src="/image/logo/icon.svg" alt="" width={26} height={26} priority />
             Step
-          </div>
+          </Link>
           <div style={{ width: '78px', display: 'flex', justifyContent: 'flex-end' }}>
             <LangToggle size="sm" />
           </div>

@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
 
+import { paths } from '@/paths'
+
 const navDefs = [
   { key: '/admin', icon: '◧', labelKey: 'navOverview' },
   { key: '/admin/users', icon: '◍', labelKey: 'navUsers' },
@@ -36,7 +38,8 @@ export default function AdminSidebar() {
     >
       {/* Logo */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 8px' }}>
-        <div
+        <Link
+          href={paths.root}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -44,6 +47,7 @@ export default function AdminSidebar() {
             fontWeight: 700,
             fontSize: '19px',
             color: 'oklch(97% 0.01 264)',
+            textDecoration: 'none',
           }}
         >
           <Image src="/image/logo/icon.svg" alt="" width={24} height={24} priority />
@@ -61,7 +65,7 @@ export default function AdminSidebar() {
           >
             ADMIN
           </span>
-        </div>
+        </Link>
       </div>
 
       {/* Lang toggle */}
