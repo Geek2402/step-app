@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
@@ -45,14 +46,7 @@ export default function AdminSidebar() {
             color: 'oklch(97% 0.01 264)',
           }}
         >
-          <div
-            style={{
-              width: '24px',
-              height: '24px',
-              borderRadius: '6px',
-              background: 'linear-gradient(135deg, oklch(70% 0.18 275), oklch(70% 0.15 320))',
-            }}
-          />
+          <Image src="/image/logo/icon.svg" alt="" width={24} height={24} priority />
           Step{' '}
           <span
             style={{

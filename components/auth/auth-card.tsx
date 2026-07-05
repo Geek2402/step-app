@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
@@ -120,14 +121,7 @@ export default function AuthCard({ initialStep = 'login' }: AuthCardProps) {
               color: 'oklch(97% 0.01 264)',
             }}
           >
-            <div
-              style={{
-                width: '26px',
-                height: '26px',
-                borderRadius: '7px',
-                background: 'linear-gradient(135deg, oklch(70% 0.18 275), oklch(70% 0.15 320))',
-              }}
-            />
+            <Image src="/image/logo/icon.svg" alt="" width={26} height={26} priority />
             Step
           </div>
           <div style={{ width: '78px', display: 'flex', justifyContent: 'flex-end' }}>
