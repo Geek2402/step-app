@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
@@ -11,8 +11,8 @@ import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import { verifyOtpRequestSchema, type VerifyOtpRequestValues, type ApiErrorMessage } from '@/types/auth'
 import AuthShell from '@/components/auth/auth-shell'
+import OtpInputs from '@/components/auth/otp-iputs'
 import {
-  inputStyle,
   ctaStyle,
   labelStyle,
   errorTextStyle,
@@ -35,6 +35,7 @@ export default function VerifyOtpForm() {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<VerifyOtpRequestValues>({
@@ -71,13 +72,15 @@ export default function VerifyOtpForm() {
         <input type="hidden" {...register('email')} />
 
         <label style={labelStyle}>{t.otpCode}</label>
-        <input
-          type="text"
-          inputMode="numeric"
-          maxLength={6}
-          placeholder="123456"
-          style={{ ...inputStyle, fontFamily: 'var(--font-jetbrains-mono)', letterSpacing: '0.3em', textAlign: 'center' }}
-          {...register('code')}
+        <Controller
+          name="code"
+          control={control}
+          render={({ field }) => (
+            <OtpInputs
+              digits={Array.from({ length: 6 }, (_, i) => field.value?.[i] ?? '')}
+              onChange={(digits) => field.onChange(digits.join(''))}
+            />
+          )}
         />
         {errors.code && <div style={errorTextStyle}>{t.errors.otpLength}</div>}
 
