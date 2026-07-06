@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import LangToggle from '@/components/ui/lang-toggle'
 
 import { paths } from '@/paths'

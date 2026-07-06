@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import LandingNav from './landing-nav'
 import LandingFooter from './landing-footer'

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { DEV_APPS } from '@/lib/mock-data'
 import type { AppData } from '@/lib/types'
 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { randHex } from '@/lib/mock-data'
 
 interface GeneratedTokens {

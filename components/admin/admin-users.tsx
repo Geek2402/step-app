@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { DEV_USERS } from '@/lib/mock-data'
 import type { UserData } from '@/lib/types'
 

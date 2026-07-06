@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 
 export default function LandingHowItWorks() {
   const { lang } = useLanguage()

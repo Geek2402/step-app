@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import CodeBlock from '@/components/ui/code-block'
 
 export default function DashboardDocs() {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { DEV_USERS, getUserStatusColor } from '@/lib/mock-data'
 
 export default function DashboardUsers() {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { DEV_APPS, CHART_DATA_DEV, getAppStatusColor } from '@/lib/mock-data'
 import StatCard from '@/components/ui/stat-card'
 import BarChart from '@/components/ui/bar-chart'

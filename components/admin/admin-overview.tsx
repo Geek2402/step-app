@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/app/providers'
-import { DICT } from '@/lib/dictionaries'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { CHART_DATA_ADMIN } from '@/lib/mock-data'
 import StatCard from '@/components/ui/stat-card'
 import BarChart from '@/components/ui/bar-chart'
