@@ -12,6 +12,7 @@ import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import { resetPasswordRequestSchema, type ApiErrorMessage } from '@/types/auth'
 import AuthShell from '@/components/auth/auth-shell'
+import PasswordInput from '@/components/auth/password-input'
 import {
   inputStyle,
   ctaStyle,
@@ -83,11 +84,21 @@ export default function ResetPasswordForm() {
         <input type="hidden" {...register('token')} />
 
         <label style={labelStyle}>{t.newPassword}</label>
-        <input type="password" placeholder="••••••••" style={inputStyle} {...register('new_password')} />
+        <PasswordInput
+          placeholder="••••••••"
+          showLabel={t.showPassword}
+          hideLabel={t.hidePassword}
+          {...register('new_password')}
+        />
         {errors.new_password && <div style={errorTextStyle}>{t.errors.passwordMin}</div>}
 
         <label style={{ ...labelStyle, marginTop: '16px' }}>{t.confirmPassword}</label>
-        <input type="password" placeholder="••••••••" style={inputStyle} {...register('confirm_password')} />
+        <PasswordInput
+          placeholder="••••••••"
+          showLabel={t.showPassword}
+          hideLabel={t.hidePassword}
+          {...register('confirm_password')}
+        />
         {errors.confirm_password && <div style={errorTextStyle}>{t.errors.passwordMismatch}</div>}
 
         <button type="submit" style={{ ...ctaStyle, marginTop: '20px' }} disabled={isSubmitting}>

@@ -11,6 +11,7 @@ import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import { loginRequestSchema, type LoginRequestValues, type ApiErrorMessage } from '@/types/auth'
 import AuthShell from '@/components/auth/auth-shell'
+import PasswordInput from '@/components/auth/password-input'
 import {
   inputStyle,
   ctaStyle,
@@ -72,7 +73,12 @@ export default function SignInForm() {
         {errors.email && <div style={errorTextStyle}>{t.errors.invalidEmail}</div>}
 
         <label style={{ ...labelStyle, marginTop: '20px' }}>{t.password}</label>
-        <input type="password" placeholder="••••••••" style={inputStyle} {...register('password')} />
+        <PasswordInput
+          placeholder="••••••••"
+          showLabel={t.showPassword}
+          hideLabel={t.hidePassword}
+          {...register('password')}
+        />
         {errors.password && <div style={errorTextStyle}>{t.errors.required}</div>}
 
         <div style={{ textAlign: 'right', marginTop: '10px', marginBottom: '20px' }}>

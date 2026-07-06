@@ -12,6 +12,7 @@ import { userClient } from '@/lib/user/client'
 import { userCreateSchema, type UserCreateValues } from '@/types/user'
 import type { ApiErrorMessage } from '@/types/auth'
 import AuthShell from '@/components/auth/auth-shell'
+import PasswordInput from '@/components/auth/password-input'
 import {
   inputStyle,
   ctaStyle,
@@ -77,7 +78,12 @@ export default function SignUpForm() {
         {errors.email && <div style={errorTextStyle}>{t.errors.invalidEmail}</div>}
 
         <label style={{ ...labelStyle, marginTop: '16px' }}>{t.password}</label>
-        <input type="password" placeholder="••••••••" style={inputStyle} {...register('password')} />
+        <PasswordInput
+          placeholder="••••••••"
+          showLabel={t.showPassword}
+          hideLabel={t.hidePassword}
+          {...register('password')}
+        />
         {errors.password && <div style={errorTextStyle}>{t.errors.passwordMin}</div>}
 
         <button type="submit" style={{ ...ctaStyle, marginTop: '20px' }} disabled={isSubmitting}>
