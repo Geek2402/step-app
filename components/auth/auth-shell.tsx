@@ -27,7 +27,7 @@ export default function AuthShell({ children }: AuthShellProps) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#0a0b0f',
+        background: 'var(--step-bg-base)',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -66,7 +66,7 @@ export default function AuthShell({ children }: AuthShellProps) {
               justifyContent: 'center',
               fontWeight: 700,
               fontSize: '22px',
-              color: 'oklch(97% 0.01 264)',
+              color: 'var(--step-text-primary-strong)',
               textDecoration: 'none',
             }}
           >
@@ -80,8 +80,8 @@ export default function AuthShell({ children }: AuthShellProps) {
 
         <div
           style={{
-            background: 'linear-gradient(180deg, #0e0f16, #0a0b10)',
-            border: '1px solid oklch(26% 0.01 264)',
+            background: 'var(--step-bg-card)',
+            border: '1px solid var(--step-border-default)',
             borderRadius: '18px',
             padding: '40px',
             boxShadow: '0 30px 80px rgba(0,0,0,0.5)',
@@ -90,7 +90,7 @@ export default function AuthShell({ children }: AuthShellProps) {
           {children}
         </div>
 
-        <div style={{ textAlign: 'center', fontSize: '13px', color: 'oklch(45% 0.02 264)' }}>{t.terms}</div>
+        <div style={{ textAlign: 'center', fontSize: '13px', color: 'var(--step-text-faint)' }}>{t.terms}</div>
       </div>
     </div>
   )

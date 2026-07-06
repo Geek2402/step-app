@@ -1,10 +1,10 @@
-/** Styles partagés par les formulaires `/auth/*`, alignés sur le design system Step. */
+/** Styles partagés par les formulaires `/auth/*`, alignés sur le design system Step (`DESIGN_SYSTEM.md`). */
 
 export const inputStyle: React.CSSProperties = {
   width: '100%',
   boxSizing: 'border-box',
-  background: '#0a0b0f',
-  border: '1px solid oklch(30% 0.01 264)',
+  background: 'var(--step-bg-input)',
+  border: '1px solid var(--step-border-strong)',
   borderRadius: '10px',
   padding: '14px 16px',
   color: 'oklch(94% 0.01 264)',
@@ -16,7 +16,7 @@ export const inputStyle: React.CSSProperties = {
 export const ctaStyle: React.CSSProperties = {
   cursor: 'pointer',
   textAlign: 'center',
-  background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
+  background: 'var(--step-gradient-primary)',
   color: '#0a0b0f',
   padding: '14px',
   borderRadius: '10px',
@@ -28,35 +28,34 @@ export const ctaStyle: React.CSSProperties = {
 
 export const labelStyle: React.CSSProperties = {
   fontSize: '13px',
-  color: 'oklch(70% 0.02 264)',
+  color: 'var(--step-text-secondary)',
   display: 'block',
   marginBottom: '8px',
 }
 
 export const errorTextStyle: React.CSSProperties = {
   fontSize: '13px',
-  color: 'oklch(65% 0.18 30)',
+  color: 'var(--step-status-error)',
   marginTop: '6px',
   marginBottom: '0',
 }
 
 export const apiErrorStyle: React.CSSProperties = {
   fontSize: '13px',
-  color: 'oklch(65% 0.18 30)',
+  color: 'var(--step-status-error)',
   marginBottom: '20px',
-  fontFamily: 'var(--font-jetbrains-mono)',
 }
 
 export const titleStyle: React.CSSProperties = {
   fontSize: '22px',
   fontWeight: 700,
-  color: 'oklch(96% 0.01 264)',
+  color: 'var(--step-text-primary)',
   marginBottom: '6px',
 }
 
 export const subtitleStyle: React.CSSProperties = {
   fontSize: '14px',
-  color: 'oklch(60% 0.02 264)',
+  color: 'var(--step-text-tertiary)',
   marginBottom: '28px',
 }
 
@@ -64,11 +63,11 @@ export const footNoteStyle: React.CSSProperties = {
   textAlign: 'center',
   marginTop: '22px',
   fontSize: '14px',
-  color: 'oklch(60% 0.02 264)',
+  color: 'var(--step-text-secondary)',
 }
 
 export const linkStyle: React.CSSProperties = {
-  color: 'oklch(78% 0.14 275)',
+  color: 'var(--step-accent-indigo)',
   fontWeight: 600,
   textDecoration: 'none',
 }
