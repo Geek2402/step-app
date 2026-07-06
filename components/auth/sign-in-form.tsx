@@ -30,6 +30,7 @@ export default function SignInForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const justCreated = searchParams.get('created') === '1'
+  const justReset = searchParams.get('reset') === '1'
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -61,6 +62,9 @@ export default function SignInForm() {
         {apiError && <div style={apiErrorStyle}>{apiError[lang]}</div>}
         {justCreated && !apiError && (
           <div style={{ ...apiErrorStyle, color: 'var(--step-status-success)' }}>{t.signUpSuccess}</div>
+        )}
+        {justReset && !apiError && (
+          <div style={{ ...apiErrorStyle, color: 'var(--step-status-success)' }}>{t.resetPasswordSuccess}</div>
         )}
 
         <label style={labelStyle}>{t.email}</label>
