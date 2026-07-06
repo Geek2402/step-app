@@ -1,0 +1,96 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useLanguage } from '@/app/providers'
+import { DICT } from '@/lib/dictionaries'
+import { paths } from '@/paths'
+import { authClient } from '@/lib/auth/client'
+import { verifyOtpRequestSchema, type VerifyOtpRequestValues, type ApiErrorMessage } from '@/types/auth'
+import AuthShell from '@/components/auth/auth-shell'
+import {
+  inputStyle,
+  ctaStyle,
+  labelStyle,
+  errorTextStyle,
+  apiErrorStyle,
+  titleStyle,
+  subtitleStyle,
+  footNoteStyle,
+  linkStyle,
+} from '@/components/auth/auth-styles'
+
+/** Formulaire de vérification OTP (étape 2/2) — email (lecture seule) + code à 6 chiffres. */
+export default function VerifyOtpForm() {
+  const { lang } = useLanguage()
+  const t = DICT[lang].auth
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const email = searchParams.get('email') ?? ''
+  const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<VerifyOtpRequestValues>({
+    resolver: zodResolver(verifyOtpRequestSchema),
+    defaultValues: { email, code: '' },
+  })
+
+  /** Vérifie le code puis redirige vers le dashboard développeur. */
+  const onSubmit = async (values: VerifyOtpRequestValues) => {
+    setApiError(null)
+    setIsSubmitting(true)
+    const { error } = await authClient.verifyOtp(values)
+    setIsSubmitting(false)
+    if (error) {
+      setApiError(error)
+      return
+    }
+    router.push(paths.dashboard.overview)
+  }
+
+  return (
+    <AuthShell>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div style={titleStyle}>{t.otpTitle}</div>
+        <div style={subtitleStyle}>
+          {t.otpSentTo}{' '}
+          <span style={{ color: 'var(--step-text-secondary)', fontFamily: 'var(--font-jetbrains-mono)' }}>
+            {email}
+          </span>
+        </div>
+
+        {apiError && <div style={apiErrorStyle}>{apiError[lang]}</div>}
+
+        <input type="hidden" {...register('email')} />
+
+        <label style={labelStyle}>{t.otpCode}</label>
+        <input
+          type="text"
+          inputMode="numeric"
+          maxLength={6}
+          placeholder="123456"
+          style={{ ...inputStyle, fontFamily: 'var(--font-jetbrains-mono)', letterSpacing: '0.3em', textAlign: 'center' }}
+          {...register('code')}
+        />
+        {errors.code && <div style={errorTextStyle}>{t.errors.otpLength}</div>}
+
+        <button type="submit" style={{ ...ctaStyle, marginTop: '20px' }} disabled={isSubmitting}>
+          {t.verify}
+        </button>
+
+        <div style={footNoteStyle}>
+          <Link href={paths.auth.signIn} style={linkStyle}>
+            {t.backToSignIn}
+          </Link>
+        </div>
+      </form>
+    </AuthShell>
+  )
+}
