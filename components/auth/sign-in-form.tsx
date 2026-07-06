@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLanguage } from '@/app/providers'
@@ -28,6 +28,8 @@ export default function SignInForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const justCreated = searchParams.get('created') === '1'
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -57,6 +59,9 @@ export default function SignInForm() {
         <div style={subtitleStyle}>{t.signInSubtitle}</div>
 
         {apiError && <div style={apiErrorStyle}>{apiError[lang]}</div>}
+        {justCreated && !apiError && (
+          <div style={{ ...apiErrorStyle, color: 'var(--step-status-success)' }}>{t.signUpSuccess}</div>
+        )}
 
         <label style={labelStyle}>{t.email}</label>
         <input type="email" placeholder="dev@acme.com" style={inputStyle} {...register('email')} />

@@ -57,6 +57,7 @@ export const DICT = {
       forgotPasswordTitle: 'Mot de passe oublié',
       forgotPasswordSubtitle: 'Recevez un lien de réinitialisation par email.',
       sendResetLink: 'Envoyer le lien →',
+      forgotPasswordSent: 'Lien envoyé. Vérifiez votre boîte mail.',
 
       resetPasswordTitle: 'Réinitialiser le mot de passe',
       resetPasswordSubtitle: 'Choisissez un nouveau mot de passe.',
@@ -319,6 +320,7 @@ export const DICT = {
       forgotPasswordTitle: 'Forgot password',
       forgotPasswordSubtitle: 'Get a reset link by email.',
       sendResetLink: 'Send link →',
+      forgotPasswordSent: 'Link sent. Check your inbox.',
 
       resetPasswordTitle: 'Reset password',
       resetPasswordSubtitle: 'Choose a new password.',
