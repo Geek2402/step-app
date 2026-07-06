@@ -57,7 +57,7 @@ export default function PricingPage() {
   ]
 
   return (
-    <div style={{ width: '100%', minHeight: '100vh', background: '#0a0b0f' }}>
+    <div style={{ width: '100%', minHeight: '100vh', background: 'var(--step-bg-base)' }}>
       <LandingNav />
 
       {/* Header */}
@@ -105,7 +105,7 @@ export default function PricingPage() {
             style={{
               fontSize: '42px',
               lineHeight: '1.2',
-              color: 'oklch(97% 0.01 264)',
+              color: 'var(--step-text-primary-strong)',
               margin: 0,
               fontWeight: 700,
               maxWidth: '720px',
@@ -118,7 +118,7 @@ export default function PricingPage() {
             style={{
               fontSize: '16px',
               lineHeight: '1.7',
-              color: 'oklch(65% 0.02 264)',
+              color: 'var(--step-text-tertiary)',
               maxWidth: '520px',
               margin: 0,
             }}
@@ -132,7 +132,7 @@ export default function PricingPage() {
               display: 'flex',
               alignItems: 'center',
               gap: '2px',
-              border: '1px solid oklch(30% 0.01 264)',
+              border: '1px solid var(--step-border-strong)',
               borderRadius: '100px',
               padding: '4px',
               marginTop: '8px',
@@ -147,8 +147,8 @@ export default function PricingPage() {
                 fontWeight: 600,
                 border: 'none',
                 cursor: 'pointer',
-                background: billing === 'monthly' ? 'oklch(65% 0.19 275)' : 'transparent',
-                color: billing === 'monthly' ? '#0b0c10' : 'oklch(70% 0.02 264)',
+                background: billing === 'monthly' ? 'var(--step-accent-indigo)' : 'transparent',
+                color: billing === 'monthly' ? 'var(--step-bg-alt)' : 'var(--step-text-secondary)',
               }}
             >
               {t.billingMonthly}
@@ -165,8 +165,8 @@ export default function PricingPage() {
                 fontWeight: 600,
                 border: 'none',
                 cursor: 'pointer',
-                background: billing === 'annual' ? 'oklch(65% 0.19 275)' : 'transparent',
-                color: billing === 'annual' ? '#0b0c10' : 'oklch(70% 0.02 264)',
+                background: billing === 'annual' ? 'var(--step-accent-indigo)' : 'transparent',
+                color: billing === 'annual' ? 'var(--step-bg-alt)' : 'var(--step-text-secondary)',
               }}
             >
               {t.billingAnnual}
@@ -177,7 +177,7 @@ export default function PricingPage() {
                   padding: '2px 7px',
                   borderRadius: '5px',
                   background: billing === 'annual' ? 'rgba(10,11,15,0.18)' : 'oklch(30% 0.1 145)',
-                  color: billing === 'annual' ? '#0b0c10' : 'oklch(85% 0.17 145)',
+                  color: billing === 'annual' ? 'var(--step-bg-alt)' : 'var(--step-status-success)',
                 }}
               >
                 {t.billingSave}
@@ -209,7 +209,7 @@ export default function PricingPage() {
               display: 'flex',
               flexDirection: 'column',
               background: plan.popular
-                ? 'linear-gradient(180deg, oklch(20% 0.05 275), #0e0f16 40%)'
+                ? 'linear-gradient(180deg, oklch(20% 0.05 275), var(--step-bg-card) 40%)'
                 : 'var(--step-bg-card)',
               border: plan.popular ? '1px solid oklch(50% 0.14 275)' : '1px solid var(--step-border-default)',
               borderRadius: '18px',
@@ -229,24 +229,24 @@ export default function PricingPage() {
                   padding: '5px 12px',
                   borderRadius: '100px',
                   background: 'var(--step-gradient-primary)',
-                  color: '#0a0b0f',
+                  color: 'var(--step-bg-base)',
                 }}
               >
                 {plan.badge}
               </div>
             )}
 
-            <div style={{ fontSize: '18px', fontWeight: 700, color: 'oklch(96% 0.01 264)' }}>{plan.name}</div>
-            <div style={{ fontSize: '14px', color: 'oklch(60% 0.02 264)', marginTop: '6px', minHeight: '38px' }}>
+            <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--step-text-primary)' }}>{plan.name}</div>
+            <div style={{ fontSize: '14px', color: 'var(--step-text-tertiary)', marginTop: '6px', minHeight: '38px' }}>
               {plan.desc}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', margin: '20px 0 24px' }}>
-              <span style={{ fontSize: '38px', fontWeight: 700, color: 'oklch(97% 0.01 264)', fontFamily: 'var(--font-jetbrains-mono)' }}>
+              <span style={{ fontSize: '38px', fontWeight: 700, color: 'var(--step-text-primary-strong)', fontFamily: 'var(--font-jetbrains-mono)' }}>
                 {plan.price === t.planEntPrice ? plan.price : `${t.currency}${plan.price}`}
               </span>
               {plan.priceSuffix && (
-                <span style={{ fontSize: '14px', color: 'oklch(55% 0.02 264)' }}>{plan.priceSuffix}</span>
+                <span style={{ fontSize: '14px', color: 'var(--step-text-tertiary)' }}>{plan.priceSuffix}</span>
               )}
             </div>
 
@@ -261,8 +261,8 @@ export default function PricingPage() {
                 textDecoration: 'none',
                 marginBottom: '28px',
                 background: plan.popular ? 'var(--step-gradient-primary)' : 'transparent',
-                color: plan.popular ? '#0a0b0f' : 'oklch(90% 0.01 264)',
-                border: plan.popular ? 'none' : '1px solid oklch(32% 0.01 264)',
+                color: plan.popular ? 'var(--step-bg-base)' : 'var(--step-text-primary)',
+                border: plan.popular ? 'none' : '1px solid var(--step-border-strong)',
               }}
             >
               {plan.cta}
@@ -272,7 +272,7 @@ export default function PricingPage() {
               style={{
                 fontSize: '11px',
                 letterSpacing: '0.08em',
-                color: 'oklch(45% 0.02 264)',
+                color: 'var(--step-text-faint)',
                 marginBottom: '14px',
               }}
             >
@@ -281,8 +281,8 @@ export default function PricingPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {plan.features.map((f) => (
-                <div key={f} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '14px', color: 'oklch(82% 0.01 264)' }}>
-                  <span style={{ color: 'oklch(70% 0.15 145)', flexShrink: 0, lineHeight: '1.5' }}>✓</span>
+                <div key={f} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '14px', color: 'var(--step-text-secondary)' }}>
+                  <span style={{ color: 'var(--step-status-success)', flexShrink: 0, lineHeight: '1.5' }}>✓</span>
                   <span>{f}</span>
                 </div>
               ))}
@@ -301,16 +301,16 @@ export default function PricingPage() {
           boxSizing: 'border-box',
         }}
       >
-        <h2 style={{ fontSize: '24px', fontWeight: 700, color: 'oklch(96% 0.01 264)', marginBottom: '28px', textAlign: 'center' }}>
+        <h2 style={{ fontSize: '24px', fontWeight: 700, color: 'var(--step-text-primary)', marginBottom: '28px', textAlign: 'center' }}>
           {t.faqTitle}
         </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--step-border-default)' }}>
           {faqs.map((faq) => (
             <div key={faq.q} style={{ background: 'var(--step-bg-card)', padding: '20px 24px' }}>
-              <div style={{ fontSize: '15px', fontWeight: 600, color: 'oklch(94% 0.01 264)', marginBottom: '6px' }}>
+              <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--step-text-primary)', marginBottom: '6px' }}>
                 {faq.q}
               </div>
-              <div style={{ fontSize: '14px', color: 'oklch(60% 0.02 264)', lineHeight: '1.6' }}>{faq.a}</div>
+              <div style={{ fontSize: '14px', color: 'var(--step-text-tertiary)', lineHeight: '1.6' }}>{faq.a}</div>
             </div>
           ))}
         </div>
@@ -339,13 +339,13 @@ export default function PricingPage() {
             gap: '20px',
           }}
         >
-          <div style={{ fontSize: '26px', fontWeight: 700, color: 'oklch(97% 0.01 264)' }}>{t.bottomTitle}</div>
-          <div style={{ fontSize: '15px', color: 'oklch(75% 0.02 264)' }}>{t.bottomBody}</div>
+          <div style={{ fontSize: '26px', fontWeight: 700, color: 'var(--step-text-primary-strong)' }}>{t.bottomTitle}</div>
+          <div style={{ fontSize: '15px', color: 'var(--step-text-secondary)' }}>{t.bottomBody}</div>
           <Link
             href={paths.auth.signUp}
             style={{
-              background: 'oklch(97% 0.01 264)',
-              color: '#0a0b0f',
+              background: 'var(--step-text-primary-strong)',
+              color: 'var(--step-bg-base)',
               padding: '14px 28px',
               borderRadius: '100px',
               fontWeight: 600,
