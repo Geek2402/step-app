@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { http, toApiError } from '@/lib/api/http'
 import type { ApiErrorMessage } from '@/types/auth'
 import {
@@ -27,6 +28,9 @@ class UserClient {
       const { data } = await http.post('/users', values)
       return { data: userSchema.parse(data) }
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+        return { error: { fr: 'Un compte existe déjà avec cet email.', en: 'An account already exists with this email.' } }
+      }
       return { error: toApiError(error) }
     }
   }
@@ -75,6 +79,9 @@ class UserClient {
       const { data } = await http.patch(`/users/${userId}`, values)
       return { data: userSchema.parse(data) }
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+        return { error: { fr: 'Un compte existe déjà avec cet email.', en: 'An account already exists with this email.' } }
+      }
       return { error: toApiError(error) }
     }
   }

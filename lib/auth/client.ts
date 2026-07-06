@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { http, toApiError, setAccessToken, clearAccessToken } from '@/lib/api/http'
 import type { ApiErrorMessage } from '@/types/auth'
 import {
@@ -42,6 +43,15 @@ class AuthClient {
       const { data } = await http.post('/users/auth/login', values)
       return { message: messageResponseSchema.parse(data).message }
     } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const status = error.response?.status
+        if (status === 401) {
+          return { error: { fr: 'Email ou mot de passe incorrect.', en: 'Incorrect email or password.' } }
+        }
+        if (status === 403) {
+          return { error: { fr: 'Ce compte est désactivé.', en: 'This account is disabled.' } }
+        }
+      }
       return { error: toApiError(error) }
     }
   }
@@ -58,6 +68,9 @@ class AuthClient {
       setAuthCookie()
       return { data: parsed }
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        return { error: { fr: 'Code invalide ou expiré.', en: 'Invalid or expired code.' } }
+      }
       return { error: toApiError(error) }
     }
   }
@@ -98,6 +111,11 @@ class AuthClient {
       const { data } = await http.post('/users/auth/reset-password', values)
       return { message: messageResponseSchema.parse(data).message }
     } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 400) {
+        return {
+          error: { fr: 'Lien de réinitialisation invalide ou expiré.', en: 'Invalid or expired reset link.' },
+        }
+      }
       return { error: toApiError(error) }
     }
   }
