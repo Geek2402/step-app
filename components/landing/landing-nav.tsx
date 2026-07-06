@@ -53,13 +53,13 @@ export default function LandingNav() {
       <div style={{ display: 'flex', gap: '16px', alignItems: 'center', fontSize: '15px', flexShrink: 0 }}>
         <LangToggle size="md" />
         <Link
-          href={paths.auth.login}
+          href={paths.auth.signIn}
           style={{ color: 'oklch(88% 0.01 264)', whiteSpace: 'nowrap', flexShrink: 0, textDecoration: 'none' }}
         >
           {t.navLogin}
         </Link>
         <Link
-          href={paths.auth.signup}
+          href={paths.auth.signUp}
           style={{
             background: 'oklch(97% 0.01 264)',
             color: '#0a0b0f',

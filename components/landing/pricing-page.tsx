@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries'
+import { paths } from '@/paths'
 import LandingNav from './landing-nav'
 import LandingFooter from './landing-footer'
 
@@ -23,7 +24,7 @@ export default function PricingPage() {
       cta: t.planFreeCta,
       features: t.planFreeFeatures,
       popular: false,
-      href: '/signup',
+      href: paths.auth.signUp,
     },
     {
       name: t.planProName,
@@ -34,7 +35,7 @@ export default function PricingPage() {
       features: t.planProFeatures,
       popular: true,
       badge: t.planProBadge,
-      href: '/signup',
+      href: paths.auth.signUp,
     },
     {
       name: t.planEntName,
@@ -44,7 +45,7 @@ export default function PricingPage() {
       cta: t.planEntCta,
       features: t.planEntFeatures,
       popular: false,
-      href: '/login',
+      href: paths.auth.signIn,
     },
   ]
 
@@ -341,7 +342,7 @@ export default function PricingPage() {
           <div style={{ fontSize: '26px', fontWeight: 700, color: 'oklch(97% 0.01 264)' }}>{t.bottomTitle}</div>
           <div style={{ fontSize: '15px', color: 'oklch(75% 0.02 264)' }}>{t.bottomBody}</div>
           <Link
-            href="/signup"
+            href={paths.auth.signUp}
             style={{
               background: 'oklch(97% 0.01 264)',
               color: '#0a0b0f',

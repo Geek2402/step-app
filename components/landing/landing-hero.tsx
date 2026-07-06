@@ -148,7 +148,7 @@ export default function LandingHero() {
 
         <div style={{ display: 'flex', gap: '16px', marginTop: '8px' }}>
           <Link
-            href={paths.auth.signup}
+            href={paths.auth.signUp}
             style={{
               background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
               color: '#0a0b0f',

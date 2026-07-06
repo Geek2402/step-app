@@ -3,9 +3,11 @@ export const paths = {
   pricing: '/pricing',
 
   auth: {
-    login: '/login',
-    signup: '/signup',
-    otp: '/otp',
+    signIn: '/auth/sign-in',
+    signUp: '/auth/sign-up',
+    verifyOtp: '/auth/verify-otp',
+    forgotPassword: '/auth/forgot-password',
+    resetPassword: '/auth/reset-password',
   },
 
   dashboard: {
