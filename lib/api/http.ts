@@ -62,4 +62,3 @@ export function toApiError(error: unknown): ApiErrorMessage {
   }
   return { fr: 'Une erreur inattendue est survenue.', en: 'An unexpected error occurred.' }
 }
-

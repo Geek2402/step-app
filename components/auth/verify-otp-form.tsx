@@ -13,6 +13,7 @@ import { verifyOtpRequestSchema, type VerifyOtpRequestValues, type ApiErrorMessa
 import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import OtpInputs from '@/components/auth/otp-iputs'
+import ButtonSpinner from '@/components/auth/button-spinner'
 import {
   ctaStyle,
   labelStyle,
@@ -86,8 +87,17 @@ export default function VerifyOtpForm() {
         />
         {errors.code && <div style={errorTextStyle}>{t.errors.otpLength}</div>}
 
-        <button type="submit" style={{ ...ctaStyle, marginTop: '20px' }} disabled={isSubmitting}>
-          {t.verify}
+        <button
+          type="submit"
+          style={{
+            ...ctaStyle,
+            marginTop: '20px',
+            opacity: isSubmitting ? 0.7 : 1,
+            cursor: isSubmitting ? 'not-allowed' : 'pointer',
+          }}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? <ButtonSpinner /> : t.verify}
         </button>
 
         <div style={footNoteStyle}>

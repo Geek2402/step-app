@@ -14,6 +14,7 @@ import { resetPasswordRequestSchema, type ApiErrorMessage } from '@/types/auth'
 import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import PasswordInput from '@/components/auth/password-input'
+import ButtonSpinner from '@/components/auth/button-spinner'
 import {
   inputStyle,
   ctaStyle,
@@ -103,8 +104,17 @@ export default function ResetPasswordForm() {
         />
         {errors.confirm_password && <div style={errorTextStyle}>{t.errors.passwordMismatch}</div>}
 
-        <button type="submit" style={{ ...ctaStyle, marginTop: '20px' }} disabled={isSubmitting}>
-          {t.resetPasswordCta}
+        <button
+          type="submit"
+          style={{
+            ...ctaStyle,
+            marginTop: '20px',
+            opacity: isSubmitting ? 0.7 : 1,
+            cursor: isSubmitting ? 'not-allowed' : 'pointer',
+          }}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? <ButtonSpinner /> : t.resetPasswordCta}
         </button>
 
         <div style={footNoteStyle}>

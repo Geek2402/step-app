@@ -13,6 +13,7 @@ import { loginRequestSchema, type LoginRequestValues, type ApiErrorMessage } fro
 import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import PasswordInput from '@/components/auth/password-input'
+import ButtonSpinner from '@/components/auth/button-spinner'
 import {
   inputStyle,
   ctaStyle,
@@ -89,8 +90,12 @@ export default function SignInForm() {
           </Link>
         </div>
 
-        <button type="submit" style={ctaStyle} disabled={isSubmitting}>
-          {t.signInCta}
+        <button
+          type="submit"
+          style={{ ...ctaStyle, opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? <ButtonSpinner /> : t.signInCta}
         </button>
 
         <div style={footNoteStyle}>

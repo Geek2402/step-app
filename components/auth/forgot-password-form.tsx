@@ -11,6 +11,7 @@ import { authClient } from '@/lib/auth/client'
 import { forgotPasswordRequestSchema, type ForgotPasswordRequestValues, type ApiErrorMessage } from '@/types/auth'
 import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
+import ButtonSpinner from '@/components/auth/button-spinner'
 import {
   inputStyle,
   ctaStyle,
@@ -64,8 +65,17 @@ export default function ForgotPasswordForm() {
         <input type="email" placeholder="dev@acme.com" style={inputStyle} {...register('email')} />
         {errors.email && <div style={errorTextStyle}>{t.errors.invalidEmail}</div>}
 
-        <button type="submit" style={{ ...ctaStyle, marginTop: '20px' }} disabled={isSubmitting}>
-          {t.sendResetLink}
+        <button
+          type="submit"
+          style={{
+            ...ctaStyle,
+            marginTop: '20px',
+            opacity: isSubmitting ? 0.7 : 1,
+            cursor: isSubmitting ? 'not-allowed' : 'pointer',
+          }}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? <ButtonSpinner /> : t.sendResetLink}
         </button>
 
         <div style={footNoteStyle}>
