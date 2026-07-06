@@ -9,6 +9,7 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import { forgotPasswordRequestSchema, type ForgotPasswordRequestValues, type ApiErrorMessage } from '@/types/auth'
+import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import {
   inputStyle,
@@ -26,6 +27,7 @@ import {
 export default function ForgotPasswordForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
+  usePageTitle(t.pageTitleForgotPassword)
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [sent, setSent] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)

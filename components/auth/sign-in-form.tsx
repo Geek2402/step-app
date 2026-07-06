@@ -10,6 +10,7 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import { loginRequestSchema, type LoginRequestValues, type ApiErrorMessage } from '@/types/auth'
+import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import PasswordInput from '@/components/auth/password-input'
 import {
@@ -28,6 +29,7 @@ import {
 export default function SignInForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
+  usePageTitle(t.pageTitleSignIn)
   const router = useRouter()
   const searchParams = useSearchParams()
   const justCreated = searchParams.get('created') === '1'

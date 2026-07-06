@@ -28,6 +28,12 @@ export const fr = {
     ] as string[],
   },
   auth: {
+    pageTitleSignIn: 'Connexion — Step',
+    pageTitleSignUp: 'Créer un compte — Step',
+    pageTitleVerifyOtp: 'Vérification OTP — Step',
+    pageTitleForgotPassword: 'Mot de passe oublié — Step',
+    pageTitleResetPassword: 'Réinitialiser le mot de passe — Step',
+
     signInTitle: 'Connexion',
     signInSubtitle: 'Connectez-vous avec votre email et votre mot de passe.',
     email: 'Email',
@@ -134,6 +140,7 @@ export const fr = {
     metricErrorRate: "Taux d'erreur",
   },
   pricing: {
+    pageTitle: 'Tarifs — Step',
     badge: 'Tarification',
     title: 'Des tarifs simples, qui grandissent avec vous',
     subtitle: "Commencez gratuitement. Passez à l'échelle quand vous en avez besoin. Aucune carte bancaire requise pour démarrer.",

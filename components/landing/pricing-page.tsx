@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
+import { usePageTitle } from '@/hooks/use-page-title'
 import LandingNav from './landing-nav'
 import LandingFooter from './landing-footer'
 
@@ -13,6 +14,7 @@ type Billing = 'monthly' | 'annual'
 export default function PricingPage() {
   const { lang } = useLanguage()
   const t = DICT[lang].pricing
+  usePageTitle(t.pageTitle)
   const [billing, setBilling] = useState<Billing>('monthly')
 
   const plans = [

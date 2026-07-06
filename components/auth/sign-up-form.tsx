@@ -11,6 +11,7 @@ import { paths } from '@/paths'
 import { userClient } from '@/lib/user/client'
 import { userCreateSchema, type UserCreateValues } from '@/types/user'
 import type { ApiErrorMessage } from '@/types/auth'
+import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import PasswordInput from '@/components/auth/password-input'
 import {
@@ -29,6 +30,7 @@ import {
 export default function SignUpForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
+  usePageTitle(t.pageTitleSignUp)
   const router = useRouter()
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)

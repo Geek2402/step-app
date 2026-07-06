@@ -28,6 +28,12 @@ export const en = {
     ] as string[],
   },
   auth: {
+    pageTitleSignIn: 'Log in — Step',
+    pageTitleSignUp: 'Create an account — Step',
+    pageTitleVerifyOtp: 'Verify OTP — Step',
+    pageTitleForgotPassword: 'Forgot password — Step',
+    pageTitleResetPassword: 'Reset password — Step',
+
     signInTitle: 'Log in',
     signInSubtitle: 'Log in with your email and password.',
     email: 'Email',
@@ -134,6 +140,7 @@ export const en = {
     metricErrorRate: 'Error rate',
   },
   pricing: {
+    pageTitle: 'Pricing — Step',
     badge: 'Pricing',
     title: 'Simple pricing that grows with you',
     subtitle: 'Start for free. Scale up when you need to. No credit card required to get started.',

@@ -10,6 +10,7 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import { verifyOtpRequestSchema, type VerifyOtpRequestValues, type ApiErrorMessage } from '@/types/auth'
+import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import OtpInputs from '@/components/auth/otp-iputs'
 import {
@@ -27,6 +28,7 @@ import {
 export default function VerifyOtpForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
+  usePageTitle(t.pageTitleVerifyOtp)
   const router = useRouter()
   const searchParams = useSearchParams()
   const email = searchParams.get('email') ?? ''

@@ -11,6 +11,7 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import { resetPasswordRequestSchema, type ApiErrorMessage } from '@/types/auth'
+import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
 import PasswordInput from '@/components/auth/password-input'
 import {
@@ -39,6 +40,7 @@ type ResetPasswordFormValues = z.infer<typeof resetPasswordFormSchema>
 export default function ResetPasswordForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
+  usePageTitle(t.pageTitleResetPassword)
   const router = useRouter()
   const searchParams = useSearchParams()
   const email = searchParams.get('email') ?? ''
