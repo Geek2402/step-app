@@ -29,7 +29,10 @@ export default function AuthShell({ children }: AuthShellProps) {
         justifyContent: 'center',
         background: 'var(--step-bg-base)',
         position: 'relative',
-        overflow: 'hidden',
+        overflowX: 'hidden',
+        overflowY: 'auto',
+        padding: '40px 0',
+        boxSizing: 'border-box',
       }}
     >
       <div
