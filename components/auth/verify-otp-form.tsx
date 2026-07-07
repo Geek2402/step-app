@@ -33,6 +33,7 @@ export default function VerifyOtpForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const email = searchParams.get('email') ?? ''
+  const redirect = searchParams.get('redirect')
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -46,17 +47,21 @@ export default function VerifyOtpForm() {
     defaultValues: { email, code: '' },
   })
 
-  /** Vérifie le code puis redirige vers le dashboard développeur. */
+  /**
+   * Vérifie le code puis redirige vers `redirect` (route initialement demandée avant d'être
+   * envoyé s'authentifier) si présent et sûr, sinon vers le dashboard développeur par défaut.
+   */
   const onSubmit = async (values: VerifyOtpRequestValues) => {
     setApiError(null)
     setIsSubmitting(true)
     const { error } = await authClient.verifyOtp(values)
-    setIsSubmitting(false)
     if (error) {
+      setIsSubmitting(false)
       setApiError(error)
       return
     }
-    router.push(paths.dashboard.overview)
+    const isSafeRedirect = !!redirect && redirect.startsWith('/') && !redirect.startsWith('//')
+    router.push(isSafeRedirect ? redirect! : paths.dashboard.overview)
   }
 
   return (

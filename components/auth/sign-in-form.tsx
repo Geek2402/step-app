@@ -36,6 +36,7 @@ export default function SignInForm() {
   const justCreated = searchParams.get('created') === '1'
   const justReset = searchParams.get('reset') === '1'
   const justSent = searchParams.get('sent') === '1'
+  const redirect = searchParams.get('redirect')
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -55,7 +56,10 @@ export default function SignInForm() {
       setApiError(error)
       return
     }
-    router.push(`${paths.auth.verifyOtp}?email=${encodeURIComponent(values.email)}`)
+    const otpUrl = new URL(paths.auth.verifyOtp, window.location.origin)
+    otpUrl.searchParams.set('email', values.email)
+    if (redirect) otpUrl.searchParams.set('redirect', redirect)
+    router.push(`${otpUrl.pathname}${otpUrl.search}`)
   }
 
   return (

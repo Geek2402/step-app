@@ -17,7 +17,9 @@ export function proxy(req: NextRequest) {
   }
 
   if (isProtectedRoute && !isAuthenticated) {
-    return NextResponse.redirect(new URL(paths.auth.signIn, req.url))
+    const signInUrl = new URL(paths.auth.signIn, req.url)
+    signInUrl.searchParams.set('redirect', pathname + req.nextUrl.search)
+    return NextResponse.redirect(signInUrl)
   }
 
   return NextResponse.next()
