@@ -1,6 +1,7 @@
 export const paths = {
   root: '/',
   pricing: '/pricing',
+  serviceUnavailable: '/service-unavailable',
 
   auth: {
     signIn: '/auth/sign-in',

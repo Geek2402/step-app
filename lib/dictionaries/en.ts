@@ -198,6 +198,18 @@ export const en = {
     bottomBody: 'Create your developer account in under two minutes.',
     bottomCta: 'Create an account',
   },
+  status: {
+    pageTitle404: 'Page not found — Step',
+    title404: 'Page not found',
+    body404: "The page you're looking for doesn't exist or has been moved.",
+
+    pageTitle503: 'Service unavailable — Step',
+    title503: 'Service temporarily unavailable',
+    body503: 'Our servers are experiencing an issue. Please try again shortly.',
+    retry: 'Retry',
+
+    backHome: 'Back to home →',
+  },
   admin: {
     sidebarLabel: 'ADMIN DASHBOARD',
     overview: 'Overview',

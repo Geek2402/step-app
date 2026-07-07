@@ -198,6 +198,18 @@ export const fr = {
     bottomBody: 'Créez votre compte développeur en moins de deux minutes.',
     bottomCta: 'Créer un compte',
   },
+  status: {
+    pageTitle404: 'Page introuvable — Step',
+    title404: 'Page introuvable',
+    body404: "La page que vous cherchez n'existe pas ou a été déplacée.",
+
+    pageTitle503: 'Service indisponible — Step',
+    title503: 'Service temporairement indisponible',
+    body503: 'Nos serveurs rencontrent un problème. Merci de réessayer dans quelques instants.',
+    retry: 'Réessayer',
+
+    backHome: "Retour à l'accueil →",
+  },
   admin: {
     sidebarLabel: 'DASHBOARD ADMIN',
     overview: 'Overview',
