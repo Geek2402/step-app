@@ -35,6 +35,7 @@ export default function SignInForm() {
   const searchParams = useSearchParams()
   const justCreated = searchParams.get('created') === '1'
   const justReset = searchParams.get('reset') === '1'
+  const justSent = searchParams.get('sent') === '1'
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -69,6 +70,9 @@ export default function SignInForm() {
         )}
         {justReset && !apiError && (
           <div style={{ ...apiErrorStyle, color: 'var(--step-status-success)' }}>{t.resetPasswordSuccess}</div>
+        )}
+        {justSent && !apiError && (
+          <div style={{ ...apiErrorStyle, color: 'var(--step-status-success)' }}>{t.forgotPasswordSent}</div>
         )}
 
         <label style={labelStyle}>{t.email}</label>

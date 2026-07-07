@@ -47,6 +47,7 @@ export default function ResetPasswordForm() {
   const email = searchParams.get('email') ?? ''
   const token = searchParams.get('token') ?? ''
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
+  const [success, setSuccess] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const {
@@ -67,12 +68,13 @@ export default function ResetPasswordForm() {
       token: values.token,
       new_password: values.new_password,
     })
-    setIsSubmitting(false)
     if (error) {
+      setIsSubmitting(false)
       setApiError(error)
       return
     }
-    router.push(`${paths.auth.signIn}?reset=1`)
+    setSuccess(true)
+    setTimeout(() => router.push(`${paths.auth.signIn}?reset=1`), 500)
   }
 
   return (
@@ -82,6 +84,9 @@ export default function ResetPasswordForm() {
         <div style={subtitleStyle}>{t.resetPasswordSubtitle}</div>
 
         {apiError && <div style={apiErrorStyle}>{apiError[lang]}</div>}
+        {success && !apiError && (
+          <div style={{ ...apiErrorStyle, color: 'var(--step-status-success)' }}>{t.resetPasswordSuccess}</div>
+        )}
 
         <input type="hidden" {...register('email')} />
         <input type="hidden" {...register('token')} />

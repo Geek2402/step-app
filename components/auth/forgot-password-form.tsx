@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLanguage } from '@/app/providers'
@@ -29,6 +30,7 @@ export default function ForgotPasswordForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
   usePageTitle(t.pageTitleForgotPassword)
+  const router = useRouter()
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [sent, setSent] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -39,17 +41,18 @@ export default function ForgotPasswordForm() {
     formState: { errors },
   } = useForm<ForgotPasswordRequestValues>({ resolver: zodResolver(forgotPasswordRequestSchema) })
 
-  /** Envoie l'email de réinitialisation. */
+  /** Envoie l'email de réinitialisation puis redirige vers la connexion. */
   const onSubmit = async (values: ForgotPasswordRequestValues) => {
     setApiError(null)
     setIsSubmitting(true)
     const { error } = await authClient.forgotPassword(values)
-    setIsSubmitting(false)
     if (error) {
+      setIsSubmitting(false)
       setApiError(error)
       return
     }
     setSent(true)
+    setTimeout(() => router.push(`${paths.auth.signIn}?sent=1`), 500)
   }
 
   return (
