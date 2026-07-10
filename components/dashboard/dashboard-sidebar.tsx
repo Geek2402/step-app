@@ -13,8 +13,11 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import LangToggle from '@/components/ui/lang-toggle'
 import { SignOutIcon } from '@phosphor-icons/react'
 
-const INDIGO = 'oklch(68% 0.19 275)'
-const AMBER = 'oklch(65% 0.18 30)'
+const INDIGO = 'var(--step-accent-indigo)'
+const AMBER = 'var(--step-accent-amber)'
+
+/** Teinte d'un accent sur le fond card — utilisée pour les badges et l'état actif du nav. */
+const tintOnCard = (color: string) => `color-mix(in oklch, ${color} 28%, var(--step-bg-card))`
 
 /** Sidebar unique du dashboard — le contenu (accent, badge, items) s'adapte à `user.is_admin`. */
 export default function DashboardSidebar() {
@@ -26,6 +29,7 @@ export default function DashboardSidebar() {
 
   const isAdmin = !!user?.is_admin
   const accent = isAdmin ? AMBER : INDIGO
+  const accentTint = tintOnCard(accent)
 
   const displayName = user ? `${user.first_name} ${user.last_name}` : ''
   const initials = user ? `${user.first_name[0] ?? ''}${user.last_name[0] ?? ''}`.toUpperCase() : ''
@@ -40,7 +44,7 @@ export default function DashboardSidebar() {
       style={{
         width: '240px',
         flexShrink: 0,
-        borderRight: '1px solid oklch(20% 0.01 264)',
+        borderRight: '1px solid var(--step-border-default)',
         display: 'flex',
         flexDirection: 'column',
         padding: '24px 16px',
@@ -60,7 +64,7 @@ export default function DashboardSidebar() {
             gap: '10px',
             fontWeight: 700,
             fontSize: '19px',
-            color: 'oklch(97% 0.01 264)',
+            color: 'var(--step-text-primary-strong)',
             textDecoration: 'none',
           }}
         >
@@ -72,9 +76,9 @@ export default function DashboardSidebar() {
                 fontSize: '11px',
                 fontWeight: 600,
                 color: AMBER,
-                background: 'oklch(24% 0.06 30)',
+                background: accentTint,
                 padding: '2px 7px',
-                borderRadius: '5px',
+                borderRadius: 'var(--radius-sm)',
                 marginLeft: '2px',
               }}
             >
@@ -91,7 +95,7 @@ export default function DashboardSidebar() {
           style={{
             fontSize: '11px',
             letterSpacing: '0.08em',
-            color: 'oklch(45% 0.02 264)',
+            color: 'var(--step-text-faint)',
             padding: '8px 12px 4px',
           }}
         >
@@ -109,11 +113,11 @@ export default function DashboardSidebar() {
                 alignItems: 'center',
                 gap: '10px',
                 padding: '10px 12px',
-                borderRadius: '8px',
+                borderRadius: 'var(--radius-md)',
                 fontSize: '14.5px',
                 fontWeight: 500,
-                background: isActive ? (isAdmin ? 'oklch(24% 0.06 30)' : 'oklch(24% 0.05 275)') : 'transparent',
-                color: isActive ? accent : 'oklch(70% 0.02 264)',
+                background: isActive ? accentTint : 'transparent',
+                color: isActive ? accent : 'var(--step-text-secondary)',
                 textDecoration: 'none',
                 cursor: 'pointer',
               }}
@@ -135,17 +139,14 @@ export default function DashboardSidebar() {
               alignItems: 'center',
               gap: '10px',
               padding: '10px 12px',
-              borderTop: '1px solid oklch(20% 0.01 264)',
               paddingTop: '18px',
               background: 'transparent',
               border: 'none',
-              borderTopStyle: 'solid',
-              borderTopWidth: '1px',
-              borderTopColor: 'oklch(20% 0.01 264)',
+              borderTop: '1px solid var(--step-border-default)',
               cursor: 'pointer',
               width: '100%',
               textAlign: 'left',
-              borderRadius: '8px',
+              borderRadius: 'var(--radius-md)',
             }}
             className="hover:bg-[--step-bg-input]"
           >
@@ -154,7 +155,7 @@ export default function DashboardSidebar() {
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
-                background: isAdmin ? 'oklch(30% 0.06 30)' : 'oklch(30% 0.05 275)',
+                background: accentTint,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -171,7 +172,7 @@ export default function DashboardSidebar() {
                 style={{
                   fontSize: '13.5px',
                   fontWeight: 600,
-                  color: 'oklch(92% 0.01 264)',
+                  color: 'var(--step-text-primary)',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
@@ -182,7 +183,7 @@ export default function DashboardSidebar() {
               <div
                 style={{
                   fontSize: '12px',
-                  color: 'oklch(50% 0.02 264)',
+                  color: 'var(--step-text-muted)',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
@@ -196,7 +197,7 @@ export default function DashboardSidebar() {
         <PopoverContent>
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-[--radius-md] px-3 py-2 text-[13.5px] font-medium text-[oklch(80%_0.16_30)] hover:bg-[--step-bg-input] cursor-pointer"
+            className="flex w-full items-center gap-2 rounded-[--radius-md] px-3 py-2 text-[13.5px] font-medium text-[--step-status-error] hover:bg-[--step-bg-input] cursor-pointer"
           >
             <SignOutIcon size={16} />
             {t.logout}
