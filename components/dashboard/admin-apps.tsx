@@ -6,6 +6,7 @@ import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { DEV_APPS } from '@/lib/mock-data'
 import type { AppData } from '@/lib/types'
+import { paths } from '@/paths'
 
 export default function AdminApps() {
   const { lang } = useLanguage()
@@ -39,7 +40,7 @@ export default function AdminApps() {
           {t.appMgmt}
         </div>
         <Link
-          href="/admin/apps/new"
+          href={paths.dashboard.createApp}
           style={{
             background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
             color: '#0a0b0f',

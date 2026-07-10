@@ -30,7 +30,7 @@ const labelStyle: React.CSSProperties = {
   marginBottom: '8px',
 }
 
-export default function AdminCreateApp() {
+export default function CreateApp() {
   const { lang } = useLanguage()
   const t = DICT[lang].admin
 
