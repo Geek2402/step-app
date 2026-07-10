@@ -84,6 +84,18 @@ export const en = {
       passwordMismatch: 'Passwords do not match.',
     },
   },
+  sidebar: {
+    labelDev: 'DEV DASHBOARD',
+    labelAdmin: 'ADMIN DASHBOARD',
+    navOverview: 'Overview',
+    navApps: 'My apps',
+    navCreate: 'Create app',
+    navUsers: 'Users',
+    navMetrics: 'Metrics',
+    navDocs: 'Documentation',
+    adminBadge: 'ADMIN',
+    logout: 'Log out',
+  },
   dev: {
     sidebarLabel: 'DEV DASHBOARD',
     overview: 'Overview',

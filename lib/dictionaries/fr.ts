@@ -84,6 +84,18 @@ export const fr = {
       passwordMismatch: 'Les mots de passe ne correspondent pas.',
     },
   },
+  sidebar: {
+    labelDev: 'DASHBOARD DEV',
+    labelAdmin: 'DASHBOARD ADMIN',
+    navOverview: 'Overview',
+    navApps: 'Mes apps',
+    navCreate: 'Créer une app',
+    navUsers: 'Utilisateurs',
+    navMetrics: 'Métriques',
+    navDocs: 'Documentation',
+    adminBadge: 'ADMIN',
+    logout: 'Déconnexion',
+  },
   dev: {
     sidebarLabel: 'DASHBOARD DEV',
     overview: 'Overview',
