@@ -3,12 +3,18 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useUser } from '@/contexts/auth/user-context'
+import { authClient } from '@/lib/auth/client'
 import { paths } from '@/paths'
 import DashboardSidebar from './dashboard-sidebar'
 
 /**
  * Coquille du dashboard : redirige vers `/auth/sign-in` si `GET /users/me` renvoie 401
  * (l'utilisateur reste `null` après le chargement), sinon affiche la sidebar + le contenu.
+ *
+ * `authClient.logout()` est appelé avant la redirection pour nettoyer le cookie
+ * `step_authenticated` (posé lors d'une session désormais invalide) : sans ça, `proxy.ts`
+ * verrait encore ce cookie et renverrait la navigation vers `/dashboard`, provoquant une
+ * boucle de redirection et une page bloquée blanche.
  */
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useUser()
@@ -16,7 +22,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
   useEffect(() => {
     if (!isLoading && !user) {
-      router.replace(paths.auth.signIn)
+      authClient.logout().finally(() => router.replace(paths.auth.signIn))
     }
   }, [isLoading, user, router])
 

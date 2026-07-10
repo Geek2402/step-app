@@ -39,8 +39,16 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   useEffect(() => {
-    refetch()
-  }, [refetch])
+    let cancelled = false
+    userClient.me().then(({ data }) => {
+      if (cancelled) return
+      setUser(data ?? null)
+      setIsLoading(false)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   return <UserContext.Provider value={{ user, isLoading, refetch }}>{children}</UserContext.Provider>
 }
