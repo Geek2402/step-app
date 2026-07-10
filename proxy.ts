@@ -10,7 +10,7 @@ export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
 
   const isAuthRoute = pathname.startsWith('/auth')
-  const isProtectedRoute = pathname.startsWith('/dashboard') || pathname.startsWith('/admin')
+  const isProtectedRoute = pathname.startsWith('/dashboard')
 
   if (isAuthRoute && isAuthenticated) {
     return NextResponse.redirect(new URL(paths.dashboard.overview, req.url))
@@ -26,5 +26,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/auth/:path*', '/dashboard/:path*', '/admin/:path*'],
+  matcher: ['/auth/:path*', '/dashboard/:path*'],
 }
