@@ -14,16 +14,9 @@ export const paths = {
   dashboard: {
     overview: '/dashboard',
     apps: '/dashboard/apps',
-    metrics: '/dashboard/metrics',
+    createApp: '/dashboard/apps/new',
     users: '/dashboard/users',
+    metrics: '/dashboard/metrics',
     docs: '/dashboard/docs',
-  },
-
-  admin: {
-    overview: '/admin',
-    users: '/admin/users',
-    apps: '/admin/apps',
-    createApp: '/admin/apps/new',
-    metrics: '/admin/metrics',
   },
 } as const
