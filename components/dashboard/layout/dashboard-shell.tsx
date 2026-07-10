@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useUser } from '@/contexts/auth/user-context'
 import { authClient } from '@/lib/auth/client'
 import { paths } from '@/paths'
-import DashboardSidebar from './dashboard-sidebar'
+import DashboardSidebar from '../layout/dashboard-sidebar'
 
 /**
  * Coquille du dashboard : redirige vers `/auth/sign-in` si `GET /users/me` renvoie 401
