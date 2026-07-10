@@ -9,7 +9,7 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  lang: 'fr',
+  lang: 'en',
   toggleLang: () => {},
 })
 
@@ -18,9 +18,9 @@ export function useLanguage() {
 }
 
 function getInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'fr'
+  if (typeof window === 'undefined') return 'en'
   const stored = localStorage.getItem('step_lang')
-  return stored === 'en' ? 'en' : 'fr'
+  return stored === 'fr' ? 'fr' : 'en'
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
