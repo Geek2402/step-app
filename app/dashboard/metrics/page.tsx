@@ -1,5 +1,5 @@
-import DashboardMetrics from '@/components/dashboard/dashboard-metrics'
+import MetricsPageContent from '@/components/dashboard/metrics-page-content'
 
 export default function DashboardMetricsPage() {
-  return <DashboardMetrics />
+  return <MetricsPageContent />
 }

@@ -1,5 +1,5 @@
-import DashboardOverview from '@/components/dashboard/dashboard-overview'
+import OverviewPageContent from '@/components/dashboard/overview-page-content'
 
 export default function DashboardPage() {
-  return <DashboardOverview />
+  return <OverviewPageContent />
 }

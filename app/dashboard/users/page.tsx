@@ -1,5 +1,5 @@
-import DashboardUsers from '@/components/dashboard/dashboard-users'
+import UsersPageContent from '@/components/dashboard/users-page-content'
 
 export default function DashboardUsersPage() {
-  return <DashboardUsers />
+  return <UsersPageContent />
 }

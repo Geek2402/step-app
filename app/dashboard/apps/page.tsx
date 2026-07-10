@@ -1,5 +1,5 @@
-import DashboardApps from '@/components/dashboard/dashboard-apps'
+import AppsPageContent from '@/components/dashboard/apps-page-content'
 
 export default function DashboardAppsPage() {
-  return <DashboardApps />
+  return <AppsPageContent />
 }
