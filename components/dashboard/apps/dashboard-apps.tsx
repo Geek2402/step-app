@@ -7,7 +7,9 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { appsClient } from '@/lib/apps/client'
 import type { App } from '@/types/app'
 import { paths } from '@/paths'
-import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
+import { Pagination } from '@/components/ui/pagination'
+import { AppCard } from './app-card'
+import { DeleteAppDialog } from './delete-app-dialog'
 
 const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
@@ -20,6 +22,8 @@ export default function DashboardApps() {
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState<number>(10)
   const [isLoading, setIsLoading] = useState(true)
+
+  const [deleteTarget, setDeleteTarget] = useState<App | null>(null)
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
@@ -37,6 +41,14 @@ export default function DashboardApps() {
       cancelled = true
     }
   }, [page, perPage])
+
+  /** Rafraîchit la page courante depuis GET /v1/apps (appelé après une suppression). */
+  const refetchApps = async () => {
+    const { data } = await appsClient.list({ limit: perPage, offset: (page - 1) * perPage })
+    if (!data) return
+    setApps(data.items)
+    setTotal(data.total)
+  }
 
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
@@ -112,209 +124,50 @@ export default function DashboardApps() {
           </div>
         ) : (
           apps.map((app) => (
-            <div
+            <AppCard
               key={app.id}
-              className="step-card"
-              style={{
-                padding: '22px 24px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: '16px',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 0 }}>
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: 'var(--radius-lg)',
-                    background: 'color-mix(in oklch, var(--step-accent-indigo) 28%, var(--step-bg-card))',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '17px',
-                    fontWeight: 700,
-                    color: 'var(--step-accent-indigo)',
-                    flexShrink: 0,
-                  }}
-                >
-                  {app.name.charAt(0).toUpperCase()}
-                </div>
-                <div style={{ minWidth: 0 }}>
-                  <div
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      color: 'var(--step-text-primary)',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {app.name}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: '13px',
-                      color: 'var(--step-text-muted)',
-                      fontFamily: 'var(--font-jetbrains-mono)',
-                      marginTop: '3px',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {app.token_prefix}••••••••
-                  </div>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '24px',
-                  flexWrap: 'wrap',
-                  flexShrink: 0,
-                }}
-              >
-                <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '12.5px', color: 'var(--step-text-muted)' }}>{t.statusLabel}</div>
-                  <div
-                    style={{
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      color: getStatusColor(app),
-                      marginTop: '2px',
-                    }}
-                  >
-                    {getStatusLabel(app)}
-                  </div>
-                </div>
-                <button
-                  style={{
-                    border: '1px solid var(--step-border-strong)',
-                    color: 'var(--step-text-secondary)',
-                    padding: '9px 16px',
-                    borderRadius: 'var(--radius-md)',
-                    fontSize: '13.5px',
-                    cursor: 'pointer',
-                    background: 'transparent',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {t.settings}
-                </button>
-              </div>
-            </div>
+              app={app}
+              statusCaption={t.statusLabel}
+              statusText={getStatusLabel(app)}
+              statusColor={getStatusColor(app)}
+              settingsLabel={t.settings}
+              deleteLabel={t.deleteApp}
+              onDelete={setDeleteTarget}
+            />
           ))
         )}
       </div>
 
       {!isLoading && apps.length > 0 && (
-        <div
-          style={{
-            position: 'sticky',
-            bottom: 0,
-            zIndex: 5,
-            marginTop: '20px',
-            padding: '16px 4px 4px',
-            background: 'var(--step-bg-base)',
-            borderTop: '1px solid var(--step-border-default)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '12px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '13px', color: 'var(--step-text-tertiary)' }}>{t.perPageLabel}</span>
-            <select
-              value={perPage}
-              onChange={(e) => handlePerPageChange(Number(e.target.value))}
-              className="step-input"
-              style={{ padding: '6px 10px', fontSize: '13px', width: 'auto', cursor: 'pointer' }}
-            >
-              {PER_PAGE_OPTIONS.map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <button
-              type="button"
-              aria-label={t.prevPage}
-              disabled={page <= 1}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '32px',
-                height: '32px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--step-border-strong)',
-                background: 'transparent',
-                color: page <= 1 ? 'var(--step-text-faint)' : 'var(--step-text-secondary)',
-                cursor: page <= 1 ? 'not-allowed' : 'pointer',
-              }}
-            >
-              <CaretLeftIcon size={16} weight="bold" />
-            </button>
-
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '13.5px',
-                color: 'var(--step-text-secondary)',
-                fontFamily: 'var(--font-jetbrains-mono)',
-              }}
-            >
-              <span
-                style={{
-                  background: 'var(--step-gradient-primary)',
-                  color: 'var(--step-bg-base)',
-                  fontWeight: 700,
-                  borderRadius: 'var(--radius-md)',
-                  padding: '4px 10px',
-                }}
-              >
-                {page}
-              </span>
-              <span>/ {totalPages}</span>
-            </div>
-
-            <button
-              type="button"
-              aria-label={t.nextPage}
-              disabled={page >= totalPages}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '32px',
-                height: '32px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--step-border-strong)',
-                background: 'transparent',
-                color: page >= totalPages ? 'var(--step-text-faint)' : 'var(--step-text-secondary)',
-                cursor: page >= totalPages ? 'not-allowed' : 'pointer',
-              }}
-            >
-              <CaretRightIcon size={16} weight="bold" />
-            </button>
-          </div>
-        </div>
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          perPage={perPage}
+          perPageOptions={PER_PAGE_OPTIONS}
+          perPageLabel={t.perPageLabel}
+          prevLabel={t.prevPage}
+          nextLabel={t.nextPage}
+          onPageChange={setPage}
+          onPerPageChange={handlePerPageChange}
+        />
       )}
+
+      <DeleteAppDialog
+        app={deleteTarget}
+        lang={lang}
+        title={t.deleteConfirmTitle}
+        bodyPrefix={t.deleteConfirmBody}
+        warning={t.deleteConfirmWarning}
+        cancelLabel={t.cancel}
+        confirmLabel={t.confirmDelete}
+        submittingLabel={t.deletingApp}
+        successLabel={t.deleteSuccess}
+        onCancel={() => setDeleteTarget(null)}
+        onDeleted={() => {
+          setDeleteTarget(null)
+          refetchApps()
+        }}
+      />
     </div>
   )
 }

@@ -1,7 +1,6 @@
 import {
   HouseIcon,
   SquaresFourIcon,
-  PlusCircleIcon,
   UsersIcon,
   ChartBarIcon,
   BookOpenIcon,
@@ -21,7 +20,6 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { href: paths.dashboard.overview, icon: HouseIcon, labelKey: 'navOverview', adminOnly: false },
   { href: paths.dashboard.apps, icon: SquaresFourIcon, labelKey: 'navApps', adminOnly: false },
-  { href: paths.dashboard.createApp, icon: PlusCircleIcon, labelKey: 'navCreate', adminOnly: false },
   { href: paths.dashboard.users, icon: UsersIcon, labelKey: 'navUsers', adminOnly: false },
   { href: paths.dashboard.metrics, icon: ChartBarIcon, labelKey: 'navMetrics', adminOnly: false },
   { href: paths.dashboard.docs, icon: BookOpenIcon, labelKey: 'navDocs', adminOnly: false },

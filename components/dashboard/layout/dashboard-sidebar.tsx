@@ -102,7 +102,10 @@ export default function DashboardSidebar() {
           {isAdmin ? t.labelAdmin : t.labelDev}
         </div>
         {NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin).map((item) => {
-          const isActive = pathname === item.href
+          const isActive =
+            item.href === paths.dashboard.overview
+              ? pathname === item.href
+              : pathname === item.href || pathname.startsWith(`${item.href}/`)
           const Icon = item.icon
           return (
             <Link

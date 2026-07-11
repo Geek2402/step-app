@@ -29,7 +29,7 @@ export type AppCreated = z.infer<typeof appCreatedSchema>
  */
 export const appCreateSchema = z.object({
   name: z.string().min(1),
-  frontend_url: z.string().optional(),
+  frontend_url: z.union([z.url(), z.literal('')]).optional(),
 })
 
 export type AppCreateValues = z.infer<typeof appCreateSchema>
