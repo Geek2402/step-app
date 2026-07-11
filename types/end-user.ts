@@ -12,6 +12,8 @@ export const endUserSchema = z.object({
   email: z.email(),
   is_verified: z.boolean(),
   is_active: z.boolean(),
+  first_login: z.iso.datetime({ offset: true }).nullable(),
+  last_active: z.iso.datetime({ offset: true }).nullable(),
 })
 
 export type EndUser = z.infer<typeof endUserSchema>

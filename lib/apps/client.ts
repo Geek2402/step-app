@@ -12,6 +12,11 @@ import {
   type AppUpdateValues,
 } from '@/types/app'
 
+/** Construit le header `X-App-Token` attendu par `GET /v1/apps/by-token`. */
+function appTokenHeaders(appToken: string) {
+  return { headers: { 'X-App-Token': appToken } }
+}
+
 interface ListAppsParams {
   mine?: boolean
   limit?: number
@@ -63,6 +68,24 @@ class AppsClient {
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
         return { error: { fr: 'App introuvable.', en: 'App not found.' }, notFound: true }
+      }
+      return { error: toApiError(error) }
+    }
+  }
+
+  /**
+   * Récupère une app à partir de son token secret. GET /v1/apps/by-token.
+   * Utilisé par la page `/dashboard/users` pour retrouver l'app dont on veut gérer les
+   * end-users. Renvoie 401 si le token est manquant, invalide ou inactif — `notFound: true`
+   * permet à l'appelant de distinguer ce cas d'une erreur générique.
+   */
+  async getByToken(appToken: string): Promise<{ data?: App; error?: ApiErrorMessage; notFound?: true }> {
+    try {
+      const { data } = await http.get('/apps/by-token', appTokenHeaders(appToken))
+      return { data: appSchema.parse(data) }
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        return { error: { fr: 'Token invalide ou introuvable.', en: 'Invalid or unknown token.' }, notFound: true }
       }
       return { error: toApiError(error) }
     }

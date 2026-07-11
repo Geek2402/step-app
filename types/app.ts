@@ -55,3 +55,13 @@ export const appPageSchema = z.object({
 })
 
 export type AppPage = z.infer<typeof appPageSchema>
+
+/**
+ * Payload du formulaire de recherche d'une app par son token (`X-App-Token`) — page
+ * `/dashboard/users`, avant de basculer sur la liste des end-users de cette app.
+ */
+export const appTokenLookupSchema = z.object({
+  token: z.string().min(1),
+})
+
+export type AppTokenLookupValues = z.infer<typeof appTokenLookupSchema>

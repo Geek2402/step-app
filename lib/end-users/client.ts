@@ -11,6 +11,8 @@ import {
 } from '@/types/end-user'
 
 interface ListEndUsersParams {
+  /** Recherche live par prénom, nom ou email. */
+  search?: string
   limit?: number
   offset?: number
 }
