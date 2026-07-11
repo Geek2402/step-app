@@ -15,6 +15,8 @@ export const paths = {
     overview: '/dashboard',
     apps: '/dashboard/apps',
     createApp: '/dashboard/apps/new',
+    appDetails: (id: string) => `/dashboard/apps/${id}`,
+    appUpdate: (id: string) => `/dashboard/apps/${id}/update`,
     users: '/dashboard/users',
     metrics: '/dashboard/metrics',
     docs: '/dashboard/docs',

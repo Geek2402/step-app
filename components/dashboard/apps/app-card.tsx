@@ -1,22 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import type { App } from '@/types/app'
+import { paths } from '@/paths'
 import { TrashIcon } from '@phosphor-icons/react'
-
-/** Palette d'accents pour les icônes d'app — un ton par app, choisi de façon déterministe. */
-const APP_ICON_ACCENTS = [
-  'var(--step-accent-indigo)',
-  'var(--step-accent-violet)',
-  'var(--step-accent-cyan)',
-  'var(--step-accent-amber)',
-  'var(--step-accent-orange)',
-] as const
-
-/** Choisit un accent stable pour une app à partir de son nom (même app = même couleur à chaque rendu). */
-function getAppIconAccent(name: string): string {
-  const sum = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
-  return APP_ICON_ACCENTS[sum % APP_ICON_ACCENTS.length]
-}
+import { getAppIconAccent } from './app-icon-accent'
 
 export interface AppCardProps {
   app: App
@@ -116,8 +104,11 @@ export function AppCard({ app, statusCaption, statusText, statusColor, settingsL
           </div>
         </div>
         <div style={{ display: 'flex', gap: '8px' }}>
-          <button
+          <Link
+            href={paths.dashboard.appDetails(app.id)}
             style={{
+              display: 'inline-flex',
+              alignItems: 'center',
               border: '1px solid var(--step-border-strong)',
               color: 'var(--step-text-secondary)',
               padding: '9px 16px',
@@ -126,10 +117,11 @@ export function AppCard({ app, statusCaption, statusText, statusColor, settingsL
               cursor: 'pointer',
               background: 'transparent',
               whiteSpace: 'nowrap',
+              textDecoration: 'none',
             }}
           >
             {settingsLabel}
-          </button>
+          </Link>
           <button
             type="button"
             aria-label={deleteLabel}

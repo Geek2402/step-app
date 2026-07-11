@@ -12,21 +12,8 @@ import { appsClient } from '@/lib/apps/client'
 import { appCreateSchema, type AppCreateValues, type AppCreated } from '@/types/app'
 import type { ApiErrorMessage } from '@/types/auth'
 import ButtonSpinner from '@/components/auth/button-spinner'
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
-import { CheckCircleIcon, CopyIcon, CheckIcon } from '@phosphor-icons/react'
-
-const labelStyle: React.CSSProperties = {
-  fontSize: '13px',
-  color: 'var(--step-text-secondary)',
-  display: 'block',
-  marginBottom: '8px',
-}
-
-const errorTextStyle: React.CSSProperties = {
-  fontSize: '13px',
-  color: 'var(--step-status-error)',
-  marginTop: '6px',
-}
+import { TokenModal } from './token-modal'
+import { labelStyle, errorTextStyle } from './app-form-styles'
 
 /** Formulaire de création d'une app (`POST /v1/apps`), suivi d'une modale affichant le token en clair une seule fois. */
 export default function CreateApp() {
@@ -37,7 +24,6 @@ export default function CreateApp() {
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [createdApp, setCreatedApp] = useState<AppCreated | null>(null)
-  const [copied, setCopied] = useState(false)
 
   const {
     register,
@@ -61,14 +47,6 @@ export default function CreateApp() {
     if (data) {
       setCreatedApp(data)
     }
-  }
-
-  /** Copie le token dans le presse-papiers et affiche une confirmation temporaire. */
-  const handleCopy = async () => {
-    if (!createdApp) return
-    await navigator.clipboard.writeText(createdApp.token)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
   }
 
   return (
@@ -135,89 +113,15 @@ export default function CreateApp() {
         </button>
       </form>
 
-      <Dialog open={!!createdApp} onOpenChange={() => {}}>
-        <DialogContent>
-          <CheckCircleIcon size={36} weight="fill" color="var(--step-status-success)" />
-          <DialogTitle style={{ fontSize: '18px', fontWeight: 700, color: 'var(--step-text-primary)', marginTop: '14px' }}>
-            {t.tokenModalTitle}
-          </DialogTitle>
-          <DialogDescription style={{ fontSize: '13.5px', color: 'var(--step-text-tertiary)', marginTop: '6px' }}>
-            {t.tokenModalBody}
-          </DialogDescription>
-
-          <div
-            style={{
-              fontSize: '12px',
-              letterSpacing: '0.08em',
-              color: 'var(--step-text-muted)',
-              marginTop: '22px',
-              marginBottom: '8px',
-            }}
-          >
-            {t.tokenLabel}
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              background: 'var(--step-bg-input)',
-              border: '1px solid var(--step-border-strong)',
-              borderRadius: 'var(--radius-lg)',
-              padding: '12px 14px',
-            }}
-          >
-            <span
-              style={{
-                flex: 1,
-                minWidth: 0,
-                fontFamily: 'var(--font-jetbrains-mono)',
-                fontSize: '13px',
-                color: 'var(--step-accent-cyan)',
-                wordBreak: 'break-all',
-              }}
-            >
-              {createdApp?.token}
-            </span>
-            <button
-              type="button"
-              onClick={handleCopy}
-              aria-label={t.copyToken}
-              style={{
-                flexShrink: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '32px',
-                height: '32px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--step-border-strong)',
-                background: 'transparent',
-                color: copied ? 'var(--step-status-success)' : 'var(--step-text-secondary)',
-                cursor: 'pointer',
-              }}
-            >
-              {copied ? <CheckIcon size={16} weight="bold" /> : <CopyIcon size={16} />}
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => router.push(paths.dashboard.apps)}
-            className="btn-primary"
-            style={{
-              width: '100%',
-              padding: '14px',
-              fontSize: '15px',
-              border: 'none',
-              marginTop: '24px',
-              cursor: 'pointer',
-            }}
-          >
-            {t.continueCta}
-          </button>
-        </DialogContent>
-      </Dialog>
+      <TokenModal
+        token={createdApp?.token ?? null}
+        title={t.tokenModalTitle}
+        body={t.tokenModalBody}
+        tokenLabel={t.tokenLabel}
+        copyLabel={t.copyToken}
+        continueLabel={t.continueCta}
+        onContinue={() => router.push(paths.dashboard.apps)}
+      />
     </div>
   )
 }

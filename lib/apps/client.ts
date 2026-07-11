@@ -53,15 +53,16 @@ class AppsClient {
   /**
    * Récupère une app par id. GET /v1/apps/{app_id}.
    * Renvoie 404 aussi bien si l'app n'existe pas que si elle appartient à un autre
-   * développeur (non-admin), pour ne pas révéler son existence.
+   * développeur (non-admin), pour ne pas révéler son existence — `notFound: true` permet
+   * à l'appelant de distinguer ce cas (ex: pour rediriger) d'une erreur générique.
    */
-  async get(appId: string): Promise<{ data?: App; error?: ApiErrorMessage }> {
+  async get(appId: string): Promise<{ data?: App; error?: ApiErrorMessage; notFound?: true }> {
     try {
       const { data } = await http.get(`/apps/${appId}`)
       return { data: appSchema.parse(data) }
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
-        return { error: { fr: 'App introuvable.', en: 'App not found.' } }
+        return { error: { fr: 'App introuvable.', en: 'App not found.' }, notFound: true }
       }
       return { error: toApiError(error) }
     }
