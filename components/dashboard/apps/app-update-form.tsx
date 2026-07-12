@@ -9,6 +9,7 @@ import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { appsClient } from '@/lib/apps/client'
+import { useUser } from '@/contexts/auth/user-context'
 import { appUpdateSchema, type AppUpdateValues } from '@/types/app'
 import type { ApiErrorMessage } from '@/types/auth'
 import ButtonSpinner from '@/components/auth/button-spinner'
@@ -18,11 +19,16 @@ export interface AppUpdateFormProps {
   id: string
 }
 
-/** Formulaire de mise à jour d'une app (`PATCH /v1/apps/{id}`), préchargé avec ses infos actuelles. */
+/**
+ * Formulaire de mise à jour d'une app (`PATCH /v1/apps/{id}`), préchargé avec ses infos actuelles.
+ * Verrouillé au propriétaire — un admin arrivant ici pour l'app d'un autre développeur est
+ * renvoyé vers `/dashboard/apps`.
+ */
 export default function AppUpdateForm({ id }: AppUpdateFormProps) {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
   const router = useRouter()
+  const { user } = useUser()
 
   const [isLoading, setIsLoading] = useState(true)
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
@@ -36,10 +42,11 @@ export default function AppUpdateForm({ id }: AppUpdateFormProps) {
   } = useForm<AppUpdateValues>({ resolver: zodResolver(appUpdateSchema) })
 
   useEffect(() => {
+    if (!user) return
     let cancelled = false
     appsClient.get(id).then(({ data, notFound }) => {
       if (cancelled) return
-      if (notFound) {
+      if (notFound || (data && data.owner_id !== user.id)) {
         router.replace(paths.dashboard.apps)
         return
       }
@@ -51,7 +58,7 @@ export default function AppUpdateForm({ id }: AppUpdateFormProps) {
     return () => {
       cancelled = true
     }
-  }, [id, router, reset])
+  }, [id, router, reset, user])
 
   /** Met à jour l'app puis revient à sa page de paramètres. */
   const onSubmit = async (values: AppUpdateValues) => {

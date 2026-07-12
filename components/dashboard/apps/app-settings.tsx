@@ -7,6 +7,7 @@ import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { appsClient } from '@/lib/apps/client'
+import { useUser } from '@/contexts/auth/user-context'
 import type { App, AppCreated } from '@/types/app'
 import type { ApiErrorMessage } from '@/types/auth'
 import { getAppIconAccent } from './app-icon-accent'
@@ -18,11 +19,16 @@ export interface AppSettingsProps {
   id: string
 }
 
-/** Page de paramètres d'une app — infos, activation, rotation de token, modification et suppression. */
+/**
+ * Page de paramètres d'une app — infos, activation, rotation de token, modification et suppression.
+ * Verrouillée au propriétaire : un admin qui accède directement à l'app d'un autre développeur
+ * est renvoyé vers `/dashboard/apps` (la vue admin "Toutes les apps" n'autorise que le disable).
+ */
 export default function AppSettings({ id }: AppSettingsProps) {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
   const router = useRouter()
+  const { user } = useUser()
 
   const [app, setApp] = useState<App | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -37,10 +43,11 @@ export default function AppSettings({ id }: AppSettingsProps) {
   const [deleteTarget, setDeleteTarget] = useState<App | null>(null)
 
   useEffect(() => {
+    if (!user) return
     let cancelled = false
     appsClient.get(id).then(({ data, notFound }) => {
       if (cancelled) return
-      if (notFound) {
+      if (notFound || (data && data.owner_id !== user.id)) {
         router.replace(paths.dashboard.apps)
         return
       }
@@ -50,7 +57,7 @@ export default function AppSettings({ id }: AppSettingsProps) {
     return () => {
       cancelled = true
     }
-  }, [id, router])
+  }, [id, router, user])
 
   /** Bascule l'app entre actif/inactif. */
   const handleToggleActive = async () => {
