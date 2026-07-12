@@ -153,6 +153,7 @@ export default function DashboardApps() {
       )}
 
       <DeleteAppDialog
+        key={deleteTarget?.id ?? 'none'}
         app={deleteTarget}
         lang={lang}
         title={t.deleteConfirmTitle}

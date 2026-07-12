@@ -264,6 +264,7 @@ export default function AppSettings({ id }: AppSettingsProps) {
       </div>
 
       <DeleteAppDialog
+        key={deleteTarget?.id ?? 'none'}
         app={deleteTarget}
         lang={lang}
         title={t.deleteConfirmTitle}

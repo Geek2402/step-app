@@ -37,14 +37,26 @@ export default function EndUsersList() {
     return () => clearTimeout(handle)
   }, [searchInput])
 
-  useEffect(() => {
+  // Reset la page à 1 quand la recherche change — ajustement pendant le rendu plutôt que
+  // dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
+  const [prevSearch, setPrevSearch] = useState(search)
+  if (search !== prevSearch) {
+    setPrevSearch(search)
     setPage(1)
-  }, [search])
+  }
+
+  // Idem pour le loader : dès que les paramètres de la requête changent, on le réaffiche
+  // immédiatement pendant le rendu ; le fetch et son résultat restent dans l'effet ci-dessous.
+  const requestKey = token ? `${token}:${page}:${perPage}:${search}` : null
+  const [pendingKey, setPendingKey] = useState(requestKey)
+  if (requestKey !== pendingKey) {
+    setPendingKey(requestKey)
+    if (requestKey) setIsLoading(true)
+  }
 
   useEffect(() => {
     if (!token) return
     let cancelled = false
-    setIsLoading(true)
     endUsersClient
       .list(token, { limit: perPage, offset: (page - 1) * perPage, search: search || undefined })
       .then(({ data }) => {

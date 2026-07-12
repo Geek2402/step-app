@@ -48,16 +48,12 @@ export function DeleteAppDialog({
   const [error, setError] = useState<ApiErrorMessage | null>(null)
 
   const mountedRef = useRef(true)
-  useEffect(() => () => {
-    mountedRef.current = false
-  }, [])
-
   useEffect(() => {
-    if (app) {
-      setStatus('confirm')
-      setError(null)
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
     }
-  }, [app])
+  }, [])
 
   const handleCancel = () => {
     if (status !== 'confirm') return

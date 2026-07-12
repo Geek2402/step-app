@@ -39,14 +39,26 @@ export default function ActivityLogList() {
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
-  useEffect(() => {
+  // Reset la page à 1 quand la plage de dates change — ajustement pendant le rendu plutôt
+  // que dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
+  const [prevRange, setPrevRange] = useState(range)
+  if (range !== prevRange) {
+    setPrevRange(range)
     setPage(1)
-  }, [range])
+  }
+
+  // Idem pour le loader : dès que les paramètres de la requête changent, on le réaffiche
+  // immédiatement pendant le rendu ; le fetch et son résultat restent dans l'effet ci-dessous.
+  const requestKey = token && app ? `${token}:${app.id}:${page}:${perPage}:${range.from.getTime()}:${range.to.getTime()}` : null
+  const [pendingKey, setPendingKey] = useState(requestKey)
+  if (requestKey !== pendingKey) {
+    setPendingKey(requestKey)
+    if (requestKey) setIsLoading(true)
+  }
 
   useEffect(() => {
     if (!token || !app) return
     let cancelled = false
-    setIsLoading(true)
     auditLogClient
       .listForApp(app.id, {
         limit: perPage,

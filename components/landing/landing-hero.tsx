@@ -18,12 +18,17 @@ function useTypewriter(phrases: string[], lang: string) {
   const [deleting, setDeleting] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => {
-    if (timerRef.current) clearTimeout(timerRef.current)
+  // Reset le typewriter quand la langue change — ajustement pendant le rendu plutôt que
+  // dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
+  // Le timer en cours est nettoyé par le cleanup de l'effet principal ci-dessous, puisque
+  // `phrases` (donc ses deps) change forcément en même temps que `lang`.
+  const [prevLang, setPrevLang] = useState(lang)
+  if (lang !== prevLang) {
+    setPrevLang(lang)
     setText('')
     setPhraseIdx(0)
     setDeleting(false)
-  }, [lang])
+  }
 
   useEffect(() => {
     const phrase = phrases[phraseIdx % phrases.length] ?? ''
