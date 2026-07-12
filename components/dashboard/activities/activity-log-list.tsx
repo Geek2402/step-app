@@ -36,6 +36,7 @@ export default function ActivityLogList() {
   const [perPage, setPerPage] = useState<number>(20)
   const [range, setRange] = useState<DateRange>(getDefaultRange)
   const [isLoading, setIsLoading] = useState(true)
+  const [copiedLogId, setCopiedLogId] = useState<string | null>(null)
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
@@ -82,6 +83,13 @@ export default function ActivityLogList() {
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
+  }
+
+  const handleCopyEmail = async (log: AuditLog) => {
+    if (!log.actor_email) return
+    await navigator.clipboard.writeText(log.actor_email)
+    setCopiedLogId(log.id)
+    setTimeout(() => setCopiedLogId((current) => (current === log.id ? null : current)), 2000)
   }
 
   const formatDate = (iso: string) =>
@@ -170,6 +178,9 @@ export default function ActivityLogList() {
             colDate={t.colDate}
             systemActorLabel={t.systemActorLabel}
             formatDate={formatDate}
+            copyEmailLabel={t.copyEmailLabel}
+            copiedLogId={copiedLogId}
+            onCopyEmail={handleCopyEmail}
           />
         )}
       </div>

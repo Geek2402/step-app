@@ -1,5 +1,6 @@
 'use client'
 
+import { CopyIcon, CheckIcon } from '@phosphor-icons/react'
 import type { AuditLog, AuditEventType } from '@/types/audit-log'
 
 export const ACTIVITY_GRID_COLUMNS = '1.6fr 1.6fr 1fr'
@@ -24,10 +25,13 @@ export interface ActivityLogRowProps {
   log: AuditLog
   systemActorLabel: string
   dateText: string
+  copyEmailLabel: string
+  isEmailCopied: boolean
+  onCopyEmail: (log: AuditLog) => void
 }
 
-/** Ligne d'une entrée d'audit — acteur (email ou "système"), type d'évènement teinté, date. */
-export function ActivityLogRow({ log, systemActorLabel, dateText }: ActivityLogRowProps) {
+/** Ligne d'une entrée d'audit — acteur (email copiable et tronqué, ou "système"), type d'évènement teinté, date. */
+export function ActivityLogRow({ log, systemActorLabel, dateText, copyEmailLabel, isEmailCopied, onCopyEmail }: ActivityLogRowProps) {
   return (
     <div
       style={{
@@ -40,18 +44,42 @@ export function ActivityLogRow({ log, systemActorLabel, dateText }: ActivityLogR
         gap: '12px',
       }}
     >
-      <div
-        title={log.actor_email ?? systemActorLabel}
-        style={{
-          fontFamily: log.actor_email ? 'var(--font-jetbrains-mono)' : undefined,
-          color: log.actor_email ? 'var(--step-text-primary)' : 'var(--step-text-faint)',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-          minWidth: 0,
-        }}
-      >
-        {log.actor_email ?? systemActorLabel}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+        <div
+          title={log.actor_email ?? systemActorLabel}
+          style={{
+            fontFamily: log.actor_email ? 'var(--font-jetbrains-mono)' : undefined,
+            color: log.actor_email ? 'var(--step-text-primary)' : 'var(--step-text-faint)',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+            minWidth: 0,
+          }}
+        >
+          {log.actor_email ?? systemActorLabel}
+        </div>
+        {log.actor_email && (
+          <button
+            type="button"
+            aria-label={copyEmailLabel}
+            onClick={() => onCopyEmail(log)}
+            style={{
+              flexShrink: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '24px',
+              height: '24px',
+              borderRadius: 'var(--radius-sm)',
+              border: 'none',
+              background: 'transparent',
+              color: isEmailCopied ? 'var(--step-status-success)' : 'var(--step-text-faint)',
+              cursor: 'pointer',
+            }}
+          >
+            {isEmailCopied ? <CheckIcon size={13} weight="bold" /> : <CopyIcon size={13} />}
+          </button>
+        )}
       </div>
       <div style={{ fontFamily: 'var(--font-jetbrains-mono)', fontWeight: 600, color: getEventToneColor(log.event_type) }}>
         {formatEventType(log.event_type)}

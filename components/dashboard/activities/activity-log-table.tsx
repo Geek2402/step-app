@@ -10,10 +10,23 @@ export interface ActivityLogTableProps {
   colDate: string
   systemActorLabel: string
   formatDate: (iso: string) => string
+  copyEmailLabel: string
+  copiedLogId: string | null
+  onCopyEmail: (log: AuditLog) => void
 }
 
 /** Tableau (CSS Grid) des activités d'une app — en-tête + une `ActivityLogRow` par entrée. */
-export function ActivityLogTable({ logs, colActor, colEventType, colDate, systemActorLabel, formatDate }: ActivityLogTableProps) {
+export function ActivityLogTable({
+  logs,
+  colActor,
+  colEventType,
+  colDate,
+  systemActorLabel,
+  formatDate,
+  copyEmailLabel,
+  copiedLogId,
+  onCopyEmail,
+}: ActivityLogTableProps) {
   return (
     <div
       style={{
@@ -40,7 +53,15 @@ export function ActivityLogTable({ logs, colActor, colEventType, colDate, system
       </div>
 
       {logs.map((log) => (
-        <ActivityLogRow key={log.id} log={log} systemActorLabel={systemActorLabel} dateText={formatDate(log.created_at)} />
+        <ActivityLogRow
+          key={log.id}
+          log={log}
+          systemActorLabel={systemActorLabel}
+          dateText={formatDate(log.created_at)}
+          copyEmailLabel={copyEmailLabel}
+          isEmailCopied={copiedLogId === log.id}
+          onCopyEmail={onCopyEmail}
+        />
       ))}
     </div>
   )
