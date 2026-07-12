@@ -20,5 +20,6 @@ export const paths = {
     users: '/dashboard/users',
     activities: '/dashboard/activities',
     docs: '/dashboard/docs',
+    settings: '/dashboard/settings',
   },
 } as const

@@ -17,7 +17,7 @@ const AUTH_COOKIE = 'step_authenticated'
  * Pose le cookie lisible côté serveur par `proxy.ts` pour indiquer qu'une session existe.
  * Le JWT lui-même reste uniquement en `localStorage`.
  */
-function setAuthCookie(): void {
+export function setAuthCookie(): void {
   if (typeof document === 'undefined') return
   document.cookie = `${AUTH_COOKIE}=true; path=/; SameSite=Lax`
 }
@@ -25,7 +25,7 @@ function setAuthCookie(): void {
 /**
  * Supprime le cookie de session posé par `setAuthCookie`.
  */
-function clearAuthCookie(): void {
+export function clearAuthCookie(): void {
   if (typeof document === 'undefined') return
   document.cookie = `${AUTH_COOKIE}=; path=/; SameSite=Lax; max-age=0`
 }

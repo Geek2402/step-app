@@ -4,6 +4,7 @@ import {
   UsersIcon,
   ClockCounterClockwiseIcon,
   BookOpenIcon,
+  GearSixIcon,
   type Icon,
 } from '@phosphor-icons/react'
 import { paths } from '@/paths'
@@ -23,4 +24,5 @@ export const NAV_ITEMS: NavItem[] = [
   { href: paths.dashboard.users, icon: UsersIcon, labelKey: 'navUsers', adminOnly: false },
   { href: paths.dashboard.activities, icon: ClockCounterClockwiseIcon, labelKey: 'navActivities', adminOnly: false },
   { href: paths.dashboard.docs, icon: BookOpenIcon, labelKey: 'navDocs', adminOnly: false },
+  { href: paths.dashboard.settings, icon: GearSixIcon, labelKey: 'navSettings', adminOnly: false },
 ]

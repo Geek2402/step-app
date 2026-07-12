@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { userClient } from '@/lib/user/client'
+import { clearAccessToken } from '@/lib/api/http'
+import { clearAuthCookie } from '@/lib/auth/client'
 import type { User } from '@/types/user'
 
 interface UserContextValue {
@@ -34,6 +36,10 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const refetch = useCallback(async () => {
     setIsLoading(true)
     const { data } = await userClient.me()
+    if (!data) {
+      clearAccessToken()
+      clearAuthCookie()
+    }
     setUser(data ?? null)
     setIsLoading(false)
   }, [])
@@ -42,6 +48,10 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false
     userClient.me().then(({ data }) => {
       if (cancelled) return
+      if (!data) {
+        clearAccessToken()
+        clearAuthCookie()
+      }
       setUser(data ?? null)
       setIsLoading(false)
     })
