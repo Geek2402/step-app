@@ -67,6 +67,7 @@ export const auditLogSchema = z.object({
   id: z.uuid(),
   actor_type: actorTypeSchema,
   actor_id: z.uuid().nullable(),
+  actor_email: z.string().nullable(),
   app_id: z.uuid().nullable(),
   event_type: auditEventTypeSchema,
   event_metadata: z.record(z.string(), z.unknown()),

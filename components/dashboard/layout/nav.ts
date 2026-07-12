@@ -2,7 +2,7 @@ import {
   HouseIcon,
   SquaresFourIcon,
   UsersIcon,
-  ChartBarIcon,
+  ClockCounterClockwiseIcon,
   BookOpenIcon,
   type Icon,
 } from '@phosphor-icons/react'
@@ -21,6 +21,6 @@ export const NAV_ITEMS: NavItem[] = [
   { href: paths.dashboard.overview, icon: HouseIcon, labelKey: 'navOverview', adminOnly: false },
   { href: paths.dashboard.apps, icon: SquaresFourIcon, labelKey: 'navApps', adminOnly: false },
   { href: paths.dashboard.users, icon: UsersIcon, labelKey: 'navUsers', adminOnly: false },
-  { href: paths.dashboard.metrics, icon: ChartBarIcon, labelKey: 'navMetrics', adminOnly: false },
+  { href: paths.dashboard.activities, icon: ClockCounterClockwiseIcon, labelKey: 'navActivities', adminOnly: false },
   { href: paths.dashboard.docs, icon: BookOpenIcon, labelKey: 'navDocs', adminOnly: false },
 ]

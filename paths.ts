@@ -18,7 +18,7 @@ export const paths = {
     appDetails: (id: string) => `/dashboard/apps/${id}`,
     appUpdate: (id: string) => `/dashboard/apps/${id}/update`,
     users: '/dashboard/users',
-    metrics: '/dashboard/metrics',
+    activities: '/dashboard/activities',
     docs: '/dashboard/docs',
   },
 } as const
