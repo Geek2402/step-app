@@ -19,6 +19,8 @@ function appTokenHeaders(appToken: string) {
 
 interface ListAppsParams {
   mine?: boolean
+  /** Recherche live par nom d'app (admin uniquement). */
+  search?: string
   limit?: number
   offset?: number
 }
