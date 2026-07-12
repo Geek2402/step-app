@@ -8,13 +8,15 @@ export default function CodeBlock({ children }: CodeBlockProps) {
   return (
     <div
       style={{
-        background: '#0a0b0f',
-        borderRadius: '10px',
+        background: 'var(--step-bg-base)',
+        border: '1px solid var(--step-border-subtle)',
+        borderRadius: 'var(--radius-lg)',
         padding: '16px 18px',
         fontFamily: 'var(--font-jetbrains-mono)',
         fontSize: '13.5px',
-        color: 'oklch(80% 0.02 264)',
+        color: 'var(--step-text-secondary)',
         lineHeight: '1.9',
+        overflowX: 'auto',
       }}
     >
       {children}

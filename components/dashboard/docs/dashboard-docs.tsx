@@ -1,154 +1,96 @@
 'use client'
 
+import { useState } from 'react'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
-import CodeBlock from '@/components/ui/code-block'
+import { SwaggerBanner } from './swagger-banner'
+import { DocsSidebar, type DocsSection } from './docs-sidebar'
+import { DocsPrerequisites } from './docs-prerequisites'
+import { DocsInstallation } from './docs-installation'
+import { DocsReference } from './docs-reference'
+import { ENDPOINTS } from './endpoints-data'
 
 export default function DashboardDocs() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
 
+  const [section, setSection] = useState<DocsSection>('prerequisites')
+  const [selectedEndpointId, setSelectedEndpointId] = useState<string>(ENDPOINTS[0].id)
+
+  const selectedEndpoint = ENDPOINTS.find((ep) => ep.id === selectedEndpointId)
+
+  const handleSectionChange = (next: DocsSection) => {
+    setSection(next)
+  }
+
   return (
-    <div style={{ maxWidth: '820px' }}>
-      <div style={{ fontSize: '24px', fontWeight: 700, color: 'oklch(97% 0.01 264)', marginBottom: '8px' }}>
+    <div>
+      <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--step-text-primary-strong)', marginBottom: '8px' }}>
         {t.docs}
       </div>
-      <div style={{ fontSize: '14px', color: 'oklch(55% 0.02 264)', marginBottom: '32px' }}>
-        {t.docsSubtitle}
-      </div>
+      <div style={{ fontSize: '14px', color: 'var(--step-text-tertiary)', marginBottom: '24px' }}>{t.docsSubtitle}</div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        {/* Step 1 */}
-        <div
-          style={{
-            background: '#0e0f16',
-            border: '1px solid oklch(20% 0.01 264)',
-            borderRadius: '14px',
-            padding: '24px',
-          }}
-        >
-          <div style={{ fontSize: '15px', fontWeight: 600, color: 'oklch(94% 0.01 264)', marginBottom: '12px' }}>
-            {t.docStep1}
-          </div>
-          <CodeBlock>
-            <span style={{ color: 'oklch(75% 0.15 200)' }}>npm install @step/auth</span>
-          </CodeBlock>
+      <SwaggerBanner text={t.docsSwaggerBannerText} ctaLabel={t.docsSwaggerBannerCta} />
+
+      <div style={{ display: 'flex', gap: '32px', alignItems: 'flex-start' }}>
+        <div style={{ flex: '1 1 33%', maxWidth: '33%' }}>
+          <DocsSidebar
+            section={section}
+            onSectionChange={handleSectionChange}
+            selectedEndpointId={selectedEndpointId}
+            onSelectEndpoint={setSelectedEndpointId}
+            lang={lang}
+            labels={{
+              prerequisites: t.docsSectionPrerequisites,
+              installation: t.docsSectionInstallation,
+              documentation: t.docs,
+              groupUsers: t.docsRefEndpointsGroupUsers,
+              groupAuth: t.docsRefEndpointsGroupAuth,
+            }}
+          />
         </div>
 
-        {/* Step 2 */}
-        <div
-          style={{
-            background: '#0e0f16',
-            border: '1px solid oklch(20% 0.01 264)',
-            borderRadius: '14px',
-            padding: '24px',
-          }}
-        >
-          <div style={{ fontSize: '15px', fontWeight: 600, color: 'oklch(94% 0.01 264)', marginBottom: '12px' }}>
-            {t.docStep2}
-          </div>
-          <CodeBlock>
-            <div>
-              <span style={{ color: 'oklch(70% 0.15 300)' }}>import</span>
-              {' { StepClient } '}
-              <span style={{ color: 'oklch(70% 0.15 300)' }}>from</span>
-              {' '}
-              <span style={{ color: 'oklch(75% 0.15 145)' }}>{`'@step/auth'`}</span>
-              {';'}
-            </div>
-            <div style={{ marginTop: '8px' }}>
-              <span style={{ color: 'oklch(70% 0.15 300)' }}>const</span>
-              {' step = '}
-              <span style={{ color: 'oklch(70% 0.15 300)' }}>new</span>
-              {' StepClient({ apiKey: '}
-              <span style={{ color: 'oklch(75% 0.15 145)' }}>{`'sk_live_...'`}</span>
-              {' });'}
-            </div>
-          </CodeBlock>
-        </div>
+        <div style={{ flex: '1 1 67%', maxWidth: '67%', minWidth: 0 }}>
+          {section === 'prerequisites' && (
+            <DocsPrerequisites
+              title={t.docsPrereqTitle}
+              bodyPrefix={t.docsPrereqBodyPrefix}
+              linkLabel={t.docsPrereqLinkLabel}
+              bodySuffix={t.docsPrereqBodySuffix}
+            />
+          )}
 
-        {/* Step 3 */}
-        <div
-          style={{
-            background: '#0e0f16',
-            border: '1px solid oklch(20% 0.01 264)',
-            borderRadius: '14px',
-            padding: '24px',
-          }}
-        >
-          <div style={{ fontSize: '15px', fontWeight: 600, color: 'oklch(94% 0.01 264)', marginBottom: '12px' }}>
-            {t.docStep3}
-          </div>
-          <CodeBlock>
-            <div>
-              <span style={{ color: 'oklch(70% 0.15 300)' }}>await</span>
-              {' step.otp.request({ email });'}
-            </div>
-          </CodeBlock>
-        </div>
+          {section === 'installation' && (
+            <DocsInstallation
+              tabNodeLabel={t.docsTabNode}
+              tabPythonLabel={t.docsTabPython}
+              stepInstallLabel={t.docsInstallStepInstall}
+              stepInitLabel={t.docsInstallStepInit}
+              stepCreateLabel={t.docsInstallStepCreate}
+            />
+          )}
 
-        {/* Step 4 */}
-        <div
-          style={{
-            background: '#0e0f16',
-            border: '1px solid oklch(20% 0.01 264)',
-            borderRadius: '14px',
-            padding: '24px',
-          }}
-        >
-          <div style={{ fontSize: '15px', fontWeight: 600, color: 'oklch(94% 0.01 264)', marginBottom: '12px' }}>
-            {t.docStep4}
-          </div>
-          <CodeBlock>
-            <div>
-              <span style={{ color: 'oklch(70% 0.15 300)' }}>const</span>
-              {' { session_token } = '}
-              <span style={{ color: 'oklch(70% 0.15 300)' }}>await</span>
-              {' step.otp.verify({ email, code });'}
-            </div>
-          </CodeBlock>
-        </div>
-
-        {/* API Reference */}
-        <div
-          style={{
-            background: '#0e0f16',
-            border: '1px solid oklch(20% 0.01 264)',
-            borderRadius: '14px',
-            padding: '24px',
-          }}
-        >
-          <div style={{ fontSize: '15px', fontWeight: 600, color: 'oklch(94% 0.01 264)', marginBottom: '12px' }}>
-            {t.apiReference}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px' }}>
-            {[
-              { method: 'POST', path: '/v1/otp/request', color: 'oklch(70% 0.15 300)' },
-              { method: 'POST', path: '/v1/otp/verify', color: 'oklch(70% 0.15 300)' },
-              { method: 'GET', path: '/v1/users', color: 'oklch(75% 0.15 200)' },
-              { method: 'GET', path: '/v1/sessions', color: 'oklch(75% 0.15 200)' },
-            ].map((ep, i) => (
-              <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-jetbrains-mono)',
-                    color: ep.color,
-                    width: '60px',
-                  }}
-                >
-                  {ep.method}
-                </span>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-jetbrains-mono)',
-                    color: 'oklch(90% 0.01 264)',
-                  }}
-                >
-                  {ep.path}
-                </span>
-              </div>
-            ))}
-          </div>
+          {section === 'documentation' && (
+            <DocsReference
+              endpoint={selectedEndpoint}
+              lang={lang}
+              labels={{
+                tabNode: t.docsTabNode,
+                tabPython: t.docsTabPython,
+                tabRaw: t.docsTabRaw,
+                fieldPathParams: t.docsFieldPathParams,
+                fieldQueryParams: t.docsFieldQueryParams,
+                fieldBody: t.docsFieldBody,
+                fieldHeaders: t.docsFieldHeaders,
+                fieldResponse: t.docsFieldResponse,
+                fieldRequired: t.docsFieldRequired,
+                fieldOptional: t.docsFieldOptional,
+                fieldCurlExample: t.docsFieldCurlExample,
+                noContent: t.docsNoContent,
+                selectEndpointHint: t.docsSelectEndpointHint,
+              }}
+            />
+          )}
         </div>
       </div>
     </div>

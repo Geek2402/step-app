@@ -8,7 +8,7 @@ const ACCESS_TOKEN_KEY = 'step_token'
  * Base URL configurée via `NEXT_PUBLIC_BACKEND_URL` (`.env`).
  */
 export const http = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_BACKEND_URL,
+  baseURL: `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1`,
   headers: { 'Content-Type': 'application/json' },
 })
 
