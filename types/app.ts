@@ -5,6 +5,7 @@ import { z } from 'zod'
  */
 export const appSchema = z.object({
   id: z.uuid(),
+  owner_id: z.uuid(),
   name: z.string().min(1),
   token_prefix: z.string(),
   frontend_url: z.string().nullable(),

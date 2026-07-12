@@ -2,8 +2,16 @@
 
 import { createContext, useCallback, useContext, useState } from 'react'
 import { appsClient } from '@/lib/apps/client'
+import { useUser } from '@/contexts/auth/user-context'
 import type { App } from '@/types/app'
 import type { ApiErrorMessage } from '@/types/auth'
+
+/**
+ * Message renvoyé quand le token résout une app qui n'appartient pas à l'utilisateur —
+ * volontairement identique à celui d'un token inconnu, pour ne pas révéler l'existence
+ * d'une app appartenant à quelqu'un d'autre.
+ */
+const APP_NOT_FOUND_ERROR: ApiErrorMessage = { fr: 'Token invalide ou introuvable.', en: 'Invalid or unknown token.' }
 
 interface AppTokenContextValue {
   /** App résolue à partir du token, ou `null` tant qu'aucun token valide n'a été fourni. */
@@ -37,25 +45,36 @@ export function useAppToken() {
  * `localStorage`, ni cookie), il ne vit qu'en mémoire pour la durée de la session de navigation.
  */
 export function AppTokenProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useUser()
   const [app, setApp] = useState<App | null>(null)
   const [token, setToken] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<ApiErrorMessage | null>(null)
 
-  const lookup = useCallback(async (candidateToken: string) => {
-    setIsLoading(true)
-    setError(null)
-    const { data, error: apiError } = await appsClient.getByToken(candidateToken)
-    setIsLoading(false)
-    if (data) {
-      setApp(data)
-      setToken(candidateToken)
-      return
-    }
-    setApp(null)
-    setToken(null)
-    setError(apiError ?? null)
-  }, [])
+  const lookup = useCallback(
+    async (candidateToken: string) => {
+      setIsLoading(true)
+      setError(null)
+      const { data, error: apiError } = await appsClient.getByToken(candidateToken)
+      setIsLoading(false)
+      if (data) {
+        const isOwner = data.owner_id === user?.id
+        if (!isOwner && !user?.is_admin) {
+          setApp(null)
+          setToken(null)
+          setError(APP_NOT_FOUND_ERROR)
+          return
+        }
+        setApp(data)
+        setToken(candidateToken)
+        return
+      }
+      setApp(null)
+      setToken(null)
+      setError(apiError ?? null)
+    },
+    [user]
+  )
 
   const reset = useCallback(() => {
     setApp(null)
