@@ -8,11 +8,20 @@ import { useAppToken } from '@/contexts/app/app-token-context'
 import { appTokenLookupSchema, type AppTokenLookupValues } from '@/types/app'
 import ButtonSpinner from '@/components/auth/button-spinner'
 
+export interface AppTokenFormProps {
+  /** Titre du formulaire — par défaut, la copie orientée "utilisateurs" (page `/dashboard/users`). */
+  title?: string
+  /** Sous-titre du formulaire — par défaut, la copie orientée "utilisateurs". */
+  subtitle?: string
+}
+
 /**
  * Formulaire de saisie du token secret d'une app — résout l'app correspondante via le
  * contexte `AppTokenProvider`. Reste affiché tant qu'aucune app n'a été résolue.
+ * Réutilisé par les pages `/dashboard/users` et `/dashboard/activities` avec des copies
+ * différentes via `title`/`subtitle`.
  */
-export default function AppTokenForm() {
+export default function AppTokenForm({ title, subtitle }: AppTokenFormProps) {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
   const { isLoading, error, lookup } = useAppToken()
@@ -30,10 +39,10 @@ export default function AppTokenForm() {
   return (
     <div style={{ maxWidth: '480px' }}>
       <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--step-text-primary-strong)', marginBottom: '6px' }}>
-        {t.appTokenFormTitle}
+        {title ?? t.appTokenFormTitle}
       </div>
       <div style={{ fontSize: '14px', color: 'var(--step-text-tertiary)', marginBottom: '28px' }}>
-        {t.appTokenFormSubtitle}
+        {subtitle ?? t.appTokenFormSubtitle}
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="step-card">
