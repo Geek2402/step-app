@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+import { useUser } from '@/contexts/auth/user-context'
 import { CheckCircleIcon, CopyIcon, CheckIcon } from '@phosphor-icons/react'
 
 export interface TokenModalProps {
@@ -21,6 +22,8 @@ export interface TokenModalProps {
  */
 export function TokenModal({ token, title, body, tokenLabel, copyLabel, continueLabel, onContinue }: TokenModalProps) {
   const [copied, setCopied] = useState(false)
+  const { user } = useUser()
+  const primaryBtnClass = user?.is_admin === true ? 'btn-primary-admin' : 'btn-primary'
 
   /** Copie le token dans le presse-papiers et affiche une confirmation temporaire. */
   const handleCopy = async () => {
@@ -100,7 +103,7 @@ export function TokenModal({ token, title, body, tokenLabel, copyLabel, continue
         <button
           type="button"
           onClick={onContinue}
-          className="btn-primary"
+          className={primaryBtnClass}
           style={{
             width: '100%',
             padding: '14px',

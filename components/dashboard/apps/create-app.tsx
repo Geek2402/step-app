@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLanguage } from '@/app/providers'
+import { useUser } from '@/contexts/auth/user-context'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { appsClient } from '@/lib/apps/client'
@@ -18,8 +19,10 @@ import { labelStyle, errorTextStyle } from './app-form-styles'
 /** Formulaire de création d'une app (`POST /v1/apps`), suivi d'une modale affichant le token en clair une seule fois. */
 export default function CreateApp() {
   const { lang } = useLanguage()
+  const { user } = useUser()
   const t = DICT[lang].dev
   const router = useRouter()
+  const primaryBtnClass = user?.is_admin === true ? 'btn-primary-admin' : 'btn-primary'
 
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -97,7 +100,7 @@ export default function CreateApp() {
 
         <button
           type="submit"
-          className="btn-primary"
+          className={primaryBtnClass}
           style={{
             width: '100%',
             padding: '14px',

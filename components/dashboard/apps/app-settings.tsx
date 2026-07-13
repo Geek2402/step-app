@@ -29,6 +29,7 @@ export default function AppSettings({ id }: AppSettingsProps) {
   const t = DICT[lang].dev
   const router = useRouter()
   const { user } = useUser()
+  const primaryBtnClass = user?.is_admin === true ? 'btn-primary-admin' : 'btn-primary'
 
   const [app, setApp] = useState<App | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -164,7 +165,7 @@ export default function AppSettings({ id }: AppSettingsProps) {
           <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--step-text-primary)' }}>{t.infoLabel}</div>
           <Link
             href={paths.dashboard.appUpdate(app.id)}
-            className="btn-primary"
+            className={primaryBtnClass}
             style={{ padding: '9px 16px', fontSize: '13.5px', textDecoration: 'none', display: 'inline-block' }}
           >
             {t.editAppCta}

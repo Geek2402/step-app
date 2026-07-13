@@ -29,6 +29,7 @@ export default function AppUpdateForm({ id }: AppUpdateFormProps) {
   const t = DICT[lang].dev
   const router = useRouter()
   const { user } = useUser()
+  const primaryBtnClass = user?.is_admin === true ? 'btn-primary-admin' : 'btn-primary'
 
   const [isLoading, setIsLoading] = useState(true)
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
@@ -132,7 +133,7 @@ export default function AppUpdateForm({ id }: AppUpdateFormProps) {
 
         <button
           type="submit"
-          className="btn-primary"
+          className={primaryBtnClass}
           style={{
             width: '100%',
             padding: '14px',

@@ -70,23 +70,8 @@ export default function DashboardSidebar() {
         >
           <Image src="/image/logo/icon.svg" alt="" width={24} height={24} priority />
           Step
-          {isAdmin && (
-            <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 600,
-                color: AMBER,
-                background: accentTint,
-                padding: '2px 7px',
-                borderRadius: 'var(--radius-sm)',
-                marginLeft: '2px',
-              }}
-            >
-              {t.adminBadge}
-            </span>
-          )}
         </Link>
-        <LangToggle size="sm" />
+        <LangToggle size="sm" accent={isAdmin ? 'admin' : 'dev'} />
       </div>
 
       {/* Nav */}

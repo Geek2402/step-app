@@ -18,6 +18,8 @@ export default function DashboardApps() {
   const { lang } = useLanguage()
   const { user } = useUser()
   const t = DICT[lang].dev
+  const isAdmin = user?.is_admin === true
+  const primaryBtnClass = isAdmin ? 'btn-primary-admin' : 'btn-primary'
 
   const [apps, setApps] = useState<App[]>([])
   const [total, setTotal] = useState(0)
@@ -31,7 +33,7 @@ export default function DashboardApps() {
 
   useEffect(() => {
     let cancelled = false
-    const mine = user?.is_admin === true ? { mine: true } : {}
+    const mine = isAdmin ? { mine: true } : {}
     appsClient.list({ ...mine, limit: perPage, offset: (page - 1) * perPage }).then(({ data }) => {
       if (cancelled) return
       if (data) {
@@ -43,11 +45,11 @@ export default function DashboardApps() {
     return () => {
       cancelled = true
     }
-  }, [page, perPage, user])
+  }, [page, perPage, isAdmin])
 
   /** Rafraîchit la page courante depuis GET /v1/apps (appelé après une suppression). */
   const refetchApps = async () => {
-    const mine = user?.is_admin === true ? { mine: true } : {}
+    const mine = isAdmin ? { mine: true } : {}
     const { data } = await appsClient.list({ ...mine, limit: perPage, offset: (page - 1) * perPage })
     if (!data) return
     setApps(data.items)
@@ -70,7 +72,7 @@ export default function DashboardApps() {
         </div>
         <Link
           href={paths.dashboard.createApp}
-          className="btn-primary"
+          className={primaryBtnClass}
           style={{
             padding: '11px 20px',
             fontSize: '14px',
@@ -114,7 +116,7 @@ export default function DashboardApps() {
             </div>
             <Link
               href={paths.dashboard.createApp}
-              className="btn-primary"
+              className={primaryBtnClass}
               style={{
                 marginTop: '14px',
                 padding: '11px 20px',

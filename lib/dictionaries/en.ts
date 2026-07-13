@@ -93,7 +93,6 @@ export const en = {
     navActivities: 'Activities',
     navDocs: 'Documentation',
     navSettings: 'Settings',
-    adminBadge: 'ADMIN',
     logout: 'Log out',
   },
   dev: {
