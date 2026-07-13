@@ -1,11 +1,12 @@
 'use client'
 
 import { useLanguage } from '@/app/providers'
+import { accentColor, type Accent } from '@/lib/ui/accent'
 
 interface LangToggleProps {
   size?: 'sm' | 'md'
   /** Accent du dashboard actif — `dev` (indigo, défaut) ou `admin` (ambre). */
-  accent?: 'dev' | 'admin'
+  accent?: Accent
 }
 
 export default function LangToggle({ size = 'md', accent = 'dev' }: LangToggleProps) {
@@ -13,7 +14,7 @@ export default function LangToggle({ size = 'md', accent = 'dev' }: LangTogglePr
 
   const pad = size === 'sm' ? '4px 8px' : '7px 12px'
   const fs = size === 'sm' ? '11px' : '13px'
-  const activeBg = accent === 'admin' ? 'var(--step-accent-amber)' : 'var(--step-accent-indigo)'
+  const activeBg = accentColor(accent)
 
   return (
     <div

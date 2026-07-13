@@ -6,6 +6,7 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { auditLogClient } from '@/lib/audit-logs/client'
 import type { AuditLog } from '@/types/audit-log'
 import { useAppToken } from '@/contexts/app/app-token-context'
+import { useUser } from '@/contexts/auth/user-context'
 import { Pagination } from '@/components/ui/pagination'
 import type { DateRange } from '@/components/ui/calendar'
 import { DateRangePicker } from './date-range-picker'
@@ -29,6 +30,8 @@ export default function ActivityLogList() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
   const { app, token, reset } = useAppToken()
+  const { user } = useUser()
+  const accent = user?.is_admin === true ? 'admin' : 'dev'
 
   const [logs, setLogs] = useState<AuditLog[]>([])
   const [total, setTotal] = useState(0)
@@ -196,6 +199,7 @@ export default function ActivityLogList() {
           nextLabel={t.nextPage}
           onPageChange={setPage}
           onPerPageChange={handlePerPageChange}
+          accent={accent}
         />
       )}
     </div>

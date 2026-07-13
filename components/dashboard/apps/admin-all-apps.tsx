@@ -257,6 +257,7 @@ export function AdminAllApps({ search }: AdminAllAppsProps) {
         nextLabel={t.nextPage}
         onPageChange={setPage}
         onPerPageChange={handlePerPageChange}
+        accent="admin"
       />
     </div>
   )

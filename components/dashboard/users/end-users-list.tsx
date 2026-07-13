@@ -6,6 +6,7 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { endUsersClient } from '@/lib/end-users/client'
 import type { EndUser } from '@/types/end-user'
 import { useAppToken } from '@/contexts/app/app-token-context'
+import { useUser } from '@/contexts/auth/user-context'
 import { Pagination } from '@/components/ui/pagination'
 import { EndUsersSearch } from './end-users-search'
 import { EndUsersTable } from './end-users-table'
@@ -18,6 +19,8 @@ export default function EndUsersList() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
   const { app, token, reset } = useAppToken()
+  const { user } = useUser()
+  const accent = user?.is_admin === true ? 'admin' : 'dev'
 
   const [endUsers, setEndUsers] = useState<EndUser[]>([])
   const [total, setTotal] = useState(0)
@@ -175,6 +178,7 @@ export default function EndUsersList() {
           nextLabel={t.nextPage}
           onPageChange={setPage}
           onPerPageChange={handlePerPageChange}
+          accent={accent}
         />
       )}
     </div>

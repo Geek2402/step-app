@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
+import { accentColor, accentGradient, type Accent } from '@/lib/ui/accent'
 
 export interface DateRange {
   from: Date
@@ -18,6 +19,8 @@ export interface CalendarRangeProps {
   prevMonthLabel: string
   nextMonthLabel: string
   className?: string
+  /** Accent des jours sélectionnés — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 function startOfMonth(date: Date): Date {
@@ -73,6 +76,7 @@ export function CalendarRange({
   prevMonthLabel,
   nextMonthLabel,
   className,
+  accent = 'dev',
 }: CalendarRangeProps) {
   const [baseMonth, setBaseMonth] = useState(() => startOfMonth(value.from))
   const [draftFrom, setDraftFrom] = useState<Date | null>(null)
@@ -167,9 +171,9 @@ export function CalendarRange({
                     )}
                     style={{
                       background: isEdge
-                        ? 'var(--step-gradient-primary)'
+                        ? accentGradient(accent)
                         : inRange
-                          ? 'color-mix(in oklch, var(--step-accent-indigo) 18%, transparent)'
+                          ? `color-mix(in oklch, ${accentColor(accent)} 18%, transparent)`
                           : 'transparent',
                     }}
                   >

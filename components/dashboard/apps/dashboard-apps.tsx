@@ -155,6 +155,7 @@ export default function DashboardApps() {
           nextLabel={t.nextPage}
           onPageChange={setPage}
           onPerPageChange={handlePerPageChange}
+          accent={isAdmin ? 'admin' : 'dev'}
         />
       )}
 

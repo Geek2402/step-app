@@ -1,6 +1,7 @@
 'use client'
 
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
+import { accentGradient, type Accent } from '@/lib/ui/accent'
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 
 export interface PaginationProps {
@@ -13,6 +14,8 @@ export interface PaginationProps {
   nextLabel: string
   onPageChange: (page: number) => void
   onPerPageChange: (perPage: number) => void
+  /** Accent du badge de page courante et du select — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 /**
@@ -29,6 +32,7 @@ export function Pagination({
   nextLabel,
   onPageChange,
   onPerPageChange,
+  accent = 'dev',
 }: PaginationProps) {
   return (
     <div
@@ -50,12 +54,12 @@ export function Pagination({
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         <span style={{ fontSize: '13px', color: 'var(--step-text-tertiary)' }}>{perPageLabel}</span>
         <Select value={String(perPage)} onValueChange={(v) => onPerPageChange(Number(v))}>
-          <SelectTrigger>
+          <SelectTrigger accent={accent}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             {perPageOptions.map((n) => (
-              <SelectItem key={n} value={String(n)}>
+              <SelectItem key={n} value={String(n)} accent={accent}>
                 {n}
               </SelectItem>
             ))}
@@ -97,7 +101,7 @@ export function Pagination({
         >
           <span
             style={{
-              background: 'var(--step-gradient-primary)',
+              background: accentGradient(accent),
               color: 'var(--step-bg-base)',
               fontWeight: 700,
               borderRadius: 'var(--radius-md)',

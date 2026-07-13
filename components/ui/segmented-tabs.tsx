@@ -1,5 +1,7 @@
 'use client'
 
+import { accentGradient, type Accent } from '@/lib/ui/accent'
+
 export interface SegmentedTabOption<T extends string> {
   value: T
   label: string
@@ -9,10 +11,12 @@ export interface SegmentedTabsProps<T extends string> {
   value: T
   onChange: (value: T) => void
   options: SegmentedTabOption<T>[]
+  /** Accent de l'onglet actif — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 /** Sélecteur à onglets en pilule (2 à 3 segments) — tokens du design system Step. */
-export function SegmentedTabs<T extends string>({ value, onChange, options }: SegmentedTabsProps<T>) {
+export function SegmentedTabs<T extends string>({ value, onChange, options, accent = 'dev' }: SegmentedTabsProps<T>) {
   return (
     <div
       style={{
@@ -39,7 +43,7 @@ export function SegmentedTabs<T extends string>({ value, onChange, options }: Se
               borderRadius: 'var(--radius-sm)',
               border: 'none',
               cursor: 'pointer',
-              background: active ? 'var(--step-gradient-primary)' : 'transparent',
+              background: active ? accentGradient(accent) : 'transparent',
               color: active ? 'var(--step-bg-base)' : 'var(--step-text-secondary)',
             }}
           >

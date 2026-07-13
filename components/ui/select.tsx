@@ -3,6 +3,7 @@
 import { Select as SelectPrimitive } from 'radix-ui'
 import { CaretDownIcon, CaretUpIcon, CheckIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
+import { accentColor, type Accent } from '@/lib/ui/accent'
 
 export const Select = SelectPrimitive.Root
 export const SelectValue = SelectPrimitive.Value
@@ -12,19 +13,22 @@ export const SelectGroup = SelectPrimitive.Group
 export function SelectTrigger({
   className,
   children,
+  accent = 'dev',
+  style,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
+}: React.ComponentProps<typeof SelectPrimitive.Trigger> & { accent?: Accent }) {
   return (
     <SelectPrimitive.Trigger
       className={cn(
         'inline-flex items-center justify-between gap-2 outline-none cursor-pointer',
         'bg-(--step-bg-input) border border-(--step-border-strong) rounded-(--radius-md)',
         'px-2.5 py-1.5 text-[13px] font-medium text-(--step-text-primary) font-mono',
-        'focus:border-(--step-accent-indigo)',
+        'focus:border-(--select-accent)',
         'data-[placeholder]:text-(--step-text-faint)',
         'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
         className,
       )}
+      style={{ ...style, ['--select-accent' as string]: accentColor(accent) }}
       {...props}
     >
       {children}
@@ -69,8 +73,13 @@ export function SelectContent({
   )
 }
 
-/** Option du select — texte en mono (valeurs numériques), coché en accent indigo. */
-export function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
+/** Option du select — texte en mono (valeurs numériques), coché en accent `dev` (indigo, défaut) ou `admin` (ambre). */
+export function SelectItem({
+  className,
+  children,
+  accent = 'dev',
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.Item> & { accent?: Accent }) {
   return (
     <SelectPrimitive.Item
       className={cn(
@@ -84,7 +93,7 @@ export function SelectItem({ className, children, ...props }: React.ComponentPro
       {...props}
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator className="text-(--step-accent-indigo)">
+      <SelectPrimitive.ItemIndicator style={{ color: accentColor(accent) }}>
         <CheckIcon size={14} weight="bold" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
