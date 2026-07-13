@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
+import { useUser } from '@/contexts/auth/user-context'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { appsClient } from '@/lib/apps/client'
 import type { App } from '@/types/app'
@@ -15,6 +16,7 @@ const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
 export default function DashboardApps() {
   const { lang } = useLanguage()
+  const { user } = useUser()
   const t = DICT[lang].dev
 
   const [apps, setApps] = useState<App[]>([])
@@ -29,7 +31,8 @@ export default function DashboardApps() {
 
   useEffect(() => {
     let cancelled = false
-    appsClient.list({ limit: perPage, offset: (page - 1) * perPage }).then(({ data }) => {
+    const mine = user?.is_admin === true ? { mine: true } : {}
+    appsClient.list({ ...mine, limit: perPage, offset: (page - 1) * perPage }).then(({ data }) => {
       if (cancelled) return
       if (data) {
         setApps(data.items)
@@ -40,11 +43,12 @@ export default function DashboardApps() {
     return () => {
       cancelled = true
     }
-  }, [page, perPage])
+  }, [page, perPage, user])
 
   /** Rafraîchit la page courante depuis GET /v1/apps (appelé après une suppression). */
   const refetchApps = async () => {
-    const { data } = await appsClient.list({ limit: perPage, offset: (page - 1) * perPage })
+    const mine = user?.is_admin === true ? { mine: true } : {}
+    const { data } = await appsClient.list({ ...mine, limit: perPage, offset: (page - 1) * perPage })
     if (!data) return
     setApps(data.items)
     setTotal(data.total)
