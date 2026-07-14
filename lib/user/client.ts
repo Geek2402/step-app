@@ -11,6 +11,8 @@ import {
 } from '@/types/user'
 
 interface ListUsersParams {
+  /** Recherche par nom, prénom ou email. */
+  search?: string
   limit?: number
   offset?: number
 }
