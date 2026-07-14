@@ -7,12 +7,15 @@ import { DICT } from '@/lib/dictionaries/dictionary'
 import { useAppToken } from '@/contexts/app/app-token-context'
 import { appTokenLookupSchema, type AppTokenLookupValues } from '@/types/app'
 import ButtonSpinner from '@/components/auth/button-spinner'
+import { accentButtonClass, type Accent } from '@/lib/ui/accent'
 
 export interface AppTokenFormProps {
   /** Titre du formulaire — par défaut, la copie orientée "utilisateurs" (page `/dashboard/users`). */
   title?: string
   /** Sous-titre du formulaire — par défaut, la copie orientée "utilisateurs". */
   subtitle?: string
+  /** Accent du bouton de soumission — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 /**
@@ -21,7 +24,7 @@ export interface AppTokenFormProps {
  * Réutilisé par les pages `/dashboard/users` et `/dashboard/activities` avec des copies
  * différentes via `title`/`subtitle`.
  */
-export default function AppTokenForm({ title, subtitle }: AppTokenFormProps) {
+export default function AppTokenForm({ title, subtitle, accent = 'dev' }: AppTokenFormProps) {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
   const { isLoading, error, lookup } = useAppToken()
@@ -68,7 +71,7 @@ export default function AppTokenForm({ title, subtitle }: AppTokenFormProps) {
 
         <button
           type="submit"
-          className="btn-primary"
+          className={accentButtonClass(accent)}
           style={{
             width: '100%',
             padding: '14px',
