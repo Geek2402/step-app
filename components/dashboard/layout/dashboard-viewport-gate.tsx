@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { MonitorIcon, SignOutIcon } from '@phosphor-icons/react'
 import { useLanguage } from '@/app/providers'
+import { DICT } from '@/lib/dictionaries/dictionary'
 import { paths } from '@/paths'
 import { authClient } from '@/lib/auth/client'
 import LangToggle from '@/components/ui/lang-toggle'
@@ -18,20 +19,7 @@ import LangToggle from '@/components/ui/lang-toggle'
 export default function DashboardViewportGate() {
   const { lang } = useLanguage()
   const router = useRouter()
-
-  const copy = lang === 'fr'
-    ? {
-        title: 'Écran trop petit',
-        body: "Le dashboard Step n'est pas encore optimisé pour les petits écrans. Reviens depuis un ordinateur, ou agrandis la fenêtre.",
-        backHome: "Retour à l'accueil",
-        logout: 'Se déconnecter',
-      }
-    : {
-        title: 'Screen too small',
-        body: "The Step dashboard isn't optimized for small screens yet. Come back from a computer, or widen your window.",
-        backHome: 'Back to home',
-        logout: 'Sign out',
-      }
+  const t = DICT[lang].sidebar
 
   async function handleLogout() {
     await authClient.logout()
@@ -130,7 +118,7 @@ export default function DashboardViewportGate() {
           </div>
 
           <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--step-text-primary)', marginBottom: '8px' }}>
-            {copy.title}
+            {t.viewportGateTitle}
           </div>
           <div
             style={{
@@ -140,7 +128,7 @@ export default function DashboardViewportGate() {
               marginBottom: '24px',
             }}
           >
-            {copy.body}
+            {t.viewportGateBody}
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
@@ -156,7 +144,7 @@ export default function DashboardViewportGate() {
                 textDecoration: 'none',
               }}
             >
-              {copy.backHome}
+              {t.viewportGateBackHome}
             </Link>
             <button
               type="button"
@@ -177,7 +165,7 @@ export default function DashboardViewportGate() {
               }}
             >
               <SignOutIcon size={16} />
-              {copy.logout}
+              {t.viewportGateLogout}
             </button>
           </div>
         </div>

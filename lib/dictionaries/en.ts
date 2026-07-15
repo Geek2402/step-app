@@ -95,6 +95,10 @@ export const en = {
     navDocs: 'Documentation',
     navSettings: 'Settings',
     logout: 'Log out',
+    viewportGateTitle: 'Screen too small',
+    viewportGateBody: "The Step dashboard isn't optimized for small screens yet. Come back from a computer, or widen your window.",
+    viewportGateBackHome: 'Back to home',
+    viewportGateLogout: 'Sign out',
   },
   dev: {
     sidebarLabel: 'DEV DASHBOARD',

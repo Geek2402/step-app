@@ -95,6 +95,11 @@ export const fr = {
     navDocs: 'Documentation',
     navSettings: 'Paramètres',
     logout: 'Déconnexion',
+    viewportGateTitle: 'Écran trop petit',
+    viewportGateBody:
+      "Le dashboard Step n'est pas encore optimisé pour les petits écrans. Reviens depuis un ordinateur, ou agrandis la fenêtre.",
+    viewportGateBackHome: "Retour à l'accueil",
+    viewportGateLogout: 'Se déconnecter',
   },
   dev: {
     sidebarLabel: 'DASHBOARD DEV',
