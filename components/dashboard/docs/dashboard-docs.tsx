@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
+import { useUser } from '@/contexts/auth/user-context'
 import { SwaggerBanner } from './swagger-banner'
 import { DocsSidebar, type DocsSection } from './docs-sidebar'
 import { DocsPrerequisites } from './docs-prerequisites'
@@ -13,6 +14,8 @@ import { ENDPOINTS } from './endpoints-data'
 export default function DashboardDocs() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
+  const { user } = useUser()
+  const accent = user?.is_admin === true ? 'admin' : 'dev'
 
   const [section, setSection] = useState<DocsSection>('prerequisites')
   const [selectedEndpointId, setSelectedEndpointId] = useState<string>(ENDPOINTS[0].id)
@@ -47,6 +50,7 @@ export default function DashboardDocs() {
               groupUsers: t.docsRefEndpointsGroupUsers,
               groupAuth: t.docsRefEndpointsGroupAuth,
             }}
+            accent={accent}
           />
         </div>
 
@@ -57,6 +61,7 @@ export default function DashboardDocs() {
               bodyPrefix={t.docsPrereqBodyPrefix}
               linkLabel={t.docsPrereqLinkLabel}
               bodySuffix={t.docsPrereqBodySuffix}
+              accent={accent}
             />
           )}
 
@@ -67,6 +72,7 @@ export default function DashboardDocs() {
               stepInstallLabel={t.docsInstallStepInstall}
               stepInitLabel={t.docsInstallStepInit}
               stepCreateLabel={t.docsInstallStepCreate}
+              accent={accent}
             />
           )}
 
@@ -89,6 +95,7 @@ export default function DashboardDocs() {
                 noContent: t.docsNoContent,
                 selectEndpointHint: t.docsSelectEndpointHint,
               }}
+              accent={accent}
             />
           )}
         </div>

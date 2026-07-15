@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { Lang } from '@/lib/types'
 import { SegmentedTabs } from '@/components/ui/segmented-tabs'
 import CodeBlock from '@/components/ui/code-block'
+import type { Accent } from '@/lib/ui/accent'
 import type { EndpointDoc, EndpointParam } from './endpoints-data'
 import { buildNodeSample, buildPythonSample, buildRawSample, getMethodColor, CodeSample } from './endpoint-code-samples'
 
@@ -29,10 +30,12 @@ export interface DocsReferenceProps {
   endpoint: EndpointDoc | undefined
   lang: Lang
   labels: DocsReferenceLabels
+  /** Accent des onglets Node/Python/HTTP brut et du badge de méthode — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 /** Contenu de la section "Documentation" : détail complet d'un endpoint, sous 3 angles (Node/Python/HTTP brut). */
-export function DocsReference({ endpoint, lang, labels }: DocsReferenceProps) {
+export function DocsReference({ endpoint, lang, labels, accent = 'dev' }: DocsReferenceProps) {
   const [tab, setTab] = useState<RefTab>('node')
 
   if (!endpoint) {
@@ -49,7 +52,7 @@ export function DocsReference({ endpoint, lang, labels }: DocsReferenceProps) {
             fontFamily: 'var(--font-jetbrains-mono)',
             fontSize: '12px',
             fontWeight: 700,
-            color: getMethodColor(endpoint.method),
+            color: getMethodColor(endpoint.method, accent),
           }}
         >
           {endpoint.method}
@@ -82,11 +85,12 @@ export function DocsReference({ endpoint, lang, labels }: DocsReferenceProps) {
           { value: 'python', label: labels.tabPython },
           { value: 'raw', label: labels.tabRaw },
         ]}
+        accent={accent}
       />
 
       {tab === 'node' && <CodeSample code={buildNodeSample(endpoint)} />}
       {tab === 'python' && <CodeSample code={buildPythonSample(endpoint)} />}
-      {tab === 'raw' && <RawSample endpoint={endpoint} labels={labels} />}
+      {tab === 'raw' && <RawSample endpoint={endpoint} labels={labels} accent={accent} />}
 
       <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--step-text-muted)', margin: '24px 0 10px' }}>
         {labels.fieldResponse} — <span style={{ fontFamily: 'var(--font-jetbrains-mono)' }}>{endpoint.responseStatus}</span>
@@ -179,14 +183,14 @@ function ParamTable({
   )
 }
 
-function RawSample({ endpoint, labels }: { endpoint: EndpointDoc; labels: DocsReferenceLabels }) {
+function RawSample({ endpoint, labels, accent }: { endpoint: EndpointDoc; labels: DocsReferenceLabels; accent: Accent }) {
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL ?? ''
   const sample = buildRawSample(endpoint, backendUrl)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <CodeBlock>
-        <span style={{ color: getMethodColor(endpoint.method), fontWeight: 700 }}>{sample.method}</span> {sample.url}
+        <span style={{ color: getMethodColor(endpoint.method, accent), fontWeight: 700 }}>{sample.method}</span> {sample.url}
       </CodeBlock>
 
       {sample.headers.length > 0 && (

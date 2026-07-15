@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import CodeBlock from '@/components/ui/code-block'
 import { SegmentedTabs } from '@/components/ui/segmented-tabs'
+import type { Accent } from '@/lib/ui/accent'
 import { ENDPOINTS } from './endpoints-data'
 import { buildNodeSample, buildPythonSample, CodeSample } from './endpoint-code-samples'
 
@@ -16,6 +17,8 @@ export interface DocsInstallationProps {
   stepInstallLabel: string
   stepInitLabel: string
   stepCreateLabel: string
+  /** Accent des onglets Node/Python — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 /** Contenu de la section "Installation" : node/python — package, init du client, premier appel. */
@@ -25,6 +28,7 @@ export function DocsInstallation({
   stepInstallLabel,
   stepInitLabel,
   stepCreateLabel,
+  accent = 'dev',
 }: DocsInstallationProps) {
   const [tab, setTab] = useState<InstallTab>('node')
 
@@ -37,6 +41,7 @@ export function DocsInstallation({
           { value: 'node', label: tabNodeLabel },
           { value: 'python', label: tabPythonLabel },
         ]}
+        accent={accent}
       />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>

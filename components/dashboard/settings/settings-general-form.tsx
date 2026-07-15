@@ -10,6 +10,7 @@ import { userClient } from '@/lib/user/client'
 import { userGeneralInfoSchema, type UserGeneralInfoValues } from '@/types/user'
 import type { ApiErrorMessage } from '@/types/auth'
 import ButtonSpinner from '@/components/auth/button-spinner'
+import { accentButtonClass } from '@/lib/ui/accent'
 
 /** Formulaire "Informations générales" de `/dashboard/settings` — préchargé, PATCH /v1/users/{id}. */
 export function SettingsGeneralForm() {
@@ -17,6 +18,7 @@ export function SettingsGeneralForm() {
   const t = DICT[lang].dev
   const tAuth = DICT[lang].auth
   const { user, refetch } = useUser()
+  const accent = user?.is_admin === true ? 'admin' : 'dev'
 
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [success, setSuccess] = useState(false)
@@ -92,7 +94,7 @@ export function SettingsGeneralForm() {
 
         <button
           type="submit"
-          className="btn-primary"
+          className={accentButtonClass(accent)}
           style={{
             width: '100%',
             padding: '14px',

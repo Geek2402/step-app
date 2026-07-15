@@ -14,6 +14,7 @@ export default function DashboardSettings() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
   const { user, isLoading } = useUser()
+  const accent = user?.is_admin === true ? 'admin' : 'dev'
 
   const [section, setSection] = useState<SettingsSection>('general')
 
@@ -46,6 +47,7 @@ export default function DashboardSettings() {
               password: t.settingsSectionPassword,
               delete: t.settingsSectionDelete,
             }}
+            accent={accent}
           />
         </div>
 

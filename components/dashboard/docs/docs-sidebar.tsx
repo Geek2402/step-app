@@ -2,6 +2,7 @@
 
 import { CaretDownIcon } from '@phosphor-icons/react'
 import type { Lang } from '@/lib/types'
+import { accentColor, type Accent } from '@/lib/ui/accent'
 import { ENDPOINTS } from './endpoints-data'
 import { getMethodColor } from './endpoint-code-samples'
 
@@ -20,6 +21,8 @@ export interface DocsSidebarProps {
     groupUsers: string
     groupAuth: string
   }
+  /** Accent de la section active et des badges de méthode HTTP — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 const SECTIONS: { value: DocsSection; labelKey: keyof DocsSidebarProps['labels'] }[] = [
@@ -29,7 +32,15 @@ const SECTIONS: { value: DocsSection; labelKey: keyof DocsSidebarProps['labels']
 ]
 
 /** Colonne de gauche (1/3) : les 3 sections, "Documentation" se déplie sur la liste des endpoints. */
-export function DocsSidebar({ section, onSectionChange, selectedEndpointId, onSelectEndpoint, lang, labels }: DocsSidebarProps) {
+export function DocsSidebar({
+  section,
+  onSectionChange,
+  selectedEndpointId,
+  onSelectEndpoint,
+  lang,
+  labels,
+  accent = 'dev',
+}: DocsSidebarProps) {
   const usersEndpoints = ENDPOINTS.filter((ep) => ep.category === 'users')
   const authEndpoints = ENDPOINTS.filter((ep) => ep.category === 'auth')
 
@@ -55,8 +66,8 @@ export function DocsSidebar({ section, onSectionChange, selectedEndpointId, onSe
                 fontWeight: 600,
                 textAlign: 'left',
                 cursor: 'pointer',
-                background: isActive ? 'color-mix(in oklch, var(--step-accent-indigo) 18%, transparent)' : 'transparent',
-                color: isActive ? 'var(--step-accent-indigo)' : 'var(--step-text-secondary)',
+                background: isActive ? `color-mix(in oklch, ${accentColor(accent)} 18%, transparent)` : 'transparent',
+                color: isActive ? accentColor(accent) : 'var(--step-text-secondary)',
               }}
             >
               {labels[s.labelKey]}
@@ -80,6 +91,7 @@ export function DocsSidebar({ section, onSectionChange, selectedEndpointId, onSe
                   selectedEndpointId={selectedEndpointId}
                   onSelectEndpoint={onSelectEndpoint}
                   lang={lang}
+                  accent={accent}
                 />
                 <EndpointGroup
                   title={labels.groupAuth}
@@ -87,6 +99,7 @@ export function DocsSidebar({ section, onSectionChange, selectedEndpointId, onSe
                   selectedEndpointId={selectedEndpointId}
                   onSelectEndpoint={onSelectEndpoint}
                   lang={lang}
+                  accent={accent}
                 />
               </div>
             )}
@@ -103,12 +116,14 @@ function EndpointGroup({
   selectedEndpointId,
   onSelectEndpoint,
   lang,
+  accent,
 }: {
   title: string
   endpoints: typeof ENDPOINTS
   selectedEndpointId: string
   onSelectEndpoint: (id: string) => void
   lang: Lang
+  accent: Accent
 }) {
   return (
     <div>
@@ -151,7 +166,7 @@ function EndpointGroup({
                   fontFamily: 'var(--font-jetbrains-mono)',
                   fontSize: '10.5px',
                   fontWeight: 700,
-                  color: getMethodColor(ep.method),
+                  color: getMethodColor(ep.method, accent),
                   width: '38px',
                   flexShrink: 0,
                 }}

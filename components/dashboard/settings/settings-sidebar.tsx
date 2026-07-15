@@ -1,5 +1,7 @@
 'use client'
 
+import { accentColor, type Accent } from '@/lib/ui/accent'
+
 export type SettingsSection = 'general' | 'password' | 'delete'
 
 export interface SettingsSidebarProps {
@@ -10,6 +12,8 @@ export interface SettingsSidebarProps {
     password: string
     delete: string
   }
+  /** Accent de la section active (hors "Supprimer mon compte", toujours rouge) — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 const SECTIONS: { value: SettingsSection; labelKey: keyof SettingsSidebarProps['labels'] }[] = [
@@ -19,7 +23,7 @@ const SECTIONS: { value: SettingsSection; labelKey: keyof SettingsSidebarProps['
 ]
 
 /** Colonne de gauche (1/3) de `/dashboard/settings` : les 3 sections du compte. */
-export function SettingsSidebar({ section, onSectionChange, labels }: SettingsSidebarProps) {
+export function SettingsSidebar({ section, onSectionChange, labels, accent = 'dev' }: SettingsSidebarProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
       {SECTIONS.map((s) => {
@@ -42,12 +46,12 @@ export function SettingsSidebar({ section, onSectionChange, labels }: SettingsSi
               background: isActive
                 ? isDanger
                   ? 'color-mix(in oklch, var(--step-status-error) 18%, transparent)'
-                  : 'color-mix(in oklch, var(--step-accent-indigo) 18%, transparent)'
+                  : `color-mix(in oklch, ${accentColor(accent)} 18%, transparent)`
                 : 'transparent',
               color: isActive
                 ? isDanger
                   ? 'var(--step-status-error)'
-                  : 'var(--step-accent-indigo)'
+                  : accentColor(accent)
                 : isDanger
                   ? 'var(--step-status-error)'
                   : 'var(--step-text-secondary)',

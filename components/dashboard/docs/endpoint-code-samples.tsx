@@ -1,10 +1,11 @@
 import CodeBlock from '@/components/ui/code-block'
+import { accentColor, type Accent } from '@/lib/ui/accent'
 import type { EndpointDoc, HttpMethod } from './endpoints-data'
 
-/** Couleur sémantique associée à une méthode HTTP (convention REST : GET succès, POST indigo, ...). */
-export function getMethodColor(method: HttpMethod): string {
+/** Couleur sémantique associée à une méthode HTTP (convention REST : GET succès, POST accent, ...). */
+export function getMethodColor(method: HttpMethod, accent: Accent = 'dev'): string {
   if (method === 'GET') return 'var(--step-status-success)'
-  if (method === 'POST') return 'var(--step-accent-indigo)'
+  if (method === 'POST') return accentColor(accent)
   if (method === 'PATCH') return 'var(--step-status-warning)'
   return 'var(--step-status-error)'
 }

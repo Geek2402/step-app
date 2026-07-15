@@ -11,6 +11,7 @@ import { userPasswordUpdateSchema, type UserPasswordUpdateValues } from '@/types
 import type { ApiErrorMessage } from '@/types/auth'
 import ButtonSpinner from '@/components/auth/button-spinner'
 import PasswordInput from '@/components/ui/password-input'
+import { accentButtonClass } from '@/lib/ui/accent'
 
 /** Formulaire "Mot de passe" de `/dashboard/settings` — PATCH /v1/users/{id} avec `password` seul. */
 export function SettingsPasswordForm() {
@@ -18,6 +19,7 @@ export function SettingsPasswordForm() {
   const t = DICT[lang].dev
   const tAuth = DICT[lang].auth
   const { user } = useUser()
+  const accent = user?.is_admin === true ? 'admin' : 'dev'
 
   const [apiError, setApiError] = useState<ApiErrorMessage | null>(null)
   const [success, setSuccess] = useState(false)
@@ -85,7 +87,7 @@ export function SettingsPasswordForm() {
 
         <button
           type="submit"
-          className="btn-primary"
+          className={accentButtonClass(accent)}
           style={{
             width: '100%',
             padding: '14px',
