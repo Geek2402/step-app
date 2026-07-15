@@ -137,6 +137,29 @@
   --step-status-warning: oklch(72% 0.15 90);
   --step-status-error: oklch(65% 0.16 30);
   --step-status-expired: oklch(65% 0.15 60);
+
+  /*
+   * Derived tints — the design system defines solid tokens only, but a few
+   * decorative surfaces (hero glow, badge chips, the "popular" pricing card,
+   * the OTP/step icon tile) need low-opacity variants of the accent tokens.
+   * Rather than hand-picking new oklch literals for these, they're derived
+   * from the existing tokens with color-mix(), so they stay in sync if an
+   * accent token ever changes and no new "magic" colors enter the system.
+   */
+  --step-indigo-glow: color-mix(in oklch, var(--step-accent-indigo) 35%, transparent);
+  --step-badge-bg: color-mix(in oklch, var(--step-accent-indigo) 20%, var(--step-bg-base));
+  --step-badge-border: color-mix(in oklch, var(--step-accent-indigo) 45%, transparent);
+  --step-badge-text: color-mix(in oklch, var(--step-accent-indigo) 75%, var(--step-text-primary-strong));
+  --step-icon-tile-bg: color-mix(in oklch, var(--step-accent-indigo) 26%, var(--step-bg-base));
+  --step-accent-tint-strong: color-mix(in oklch, var(--step-accent-indigo) 32%, var(--step-bg-base));
+  --step-accent-border-soft: color-mix(in oklch, var(--step-accent-indigo) 55%, transparent);
+  --step-accent-shadow: color-mix(in oklch, var(--step-accent-indigo) 30%, transparent);
+  --step-success-tint: color-mix(in oklch, var(--step-status-success) 30%, var(--step-bg-base));
+  --step-gradient-panel: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--step-accent-indigo) 28%, var(--step-bg-base)),
+    color-mix(in oklch, var(--step-accent-violet) 26%, var(--step-bg-base))
+  );
 }
 
 /* Force dark mode — Step is dark-only */
@@ -206,4 +229,19 @@
   .status-expired  { color: var(--step-status-expired); }
 
   .accent-admin { color: var(--step-accent-amber); }
+
+  /*
+   * Shared responsive container used by the landing, pricing and marketing
+   * sections. Replaces the repeated maxWidth/margin/padding inline-style
+   * block that was duplicated across landing-nav, landing-hero,
+   * landing-how-it-works, landing-footer and pricing-page. Horizontal
+   * padding is fluid (clamp) instead of a single 64px breakpoint jump.
+   */
+  .step-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding-inline: clamp(20px, 5.5vw, 64px);
+  }
 }

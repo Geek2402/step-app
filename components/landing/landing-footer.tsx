@@ -9,22 +9,17 @@ export default function LandingFooter() {
 
   return (
     <footer
+      className="step-container flex flex-col sm:flex-row items-center justify-between gap-4"
       style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '32px 64px',
-        borderTop: '1px solid oklch(22% 0.01 264)',
+        paddingTop: '32px',
+        paddingBottom: '32px',
+        borderTop: '1px solid var(--step-border-default)',
         fontSize: '14px',
-        color: 'oklch(50% 0.02 264)',
-        maxWidth: '1440px',
-        margin: '0 auto',
-        width: '100%',
-        boxSizing: 'border-box',
+        color: 'var(--step-text-muted)',
       }}
     >
       <div>© 2026 Step</div>
-      <div style={{ display: 'flex', gap: '28px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '28px' }}>
         <span style={{ cursor: 'pointer' }}>GitHub</span>
         <span style={{ cursor: 'pointer' }}>{t.footerStatus}</span>
         <span style={{ cursor: 'pointer' }}>{t.footerContact}</span>

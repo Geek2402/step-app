@@ -63,13 +63,13 @@ export default function SignUpForm() {
 
         {apiError && <div style={apiErrorStyle}>{apiError[lang]}</div>}
 
-        <div style={{ display: 'flex', gap: '16px' }}>
-          <div style={{ flex: 1 }}>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex-1">
             <label style={labelStyle}>{t.firstName}</label>
             <input type="text" placeholder="Ada" style={inputStyle} {...register('first_name')} />
             {errors.first_name && <div style={errorTextStyle}>{t.errors.required}</div>}
           </div>
-          <div style={{ flex: 1 }}>
+          <div className="flex-1">
             <label style={labelStyle}>{t.lastName}</label>
             <input type="text" placeholder="Lovelace" style={inputStyle} {...register('last_name')} />
             {errors.last_name && <div style={errorTextStyle}>{t.errors.required}</div>}

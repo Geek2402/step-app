@@ -31,7 +31,7 @@ export default function AuthShell({ children }: AuthShellProps) {
         position: 'relative',
         overflowX: 'hidden',
         overflowY: 'auto',
-        padding: '40px 0',
+        padding: 'clamp(24px, 6vw, 40px) clamp(16px, 5vw, 24px)',
         boxSizing: 'border-box',
       }}
     >
@@ -41,9 +41,9 @@ export default function AuthShell({ children }: AuthShellProps) {
           top: '-200px',
           left: '50%',
           transform: 'translateX(-50%)',
-          width: '900px',
-          height: '500px',
-          background: 'radial-gradient(ellipse at center, oklch(45% 0.16 275 / 0.28), transparent 70%)',
+          width: 'clamp(480px, 140vw, 900px)',
+          height: 'clamp(280px, 45vw, 500px)',
+          background: 'radial-gradient(ellipse at center, var(--step-indigo-glow), transparent 70%)',
           filter: 'blur(20px)',
           pointerEvents: 'none',
         }}
@@ -52,14 +52,14 @@ export default function AuthShell({ children }: AuthShellProps) {
       <div
         style={{
           position: 'relative',
-          width: '440px',
+          width: 'min(440px, 100%)',
           display: 'flex',
           flexDirection: 'column',
           gap: '28px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ width: '78px' }} />
+          <div style={{ flex: '1 1 0' }} />
           <Link
             href={paths.root}
             style={{
@@ -71,12 +71,13 @@ export default function AuthShell({ children }: AuthShellProps) {
               fontSize: '22px',
               color: 'var(--step-text-primary-strong)',
               textDecoration: 'none',
+              whiteSpace: 'nowrap',
             }}
           >
             <Image src="/image/logo/icon.svg" alt="" width={26} height={26} priority />
             Step
           </Link>
-          <div style={{ width: '78px', display: 'flex', justifyContent: 'flex-end' }}>
+          <div style={{ flex: '1 1 0', display: 'flex', justifyContent: 'flex-end' }}>
             <LangToggle size="sm" />
           </div>
         </div>
@@ -86,7 +87,7 @@ export default function AuthShell({ children }: AuthShellProps) {
             background: 'var(--step-bg-card)',
             border: '1px solid var(--step-border-default)',
             borderRadius: '18px',
-            padding: '40px',
+            padding: 'clamp(24px, 6vw, 40px)',
             boxShadow: '0 30px 80px rgba(0,0,0,0.5)',
           }}
         >

@@ -12,7 +12,7 @@ import { authClient } from '@/lib/auth/client'
 import { verifyOtpRequestSchema, type VerifyOtpRequestValues, type ApiErrorMessage } from '@/types/auth'
 import { usePageTitle } from '@/hooks/use-page-title'
 import AuthShell from '@/components/auth/auth-shell'
-import OtpInputs from '@/components/auth/otp-iputs'
+import OtpInputs from '@/components/auth/otp-inputs'
 import ButtonSpinner from '@/components/auth/button-spinner'
 import {
   ctaStyle,

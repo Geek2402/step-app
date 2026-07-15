@@ -46,7 +46,7 @@ export default function OtpInputs({ digits, onChange }: OtpInputsProps) {
   }
 
   return (
-    <div style={{ display: 'flex', gap: '10px', marginBottom: '24px' }}>
+    <div style={{ display: 'flex', gap: 'clamp(6px, 2vw, 10px)', marginBottom: '24px' }}>
       {digits.map((digit, i) => (
         <input
           key={i}
@@ -62,10 +62,10 @@ export default function OtpInputs({ digits, onChange }: OtpInputsProps) {
             width: '100%',
             aspectRatio: '1',
             textAlign: 'center',
-            background: '#0a0b0f',
-            border: '1px solid oklch(30% 0.01 264)',
+            background: 'var(--step-bg-input)',
+            border: '1px solid var(--step-border-strong)',
             borderRadius: '10px',
-            color: 'oklch(96% 0.01 264)',
+            color: 'var(--step-text-primary)',
             fontSize: '22px',
             fontFamily: 'var(--font-jetbrains-mono)',
             fontWeight: 600,

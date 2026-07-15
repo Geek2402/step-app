@@ -69,15 +69,12 @@ export default function LandingHero() {
 
   return (
     <div
+      className="step-container relative"
       style={{
-        position: 'relative',
-        padding: '100px 64px 90px',
+        paddingTop: 'clamp(56px, 11vw, 100px)',
+        paddingBottom: 'clamp(48px, 9vw, 90px)',
         textAlign: 'center',
         overflow: 'hidden',
-        maxWidth: '1440px',
-        margin: '0 auto',
-        width: '100%',
-        boxSizing: 'border-box',
       }}
     >
       <div
@@ -86,9 +83,9 @@ export default function LandingHero() {
           top: '-160px',
           left: '50%',
           transform: 'translateX(-50%)',
-          width: '900px',
-          height: '400px',
-          background: 'radial-gradient(ellipse at center, oklch(45% 0.16 275 / 0.35), transparent 70%)',
+          width: 'clamp(480px, 140vw, 900px)',
+          height: 'clamp(240px, 45vw, 400px)',
+          background: 'radial-gradient(ellipse at center, var(--step-indigo-glow), transparent 70%)',
           filter: 'blur(10px)',
           pointerEvents: 'none',
         }}
@@ -105,10 +102,10 @@ export default function LandingHero() {
       >
         <div
           style={{
-            fontSize: '14px',
-            color: 'oklch(75% 0.14 275)',
-            background: 'oklch(24% 0.05 275 / 0.5)',
-            border: '1px solid oklch(40% 0.1 275 / 0.6)',
+            fontSize: '13.5px',
+            color: 'var(--step-badge-text)',
+            background: 'var(--step-badge-bg)',
+            border: '1px solid var(--step-badge-border)',
             padding: '7px 16px',
             borderRadius: '100px',
           }}
@@ -118,9 +115,9 @@ export default function LandingHero() {
 
         <h1
           style={{
-            fontSize: '58px',
+            fontSize: 'clamp(32px, 6.5vw, 58px)',
             lineHeight: '1.15',
-            color: 'oklch(97% 0.01 264)',
+            color: 'var(--step-text-primary-strong)',
             margin: 0,
             fontWeight: 700,
             maxWidth: '820px',
@@ -133,7 +130,7 @@ export default function LandingHero() {
               display: 'inline-block',
               width: '3px',
               height: '0.9em',
-              background: 'oklch(68% 0.19 275)',
+              background: 'var(--step-accent-indigo)',
               marginLeft: '4px',
               verticalAlign: 'middle',
               animation: 'caretBlink 1s step-end infinite',
@@ -143,9 +140,9 @@ export default function LandingHero() {
 
         <p
           style={{
-            fontSize: '18px',
+            fontSize: 'clamp(15px, 2vw, 18px)',
             lineHeight: '1.7',
-            color: 'oklch(65% 0.02 264)',
+            color: 'var(--step-text-secondary)',
             maxWidth: '560px',
             margin: 0,
           }}
@@ -153,14 +150,14 @@ export default function LandingHero() {
           {t.heroBody}
         </p>
 
-        <div style={{ display: 'flex', gap: '16px', marginTop: '8px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px', marginTop: '8px' }}>
           {!isAuthenticated && (
             <Link
               href={paths.auth.signUp}
               style={{
-                background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
-                color: '#0a0b0f',
-                padding: '16px 28px',
+                background: 'var(--step-gradient-primary)',
+                color: 'var(--step-bg-base)',
+                padding: 'clamp(13px, 2.5vw, 16px) clamp(22px, 5vw, 28px)',
                 borderRadius: '100px',
                 fontWeight: 600,
                 fontSize: '16px',
@@ -173,9 +170,9 @@ export default function LandingHero() {
           <Link
             href={paths.dashboard.docs}
             style={{
-              border: '1px solid oklch(32% 0.01 264)',
-              color: 'oklch(90% 0.01 264)',
-              padding: '16px 28px',
+              border: '1px solid var(--step-border-strong)',
+              color: 'var(--step-text-primary)',
+              padding: 'clamp(13px, 2.5vw, 16px) clamp(22px, 5vw, 28px)',
               borderRadius: '100px',
               fontSize: '16px',
               background: 'transparent',

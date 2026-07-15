@@ -14,24 +14,15 @@ export default function LandingHowItWorks() {
   ]
 
   return (
-    <div
-      style={{
-        padding: '0 64px 100px',
-        maxWidth: '1440px',
-        margin: '0 auto',
-        width: '100%',
-        boxSizing: 'border-box',
-      }}
-    >
+    <div className="step-container" style={{ paddingBottom: 'clamp(56px, 9vw, 100px)' }}>
       <div
+        className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr]"
         style={{
-          background: 'linear-gradient(180deg, #0e0f16, #0a0b10)',
-          border: '1px solid oklch(26% 0.01 264)',
+          background: 'linear-gradient(180deg, var(--step-bg-card), var(--step-bg-base))',
+          border: '1px solid var(--step-border-default)',
           borderRadius: '20px',
-          padding: '48px',
-          display: 'grid',
-          gridTemplateColumns: '1.1fr 1fr',
-          gap: '48px',
+          padding: 'clamp(24px, 5vw, 48px)',
+          gap: 'clamp(28px, 5vw, 48px)',
           alignItems: 'center',
         }}
       >
@@ -39,7 +30,7 @@ export default function LandingHowItWorks() {
           <div
             style={{
               fontSize: '13px',
-              color: 'oklch(60% 0.02 264)',
+              color: 'var(--step-text-muted)',
               letterSpacing: '0.08em',
               marginBottom: '16px',
             }}
@@ -54,8 +45,8 @@ export default function LandingHowItWorks() {
                     width: '30px',
                     height: '30px',
                     borderRadius: '8px',
-                    background: 'oklch(24% 0.05 275)',
-                    color: 'oklch(80% 0.15 275)',
+                    background: 'var(--step-icon-tile-bg)',
+                    color: 'var(--step-accent-indigo)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -69,7 +60,7 @@ export default function LandingHowItWorks() {
                 <div>
                   <div
                     style={{
-                      color: 'oklch(94% 0.01 264)',
+                      color: 'var(--step-text-primary)',
                       fontWeight: 600,
                       fontSize: '16px',
                     }}
@@ -78,7 +69,7 @@ export default function LandingHowItWorks() {
                   </div>
                   <div
                     style={{
-                      color: 'oklch(60% 0.02 264)',
+                      color: 'var(--step-text-tertiary)',
                       fontSize: '14px',
                       marginTop: '4px',
                     }}
@@ -93,26 +84,27 @@ export default function LandingHowItWorks() {
 
         <div
           style={{
-            background: '#0a0b0f',
-            border: '1px solid oklch(24% 0.01 264)',
+            background: 'var(--step-bg-base)',
+            border: '1px solid var(--step-border-default)',
             borderRadius: '14px',
             padding: '28px',
             fontFamily: 'var(--font-jetbrains-mono)',
             fontSize: '13.5px',
-            color: 'oklch(80% 0.02 264)',
+            color: 'var(--step-text-secondary)',
             lineHeight: 2,
+            overflowX: 'auto',
           }}
         >
-          <div style={{ color: 'oklch(60% 0.02 264)' }}>{t.codeComment}</div>
+          <div style={{ color: 'var(--step-text-tertiary)' }}>{t.codeComment}</div>
           <div>
-            <span style={{ color: 'oklch(70% 0.15 300)' }}>await</span>
+            <span style={{ color: 'var(--step-accent-violet)' }}>await</span>
             {' step.otp.request(email)'}
           </div>
           <div>
-            <span style={{ color: 'oklch(70% 0.15 300)' }}>await</span>
+            <span style={{ color: 'var(--step-accent-violet)' }}>await</span>
             {' step.otp.verify(email, code)'}
           </div>
-          <div style={{ marginTop: '10px', color: 'oklch(75% 0.17 145)' }}>
+          <div style={{ marginTop: '10px', color: 'var(--step-status-success)' }}>
             ✓ {t.sessionCreated}
           </div>
         </div>

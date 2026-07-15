@@ -64,15 +64,12 @@ export default function PricingPage() {
 
       {/* Header */}
       <div
+        className="step-container relative"
         style={{
-          position: 'relative',
-          padding: '72px 64px 56px',
+          paddingTop: 'clamp(48px, 8vw, 72px)',
+          paddingBottom: 'clamp(40px, 7vw, 56px)',
           textAlign: 'center',
           overflow: 'hidden',
-          maxWidth: '1440px',
-          margin: '0 auto',
-          width: '100%',
-          boxSizing: 'border-box',
         }}
       >
         <div
@@ -81,9 +78,9 @@ export default function PricingPage() {
             top: '-160px',
             left: '50%',
             transform: 'translateX(-50%)',
-            width: '900px',
-            height: '400px',
-            background: 'radial-gradient(ellipse at center, oklch(45% 0.16 275 / 0.3), transparent 70%)',
+            width: 'clamp(480px, 140vw, 900px)',
+            height: 'clamp(240px, 45vw, 400px)',
+            background: 'radial-gradient(ellipse at center, var(--step-indigo-glow), transparent 70%)',
             filter: 'blur(10px)',
             pointerEvents: 'none',
           }}
@@ -92,10 +89,10 @@ export default function PricingPage() {
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '22px' }}>
           <div
             style={{
-              fontSize: '14px',
-              color: 'oklch(75% 0.14 275)',
-              background: 'oklch(24% 0.05 275 / 0.5)',
-              border: '1px solid oklch(40% 0.1 275 / 0.6)',
+              fontSize: '13.5px',
+              color: 'var(--step-badge-text)',
+              background: 'var(--step-badge-bg)',
+              border: '1px solid var(--step-badge-border)',
               padding: '7px 16px',
               borderRadius: '100px',
             }}
@@ -105,7 +102,7 @@ export default function PricingPage() {
 
           <h1
             style={{
-              fontSize: '42px',
+              fontSize: 'clamp(28px, 5.5vw, 42px)',
               lineHeight: '1.2',
               color: 'var(--step-text-primary-strong)',
               margin: 0,
@@ -178,7 +175,7 @@ export default function PricingPage() {
                   fontWeight: 700,
                   padding: '2px 7px',
                   borderRadius: '5px',
-                  background: billing === 'annual' ? 'rgba(10,11,15,0.18)' : 'oklch(30% 0.1 145)',
+                  background: billing === 'annual' ? 'rgba(10,11,15,0.18)' : 'var(--step-success-tint)',
                   color: billing === 'annual' ? 'var(--step-bg-alt)' : 'var(--step-status-success)',
                 }}
               >
@@ -191,14 +188,9 @@ export default function PricingPage() {
 
       {/* Plans */}
       <div
+        className="step-container grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
         style={{
-          padding: '0 64px 100px',
-          maxWidth: '1440px',
-          margin: '0 auto',
-          width: '100%',
-          boxSizing: 'border-box',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
+          paddingBottom: 'clamp(56px, 9vw, 100px)',
           gap: '24px',
           alignItems: 'stretch',
         }}
@@ -211,12 +203,12 @@ export default function PricingPage() {
               display: 'flex',
               flexDirection: 'column',
               background: plan.popular
-                ? 'linear-gradient(180deg, oklch(20% 0.05 275), var(--step-bg-card) 40%)'
+                ? `linear-gradient(180deg, var(--step-accent-tint-strong), var(--step-bg-card) 40%)`
                 : 'var(--step-bg-card)',
-              border: plan.popular ? '1px solid oklch(50% 0.14 275)' : '1px solid var(--step-border-default)',
+              border: plan.popular ? '1px solid var(--step-accent-border-soft)' : '1px solid var(--step-border-default)',
               borderRadius: '18px',
-              padding: '32px',
-              boxShadow: plan.popular ? '0 20px 60px oklch(30% 0.1 275 / 0.35)' : 'none',
+              padding: 'clamp(24px, 4vw, 32px)',
+              boxShadow: plan.popular ? '0 20px 60px var(--step-accent-shadow)' : 'none',
             }}
           >
             {plan.popular && (
@@ -244,7 +236,7 @@ export default function PricingPage() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', margin: '20px 0 24px' }}>
-              <span style={{ fontSize: '38px', fontWeight: 700, color: 'var(--step-text-primary-strong)', fontFamily: 'var(--font-jetbrains-mono)' }}>
+              <span style={{ fontSize: 'clamp(30px, 4vw, 38px)', fontWeight: 700, color: 'var(--step-text-primary-strong)', fontFamily: 'var(--font-jetbrains-mono)' }}>
                 {plan.price === t.planEntPrice ? plan.price : `${t.currency}${plan.price}`}
               </span>
               {plan.priceSuffix && (
@@ -296,7 +288,7 @@ export default function PricingPage() {
       {/* FAQ */}
       <div
         style={{
-          padding: '0 64px 100px',
+          padding: '0 clamp(20px, 5.5vw, 64px) clamp(56px, 9vw, 100px)',
           maxWidth: '900px',
           margin: '0 auto',
           width: '100%',
@@ -319,21 +311,13 @@ export default function PricingPage() {
       </div>
 
       {/* Bottom CTA */}
-      <div
-        style={{
-          padding: '0 64px 100px',
-          maxWidth: '1440px',
-          margin: '0 auto',
-          width: '100%',
-          boxSizing: 'border-box',
-        }}
-      >
+      <div className="step-container" style={{ paddingBottom: 'clamp(56px, 9vw, 100px)' }}>
         <div
           style={{
-            background: 'linear-gradient(135deg, oklch(24% 0.06 275), oklch(20% 0.05 300))',
-            border: '1px solid oklch(40% 0.1 275 / 0.6)',
+            background: 'var(--step-gradient-panel)',
+            border: '1px solid var(--step-badge-border)',
             borderRadius: '20px',
-            padding: '48px',
+            padding: 'clamp(28px, 5vw, 48px)',
             textAlign: 'center',
             display: 'flex',
             flexDirection: 'column',
@@ -341,7 +325,7 @@ export default function PricingPage() {
             gap: '20px',
           }}
         >
-          <div style={{ fontSize: '26px', fontWeight: 700, color: 'var(--step-text-primary-strong)' }}>{t.bottomTitle}</div>
+          <div style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, color: 'var(--step-text-primary-strong)' }}>{t.bottomTitle}</div>
           <div style={{ fontSize: '15px', color: 'var(--step-text-secondary)' }}>{t.bottomBody}</div>
           <Link
             href={paths.auth.signUp}
