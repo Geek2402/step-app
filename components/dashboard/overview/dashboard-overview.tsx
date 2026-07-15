@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { DEV_APPS, CHART_DATA_DEV, getAppStatusColor } from '@/lib/mock-data'
+import { paths } from '@/paths'
 import StatCard from '@/components/ui/stat-card'
 import BarChart from '@/components/ui/bar-chart'
 
@@ -33,7 +35,8 @@ export default function DashboardOverview() {
             {t.overviewSubtitle}
           </div>
         </div>
-        <button
+        <Link
+          href={paths.dashboard.createApp}
           style={{
             background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
             color: '#0a0b0f',
@@ -43,10 +46,12 @@ export default function DashboardOverview() {
             fontSize: '14px',
             border: 'none',
             cursor: 'pointer',
+            textDecoration: 'none',
+            display: 'inline-block',
           }}
         >
           {t.newApp}
-        </button>
+        </Link>
       </div>
 
       <div
