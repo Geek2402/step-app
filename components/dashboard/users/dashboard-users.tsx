@@ -12,8 +12,10 @@ function DashboardUsersContent() {
 
 export default function DashboardUsers() {
   return (
-    <AppTokenProvider>
-      <DashboardUsersContent />
-    </AppTokenProvider>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      <AppTokenProvider>
+        <DashboardUsersContent />
+      </AppTokenProvider>
+    </div>
   )
 }
