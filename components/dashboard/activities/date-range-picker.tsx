@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { CalendarRange, type DateRange } from '@/components/ui/calendar'
+import type { Accent } from '@/lib/ui/accent'
 
 export interface DateRangePickerProps {
   value: DateRange
@@ -12,6 +13,8 @@ export interface DateRangePickerProps {
   label: string
   prevMonthLabel: string
   nextMonthLabel: string
+  /** Accent du calendrier — `dev` (indigo, défaut) ou `admin` (ambre). */
+  accent?: Accent
 }
 
 function formatRange(range: DateRange, localeTag: string): string {
@@ -23,7 +26,7 @@ function formatRange(range: DateRange, localeTag: string): string {
  * Bouton déclencheur affichant la plage de dates sélectionnée, ouvrant le calendrier
  * (`CalendarRange`) dans un dropdown. Se referme automatiquement une fois la plage complète choisie.
  */
-export function DateRangePicker({ value, onChange, locale, label, prevMonthLabel, nextMonthLabel }: DateRangePickerProps) {
+export function DateRangePicker({ value, onChange, locale, label, prevMonthLabel, nextMonthLabel, accent = 'dev' }: DateRangePickerProps) {
   const [open, setOpen] = useState(false)
   const localeTag = locale === 'fr' ? 'fr-FR' : 'en-US'
 
@@ -47,6 +50,7 @@ export function DateRangePicker({ value, onChange, locale, label, prevMonthLabel
           locale={locale}
           prevMonthLabel={prevMonthLabel}
           nextMonthLabel={nextMonthLabel}
+          accent={accent}
         />
       </PopoverContent>
     </Popover>

@@ -2,9 +2,9 @@
 
 import { useUser } from '@/contexts/auth/user-context'
 import DashboardActivities from './dashboard-activities'
-import AdminMetrics from './admin-metrics'
+import AdminActivitiesHome from './admin-activities-home'
 
 export default function ActivitiesPageContent() {
   const { user } = useUser()
-  return user?.is_admin ? <AdminMetrics /> : <DashboardActivities />
+  return user?.is_admin ? <AdminActivitiesHome /> : <DashboardActivities />
 }

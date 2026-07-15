@@ -4,13 +4,16 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { auditLogClient } from '@/lib/audit-logs/client'
-import type { AuditLog } from '@/types/audit-log'
+import { auditEventTypeSchema, type AuditLog, type AuditEventType } from '@/types/audit-log'
 import { useAppToken } from '@/contexts/app/app-token-context'
 import { useUser } from '@/contexts/auth/user-context'
 import { Pagination } from '@/components/ui/pagination'
 import type { DateRange } from '@/components/ui/calendar'
 import { DateRangePicker } from './date-range-picker'
+import { EventTypeSelect } from './event-type-select'
 import { ActivityLogTable } from './activity-log-table'
+
+const EVENT_TYPE_OPTIONS = auditEventTypeSchema.options
 
 const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
@@ -38,22 +41,27 @@ export default function ActivityLogList() {
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState<number>(20)
   const [range, setRange] = useState<DateRange>(getDefaultRange)
+  const [eventType, setEventType] = useState<AuditEventType | 'all'>('all')
   const [isLoading, setIsLoading] = useState(true)
   const [copiedLogId, setCopiedLogId] = useState<string | null>(null)
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
-  // Reset la page à 1 quand la plage de dates change — ajustement pendant le rendu plutôt
-  // que dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
-  const [prevRange, setPrevRange] = useState(range)
-  if (range !== prevRange) {
-    setPrevRange(range)
+  // Reset la page à 1 quand la plage de dates ou le type d'évènement change — ajustement pendant
+  // le rendu plutôt que dans un effet (évite un re-render en cascade déclenché par un `setState`
+  // dans un effet).
+  const [prevFilters, setPrevFilters] = useState({ range, eventType })
+  if (prevFilters.range !== range || prevFilters.eventType !== eventType) {
+    setPrevFilters({ range, eventType })
     setPage(1)
   }
 
   // Idem pour le loader : dès que les paramètres de la requête changent, on le réaffiche
   // immédiatement pendant le rendu ; le fetch et son résultat restent dans l'effet ci-dessous.
-  const requestKey = token && app ? `${token}:${app.id}:${page}:${perPage}:${range.from.getTime()}:${range.to.getTime()}` : null
+  const requestKey =
+    token && app
+      ? `${token}:${app.id}:${page}:${perPage}:${range.from.getTime()}:${range.to.getTime()}:${eventType}`
+      : null
   const [pendingKey, setPendingKey] = useState(requestKey)
   if (requestKey !== pendingKey) {
     setPendingKey(requestKey)
@@ -69,6 +77,7 @@ export default function ActivityLogList() {
         offset: (page - 1) * perPage,
         since: range.from.toISOString(),
         until: range.to.toISOString(),
+        event_type: eventType === 'all' ? undefined : eventType,
       })
       .then(({ data }) => {
         if (cancelled) return
@@ -81,7 +90,7 @@ export default function ActivityLogList() {
     return () => {
       cancelled = true
     }
-  }, [token, app, page, perPage, range])
+  }, [token, app, page, perPage, range, eventType])
 
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
@@ -138,14 +147,24 @@ export default function ActivityLogList() {
           <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--step-text-primary-strong)' }}>
             {t.activitiesOfAppPrefix} <span style={{ overflowWrap: 'anywhere' }}>{app.name}</span>
           </div>
-          <DateRangePicker
-            value={range}
-            onChange={setRange}
-            locale={lang}
-            label={t.dateRangeLabel}
-            prevMonthLabel={t.prevMonthLabel}
-            nextMonthLabel={t.nextMonthLabel}
-          />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <EventTypeSelect
+              value={eventType}
+              onChange={setEventType}
+              options={EVENT_TYPE_OPTIONS}
+              allLabel={t.eventTypeAllLabel}
+              accent={accent}
+            />
+            <DateRangePicker
+              value={range}
+              onChange={setRange}
+              locale={lang}
+              label={t.dateRangeLabel}
+              prevMonthLabel={t.prevMonthLabel}
+              nextMonthLabel={t.nextMonthLabel}
+              accent={accent}
+            />
+          </div>
         </div>
       </div>
 

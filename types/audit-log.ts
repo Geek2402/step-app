@@ -61,6 +61,16 @@ export const auditEventTypeSchema = z.enum([
 export type AuditEventType = z.infer<typeof auditEventTypeSchema>
 
 /**
+ * Sous-ensemble de `AuditEventType` excluant les évènements `end_user_*` (utilisateurs finaux
+ * des apps tierces, actor_type `end_user`) — le backend n'exposant pas de filtre `actor_type != x`,
+ * cette exclusion se fait ici, côté catalogue d'évènements proposés. Utilisé pour peupler le
+ * filtre de type d'évènement de la vue admin "Logs des utilisateurs de la plateforme".
+ */
+export const SYSTEM_AUDIT_EVENT_TYPES = auditEventTypeSchema.options.filter(
+  (eventType) => !eventType.startsWith('end_user_')
+)
+
+/**
  * Forme d'une entrée d'audit telle que renvoyée par le backend (`AuditLogRead`).
  */
 export const auditLogSchema = z.object({

@@ -6,7 +6,7 @@ import type { AuditLog, AuditEventType } from '@/types/audit-log'
 export const ACTIVITY_GRID_COLUMNS = '1.6fr 1.6fr 1fr'
 
 /** Met en forme un `AuditEventType` brut ("user_login_success") en libellé lisible ("User Login Success"). */
-function formatEventType(eventType: AuditEventType): string {
+export function formatEventType(eventType: AuditEventType): string {
   return eventType
     .split('_')
     .map((word) => word[0].toUpperCase() + word.slice(1))
