@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
+import { useIsAuthenticated } from '@/lib/auth/use-is-authenticated'
 
 import { paths } from '@/paths'
 
@@ -64,6 +65,7 @@ export default function LandingHero() {
   const { lang } = useLanguage()
   const t = DICT[lang].landing
   const displayText = useTypewriter(t.phrases as string[], lang)
+  const isAuthenticated = useIsAuthenticated()
 
   return (
     <div
@@ -152,20 +154,22 @@ export default function LandingHero() {
         </p>
 
         <div style={{ display: 'flex', gap: '16px', marginTop: '8px' }}>
-          <Link
-            href={paths.auth.signUp}
-            style={{
-              background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
-              color: '#0a0b0f',
-              padding: '16px 28px',
-              borderRadius: '100px',
-              fontWeight: 600,
-              fontSize: '16px',
-              textDecoration: 'none',
-            }}
-          >
-            {t.cta1}
-          </Link>
+          {!isAuthenticated && (
+            <Link
+              href={paths.auth.signUp}
+              style={{
+                background: 'linear-gradient(135deg, oklch(68% 0.19 275), oklch(65% 0.16 300))',
+                color: '#0a0b0f',
+                padding: '16px 28px',
+                borderRadius: '100px',
+                fontWeight: 600,
+                fontSize: '16px',
+                textDecoration: 'none',
+              }}
+            >
+              {t.cta1}
+            </Link>
+          )}
           <Link
             href={paths.dashboard.docs}
             style={{

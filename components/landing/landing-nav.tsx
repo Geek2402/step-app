@@ -5,12 +5,14 @@ import Image from 'next/image'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import LangToggle from '@/components/ui/lang-toggle'
+import { useIsAuthenticated } from '@/lib/auth/use-is-authenticated'
 
 import { paths } from '@/paths'
 
 export default function LandingNav() {
   const { lang } = useLanguage()
   const t = DICT[lang].landing
+  const isAuthenticated = useIsAuthenticated()
 
   return (
     <nav
@@ -52,14 +54,16 @@ export default function LandingNav() {
 
       <div style={{ display: 'flex', gap: '16px', alignItems: 'center', fontSize: '15px', flexShrink: 0 }}>
         <LangToggle size="md" />
+        {!isAuthenticated && (
+          <Link
+            href={paths.auth.signIn}
+            style={{ color: 'oklch(88% 0.01 264)', whiteSpace: 'nowrap', flexShrink: 0, textDecoration: 'none' }}
+          >
+            {t.navLogin}
+          </Link>
+        )}
         <Link
-          href={paths.auth.signIn}
-          style={{ color: 'oklch(88% 0.01 264)', whiteSpace: 'nowrap', flexShrink: 0, textDecoration: 'none' }}
-        >
-          {t.navLogin}
-        </Link>
-        <Link
-          href={paths.auth.signUp}
+          href={isAuthenticated ? paths.dashboard.overview : paths.auth.signUp}
           style={{
             background: 'oklch(97% 0.01 264)',
             color: '#0a0b0f',
@@ -71,7 +75,7 @@ export default function LandingNav() {
             textDecoration: 'none',
           }}
         >
-          {t.ctaStart}
+          {isAuthenticated ? t.ctaDashboard : t.ctaStart}
         </Link>
       </div>
     </nav>

@@ -6,6 +6,7 @@ export const fr = {
     navPricing: 'pricing',
     navLogin: 'Connexion',
     ctaStart: 'Commencer',
+    ctaDashboard: 'Dashboard',
     badge: 'Authentification pour développeurs',
     heroBody: 'Enregistrez vos apps, offrez une connexion par code à usage unique et suivez chaque utilisateur — sans infrastructure à gérer.',
     cta1: 'Créer un compte',

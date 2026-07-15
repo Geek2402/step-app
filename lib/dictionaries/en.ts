@@ -6,6 +6,7 @@ export const en = {
     navPricing: 'pricing',
     navLogin: 'Log in',
     ctaStart: 'Get started',
+    ctaDashboard: 'Dashboard',
     badge: 'Authentication for developers',
     heroBody: 'Register your apps, offer single-use email code sign-in, and track every user — with no infrastructure to run.',
     cta1: 'Create an account',
