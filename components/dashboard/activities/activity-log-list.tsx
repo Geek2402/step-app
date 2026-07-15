@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { auditLogClient } from '@/lib/audit-logs/client'
-import { auditEventTypeSchema, type AuditLog, type AuditEventType } from '@/types/audit-log'
+import { END_USER_AUDIT_EVENT_TYPES, type AuditLog, type AuditEventType } from '@/types/audit-log'
+import { formatEventType } from '@/lib/dictionaries/audit-event-labels'
 import { useAppToken } from '@/contexts/app/app-token-context'
 import { useUser } from '@/contexts/auth/user-context'
 import { Pagination } from '@/components/ui/pagination'
@@ -12,8 +13,6 @@ import type { DateRange } from '@/components/ui/calendar'
 import { DateRangePicker } from './date-range-picker'
 import { EventTypeSelect } from './event-type-select'
 import { ActivityLogTable } from './activity-log-table'
-
-const EVENT_TYPE_OPTIONS = auditEventTypeSchema.options
 
 const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
@@ -151,8 +150,9 @@ export default function ActivityLogList() {
             <EventTypeSelect
               value={eventType}
               onChange={setEventType}
-              options={EVENT_TYPE_OPTIONS}
+              options={END_USER_AUDIT_EVENT_TYPES}
               allLabel={t.eventTypeAllLabel}
+              formatLabel={(type) => formatEventType(type, lang)}
               accent={accent}
             />
             <DateRangePicker
@@ -200,6 +200,7 @@ export default function ActivityLogList() {
             colDate={t.colDate}
             systemActorLabel={t.systemActorLabel}
             formatDate={formatDate}
+            formatEventType={(type) => formatEventType(type, lang)}
             copyEmailLabel={t.copyEmailLabel}
             copiedLogId={copiedLogId}
             onCopyEmail={handleCopyEmail}

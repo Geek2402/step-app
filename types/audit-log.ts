@@ -71,6 +71,15 @@ export const SYSTEM_AUDIT_EVENT_TYPES = auditEventTypeSchema.options.filter(
 )
 
 /**
+ * Sous-ensemble de `AuditEventType` concernant uniquement les end-users d'une app (`end_user_*`).
+ * Utilisé pour peupler le filtre de type d'évènement de la vue "logs des utilisateurs d'une app"
+ * (`ActivityLogList`), par opposition aux logs des comptes de la plateforme elle-même.
+ */
+export const END_USER_AUDIT_EVENT_TYPES = auditEventTypeSchema.options.filter((eventType) =>
+  eventType.startsWith('end_user_')
+)
+
+/**
  * Forme d'une entrée d'audit telle que renvoyée par le backend (`AuditLogRead`).
  */
 export const auditLogSchema = z.object({

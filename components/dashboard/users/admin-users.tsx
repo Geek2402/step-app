@@ -8,7 +8,15 @@ import { useUser } from '@/contexts/auth/user-context'
 import type { User } from '@/types/user'
 import { Pagination } from '@/components/ui/pagination'
 import ButtonSpinner from '@/components/auth/button-spinner'
-import { MagnifyingGlassIcon, CheckCircleIcon, ProhibitIcon, ShieldCheckIcon, ShieldSlashIcon } from '@phosphor-icons/react'
+import {
+  MagnifyingGlassIcon,
+  CheckCircleIcon,
+  ProhibitIcon,
+  ShieldCheckIcon,
+  ShieldSlashIcon,
+  CopyIcon,
+  CheckIcon,
+} from '@phosphor-icons/react'
 
 const PER_PAGE_OPTIONS = [10, 20, 50, 100] as const
 const SEARCH_DEBOUNCE_MS = 300
@@ -35,6 +43,7 @@ export default function AdminUsers() {
   const [search, setSearch] = useState('')
 
   const [updatingId, setUpdatingId] = useState<string | null>(null)
+  const [copiedEmailId, setCopiedEmailId] = useState<string | null>(null)
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
@@ -76,6 +85,12 @@ export default function AdminUsers() {
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
+  }
+
+  const handleCopyEmail = async (target: User) => {
+    await navigator.clipboard.writeText(target.email)
+    setCopiedEmailId(target.id)
+    setTimeout(() => setCopiedEmailId((current) => (current === target.id ? null : current)), 2000)
   }
 
   /** Bascule un utilisateur entre actif/inactif, optimiste avec rollback si l'API échoue. */
@@ -216,17 +231,39 @@ export default function AdminUsers() {
                     {isSelf && <span style={{ color: 'var(--step-text-faint)', fontWeight: 400 }}> {t.youLabel}</span>}
                   </div>
 
-                  <div
-                    title={u.email}
-                    style={{
-                      fontFamily: 'var(--font-jetbrains-mono)',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      minWidth: 0,
-                    }}
-                  >
-                    {u.email}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                    <div
+                      title={u.email}
+                      style={{
+                        fontFamily: 'var(--font-jetbrains-mono)',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                        minWidth: 0,
+                      }}
+                    >
+                      {u.email}
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={t.copyEmailLabel}
+                      onClick={() => handleCopyEmail(u)}
+                      style={{
+                        flexShrink: 0,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '24px',
+                        height: '24px',
+                        borderRadius: 'var(--radius-sm)',
+                        border: 'none',
+                        background: 'transparent',
+                        color: copiedEmailId === u.id ? 'var(--step-status-success)' : 'var(--step-text-faint)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {copiedEmailId === u.id ? <CheckIcon size={13} weight="bold" /> : <CopyIcon size={13} />}
+                    </button>
                   </div>
 
                   <div style={{ fontWeight: 600, color: u.is_admin ? 'var(--step-accent-amber)' : 'var(--step-text-tertiary)' }}>

@@ -56,6 +56,7 @@ export function SelectContent({
           'z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden outline-none',
           'bg-(--step-bg-card) border border-(--step-border-default) rounded-(--radius-lg) p-1',
           'shadow-[0_8px_24px_rgba(0,0,0,0.35)]',
+          'max-h-[min(320px,var(--radix-select-content-available-height))]',
           'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
           className,
         )}
@@ -64,7 +65,9 @@ export function SelectContent({
         <SelectPrimitive.ScrollUpButton className="flex items-center justify-center py-1 text-(--step-text-tertiary)">
           <CaretUpIcon size={12} />
         </SelectPrimitive.ScrollUpButton>
-        <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
+        <SelectPrimitive.Viewport className="max-h-[calc(min(320px,var(--radix-select-content-available-height))-8px)] overflow-y-auto">
+          {children}
+        </SelectPrimitive.Viewport>
         <SelectPrimitive.ScrollDownButton className="flex items-center justify-center py-1 text-(--step-text-tertiary)">
           <CaretDownIcon size={12} />
         </SelectPrimitive.ScrollDownButton>

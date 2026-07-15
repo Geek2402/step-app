@@ -5,14 +5,6 @@ import type { AuditLog, AuditEventType } from '@/types/audit-log'
 
 export const ACTIVITY_GRID_COLUMNS = '1.6fr 1.6fr 1fr'
 
-/** Met en forme un `AuditEventType` brut ("user_login_success") en libellé lisible ("User Login Success"). */
-export function formatEventType(eventType: AuditEventType): string {
-  return eventType
-    .split('_')
-    .map((word) => word[0].toUpperCase() + word.slice(1))
-    .join(' ')
-}
-
 /** Teinte sémantique d'un type d'évènement, dérivée de son nom (échec/refus vs succès vs neutre). */
 function getEventToneColor(eventType: AuditEventType): string {
   if (/failed|denied|invalid|deleted/.test(eventType)) return 'var(--step-status-error)'
@@ -24,6 +16,7 @@ function getEventToneColor(eventType: AuditEventType): string {
 export interface ActivityLogRowProps {
   log: AuditLog
   systemActorLabel: string
+  eventTypeText: string
   dateText: string
   copyEmailLabel: string
   isEmailCopied: boolean
@@ -31,7 +24,15 @@ export interface ActivityLogRowProps {
 }
 
 /** Ligne d'une entrée d'audit — acteur (email copiable et tronqué, ou "système"), type d'évènement teinté, date. */
-export function ActivityLogRow({ log, systemActorLabel, dateText, copyEmailLabel, isEmailCopied, onCopyEmail }: ActivityLogRowProps) {
+export function ActivityLogRow({
+  log,
+  systemActorLabel,
+  eventTypeText,
+  dateText,
+  copyEmailLabel,
+  isEmailCopied,
+  onCopyEmail,
+}: ActivityLogRowProps) {
   return (
     <div
       style={{
@@ -81,8 +82,19 @@ export function ActivityLogRow({ log, systemActorLabel, dateText, copyEmailLabel
           </button>
         )}
       </div>
-      <div style={{ fontFamily: 'var(--font-jetbrains-mono)', fontWeight: 600, color: getEventToneColor(log.event_type) }}>
-        {formatEventType(log.event_type)}
+      <div
+        title={eventTypeText}
+        style={{
+          fontFamily: 'var(--font-jetbrains-mono)',
+          fontWeight: 600,
+          color: getEventToneColor(log.event_type),
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+          minWidth: 0,
+        }}
+      >
+        {eventTypeText}
       </div>
       <div style={{ color: 'var(--step-text-tertiary)' }}>{dateText}</div>
     </div>

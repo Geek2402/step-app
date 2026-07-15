@@ -5,6 +5,7 @@ import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { auditLogClient } from '@/lib/audit-logs/client'
 import { SYSTEM_AUDIT_EVENT_TYPES, type AuditLog, type AuditEventType } from '@/types/audit-log'
+import { formatEventType } from '@/lib/dictionaries/audit-event-labels'
 import { Pagination } from '@/components/ui/pagination'
 import type { DateRange } from '@/components/ui/calendar'
 import { DateRangePicker } from './date-range-picker'
@@ -131,6 +132,7 @@ export default function AdminUserAuditLogs() {
             onChange={setEventType}
             options={SYSTEM_AUDIT_EVENT_TYPES}
             allLabel={t.eventTypeAllLabel}
+            formatLabel={(type) => formatEventType(type, lang)}
             accent="admin"
           />
           <DateRangePicker
@@ -173,6 +175,7 @@ export default function AdminUserAuditLogs() {
             colDate={t.colDate}
             systemActorLabel={t.systemActorLabel}
             formatDate={formatDate}
+            formatEventType={(type) => formatEventType(type, lang)}
             copyEmailLabel={t.copyEmailLabel}
             copiedLogId={copiedLogId}
             onCopyEmail={handleCopyEmail}

@@ -1,6 +1,6 @@
 'use client'
 
-import type { AuditLog } from '@/types/audit-log'
+import type { AuditLog, AuditEventType } from '@/types/audit-log'
 import { ActivityLogRow, ACTIVITY_GRID_COLUMNS } from './activity-log-row'
 
 export interface ActivityLogTableProps {
@@ -10,6 +10,7 @@ export interface ActivityLogTableProps {
   colDate: string
   systemActorLabel: string
   formatDate: (iso: string) => string
+  formatEventType: (eventType: AuditEventType) => string
   copyEmailLabel: string
   copiedLogId: string | null
   onCopyEmail: (log: AuditLog) => void
@@ -23,6 +24,7 @@ export function ActivityLogTable({
   colDate,
   systemActorLabel,
   formatDate,
+  formatEventType,
   copyEmailLabel,
   copiedLogId,
   onCopyEmail,
@@ -57,6 +59,7 @@ export function ActivityLogTable({
           key={log.id}
           log={log}
           systemActorLabel={systemActorLabel}
+          eventTypeText={formatEventType(log.event_type)}
           dateText={formatDate(log.created_at)}
           copyEmailLabel={copyEmailLabel}
           isEmailCopied={copiedLogId === log.id}
