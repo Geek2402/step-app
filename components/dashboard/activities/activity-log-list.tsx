@@ -115,7 +115,7 @@ export default function ActivityLogList() {
   if (!app) return null
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       <div style={{ marginBottom: '28px' }}>
         <button
           type="button"
@@ -168,7 +168,7 @@ export default function ActivityLogList() {
         </div>
       </div>
 
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
         {isLoading ? (
           <div style={{ padding: '48px 0', textAlign: 'center', fontSize: '14px', color: 'var(--step-text-muted)' }}>
             {t.loadingActivities}

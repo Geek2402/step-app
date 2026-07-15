@@ -60,12 +60,13 @@ export default function AdminActivitiesHome() {
 
   if (view === 'platform') {
     return (
-      <div>
+      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
         <button
           type="button"
           onClick={() => setView('app')}
           style={{
             display: 'inline-block',
+            alignSelf: 'flex-start',
             fontSize: '13.5px',
             fontWeight: 500,
             color: 'var(--step-text-secondary)',

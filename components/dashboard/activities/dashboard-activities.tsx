@@ -17,8 +17,10 @@ function DashboardActivitiesContent() {
 /** Page `/dashboard/activities` (non-admin) : activités des end-users d'une app, résolue via son token secret. */
 export default function DashboardActivities() {
   return (
-    <AppTokenProvider>
-      <DashboardActivitiesContent />
-    </AppTokenProvider>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      <AppTokenProvider>
+        <DashboardActivitiesContent />
+      </AppTokenProvider>
+    </div>
   )
 }

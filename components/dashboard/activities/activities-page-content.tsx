@@ -6,5 +6,9 @@ import AdminActivitiesHome from './admin-activities-home'
 
 export default function ActivitiesPageContent() {
   const { user } = useUser()
-  return user?.is_admin ? <AdminActivitiesHome /> : <DashboardActivities />
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      {user?.is_admin ? <AdminActivitiesHome /> : <DashboardActivities />}
+    </div>
+  )
 }
