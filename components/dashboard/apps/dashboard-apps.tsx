@@ -65,7 +65,7 @@ export default function DashboardApps() {
   const getStatusColor = (app: App) => (app.is_active ? 'var(--step-status-success)' : 'var(--step-status-error)')
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px' }}>
         <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--step-text-primary-strong)' }}>
           {t.yourAppsTitle}

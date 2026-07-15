@@ -6,7 +6,7 @@ import { useUser } from '@/contexts/auth/user-context'
 import { authClient } from '@/lib/auth/client'
 import { paths } from '@/paths'
 import DashboardSidebar from '../layout/dashboard-sidebar'
-import DashboardViewportGate from './dashboard-viewport-gate'
+import DashboardViewportGate from '../layout/dashboard-viewport-gate'
 
 /**
  * Coquille du dashboard : redirige vers `/auth/sign-in` si `GET /users/me` renvoie 401
@@ -53,7 +53,17 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         }}
       >
         <DashboardSidebar />
-        <main style={{ flex: 1, padding: '36px 48px', overflowY: 'auto' }}>{children}</main>
+        <main
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            padding: '36px 48px',
+            overflowY: 'auto',
+          }}
+        >
+          {children}
+        </main>
       </div>
     </>
   )

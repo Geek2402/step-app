@@ -30,7 +30,7 @@ export default function AdminApps() {
   }, [searchInput])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       <div
         style={{
           display: 'flex',
@@ -86,7 +86,15 @@ export default function AdminApps() {
         </div>
       </div>
 
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      {/*
+        `minHeight: 0` est indispensable ici : ce wrapper est un flex item du conteneur
+        flex-column ci-dessus. Par défaut un flex item a `min-height: auto` (= la taille de
+        son contenu), ce qui l'empêche de vraiment épouser l'espace donné par `flex: 1`
+        (flexbug #1 : https://github.com/philipwalton/flexbugs#flexbug-1). Sans ce reset,
+        `DashboardApps`/`AdminAllApps` — qui comptent sur `minHeight: '100%'` pour pousser
+        leur pagination en bas — ne trouvent jamais de hauteur définie à quoi se raccrocher.
+      */}
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
         {tab === 'mine' ? <DashboardApps /> : <AdminAllApps search={search} />}
       </div>
     </div>
