@@ -6,11 +6,12 @@ import { paths } from '@/paths'
 import { TrashIcon } from '@phosphor-icons/react'
 import { getAppIconAccent } from './app-icon-accent'
 
+/** Props for {@link AppCard}. */
 export interface AppCardProps {
   app: App
-  /** Libellé de la légende au-dessus du statut (ex: "Statut"). */
+  /** Caption label above the status (e.g. "Status"). */
   statusCaption: string
-  /** Texte du statut de l'app (ex: "Actif" / "Inactif"). */
+  /** Text for the app's status (e.g. "Active" / "Inactive"). */
   statusText: string
   statusColor: string
   settingsLabel: string
@@ -18,7 +19,7 @@ export interface AppCardProps {
   onDelete: (app: App) => void
 }
 
-/** Carte d'une app dans la liste `/dashboard/apps` — icône, nom, token masqué, statut et actions. */
+/** Card for an app in the `/dashboard/apps` list — icon, name, masked token, status, and actions. */
 export function AppCard({ app, statusCaption, statusText, statusColor, settingsLabel, deleteLabel, onDelete }: AppCardProps) {
   const accent = getAppIconAccent(app.name)
 

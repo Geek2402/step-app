@@ -5,8 +5,9 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { useUser } from '@/contexts/auth/user-context'
 import { CheckCircleIcon, CopyIcon, CheckIcon } from '@phosphor-icons/react'
 
+/** Props for {@link TokenModal}. */
 export interface TokenModalProps {
-  /** Modale ouverte tant que `token` est non nul. */
+  /** Modal stays open as long as `token` is non-null. */
   token: string | null
   title: string
   body: string
@@ -17,15 +18,15 @@ export interface TokenModalProps {
 }
 
 /**
- * Modale affichant un token secret en clair une seule fois (création ou rotation d'app),
- * avec bouton copier. Ne se ferme que via le bouton "Continuer" (`onContinue`).
+ * Modal showing a secret token in plaintext exactly once (app creation or token rotation),
+ * with a copy button. Only closes via the "Continue" button (`onContinue`).
  */
 export function TokenModal({ token, title, body, tokenLabel, copyLabel, continueLabel, onContinue }: TokenModalProps) {
   const [copied, setCopied] = useState(false)
   const { user } = useUser()
   const primaryBtnClass = user?.is_admin === true ? 'btn-primary-admin' : 'btn-primary'
 
-  /** Copie le token dans le presse-papiers et affiche une confirmation temporaire. */
+  /** Copies the token to the clipboard and shows a temporary "copied" confirmation. */
   const handleCopy = async () => {
     if (!token) return
     await navigator.clipboard.writeText(token)

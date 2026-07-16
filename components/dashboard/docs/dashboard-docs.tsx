@@ -11,6 +11,7 @@ import { DocsInstallation } from './docs-installation'
 import { DocsReference } from './docs-reference'
 import { ENDPOINTS } from './endpoints-data'
 
+/** Developer dashboard "Docs" page: prerequisites, installation, and API reference sections. */
 export default function DashboardDocs() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
@@ -22,6 +23,7 @@ export default function DashboardDocs() {
 
   const selectedEndpoint = ENDPOINTS.find((ep) => ep.id === selectedEndpointId)
 
+  /** Updates the active docs section. */
   const handleSectionChange = (next: DocsSection) => {
     setSection(next)
   }

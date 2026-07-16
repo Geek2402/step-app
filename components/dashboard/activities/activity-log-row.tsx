@@ -3,9 +3,10 @@
 import { CopyIcon, CheckIcon } from '@phosphor-icons/react'
 import type { AuditLog, AuditEventType } from '@/types/audit-log'
 
+/** Shared CSS Grid column template used by the activity log table header and rows. */
 export const ACTIVITY_GRID_COLUMNS = '1.6fr 1.6fr 1fr'
 
-/** Teinte sémantique d'un type d'évènement, dérivée de son nom (échec/refus vs succès vs neutre). */
+/** Semantic tone of an event type, derived from its name (failure/denial vs success vs neutral). */
 function getEventToneColor(eventType: AuditEventType): string {
   if (/failed|denied|invalid|deleted/.test(eventType)) return 'var(--step-status-error)'
   if (/deactivated|demoted/.test(eventType)) return 'var(--step-status-warning)'
@@ -13,6 +14,7 @@ function getEventToneColor(eventType: AuditEventType): string {
   return 'var(--step-text-secondary)'
 }
 
+/** Props for {@link ActivityLogRow}. */
 export interface ActivityLogRowProps {
   log: AuditLog
   systemActorLabel: string
@@ -23,7 +25,7 @@ export interface ActivityLogRowProps {
   onCopyEmail: (log: AuditLog) => void
 }
 
-/** Ligne d'une entrée d'audit — acteur (email copiable et tronqué, ou "système"), type d'évènement teinté, date. */
+/** Row of an audit entry — actor (copyable and truncated email, or "system"), tinted event type, date. */
 export function ActivityLogRow({
   log,
   systemActorLabel,

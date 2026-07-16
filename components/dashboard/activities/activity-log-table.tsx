@@ -3,6 +3,7 @@
 import type { AuditLog, AuditEventType } from '@/types/audit-log'
 import { ActivityLogRow, ACTIVITY_GRID_COLUMNS } from './activity-log-row'
 
+/** Props for {@link ActivityLogTable}. */
 export interface ActivityLogTableProps {
   logs: AuditLog[]
   colActor: string
@@ -16,7 +17,7 @@ export interface ActivityLogTableProps {
   onCopyEmail: (log: AuditLog) => void
 }
 
-/** Tableau (CSS Grid) des activités d'une app — en-tête + une `ActivityLogRow` par entrée. */
+/** Table (CSS Grid) of an app's activities — header + one `ActivityLogRow` per entry. */
 export function ActivityLogTable({
   logs,
   colActor,

@@ -16,10 +16,10 @@ import { SignOutIcon } from '@phosphor-icons/react'
 const INDIGO = 'var(--step-accent-indigo)'
 const AMBER = 'var(--step-accent-amber)'
 
-/** Teinte d'un accent sur le fond card — utilisée pour les badges et l'état actif du nav. */
+/** Tint of an accent over the card background — used for badges and the active nav state. */
 const tintOnCard = (color: string) => `color-mix(in oklch, ${color} 28%, var(--step-bg-card))`
 
-/** Sidebar unique du dashboard — le contenu (accent, badge, items) s'adapte à `user.is_admin`. */
+/** Single dashboard sidebar — its content (accent, badge, items) adapts to `user.is_admin`. */
 export default function DashboardSidebar() {
   const pathname = usePathname()
   const router = useRouter()
@@ -34,6 +34,7 @@ export default function DashboardSidebar() {
   const displayName = user ? `${user.first_name} ${user.last_name}` : ''
   const initials = user ? `${user.first_name[0] ?? ''}${user.last_name[0] ?? ''}`.toUpperCase() : ''
 
+  /** Logs the current user out and redirects to the sign-in page. */
   async function handleLogout() {
     await authClient.logout()
     router.push(paths.auth.signIn)

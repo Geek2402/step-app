@@ -3,6 +3,7 @@
 import type { EndUser } from '@/types/end-user'
 import { EndUserRow, END_USERS_GRID_COLUMNS } from './end-user-row'
 
+/** Props for {@link EndUsersTable}. */
 export interface EndUsersTableProps {
   endUsers: EndUser[]
   colName: string
@@ -17,7 +18,7 @@ export interface EndUsersTableProps {
   onCopyEmail: (endUser: EndUser) => void
 }
 
-/** Tableau (CSS Grid) des end-users d'une app — en-tête + une `EndUserRow` par utilisateur. */
+/** Table (CSS Grid) of an app's end-users — header + one `EndUserRow` per user. */
 export function EndUsersTable({
   endUsers,
   colName,

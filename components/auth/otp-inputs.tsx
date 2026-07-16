@@ -2,23 +2,34 @@
 
 import { useRef } from 'react'
 
+/** Props for {@link OtpInputs}. */
 interface OtpInputsProps {
   digits: string[]
   onChange: (digits: string[]) => void
 }
 
+/**
+ * Row of six single-digit inputs for entering an OTP code, with auto-advance
+ * on entry, backspace-to-previous navigation, and paste support that fills
+ * all boxes from a single clipboard string.
+ * @param digits - Current digit values, one per input box.
+ * @param onChange - Called with the updated digits array whenever it changes.
+ */
 export default function OtpInputs({ digits, onChange }: OtpInputsProps) {
   const refs = useRef<(HTMLInputElement | null)[]>([])
 
+  /** Moves focus to the input after index `i`, if it exists. */
   const focusNext = (i: number) => {
     const next = refs.current[i + 1]
     if (next) next.focus()
   }
+  /** Moves focus to the input before index `i`, if it exists. */
   const focusPrev = (i: number) => {
     const prev = refs.current[i - 1]
     if (prev) prev.focus()
   }
 
+  /** Handles a digit being typed into box `i`, keeping only the last numeric character. */
   const handleChange = (i: number, val: string) => {
     const char = val.replace(/[^0-9]/g, '').slice(-1)
     const next = [...digits]
@@ -27,12 +38,14 @@ export default function OtpInputs({ digits, onChange }: OtpInputsProps) {
     if (char) focusNext(i)
   }
 
+  /** Handles Backspace on an empty box `i` by moving focus to the previous box. */
   const handleKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Backspace' && !digits[i]) {
       focusPrev(i)
     }
   }
 
+  /** Handles pasting a full (or partial) OTP code, distributing digits across all boxes. */
   const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault()
     const pasted = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 6)

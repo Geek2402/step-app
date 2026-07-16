@@ -4,8 +4,8 @@ import type { ApiErrorMessage } from '@/types/auth'
 const ACCESS_TOKEN_KEY = 'step_token'
 
 /**
- * Instance axios partagée par tous les clients API (`lib/[dossier]/client.ts`).
- * Base URL configurée via `NEXT_PUBLIC_BACKEND_URL` (`.env`).
+ * Axios instance shared by all API clients (`lib/[folder]/client.ts`).
+ * Base URL configured via `NEXT_PUBLIC_BACKEND_URL` (`.env`).
  */
 export const http = axios.create({
   baseURL: `${process.env.NEXT_PUBLIC_BACKEND_URL}/v1`,
@@ -13,7 +13,7 @@ export const http = axios.create({
 })
 
 /**
- * Lit le JWT de session depuis `localStorage`. Renvoie `null` côté serveur ou si absent.
+ * Reads the session JWT from `localStorage`. Returns `null` server-side or if absent.
  */
 export function getAccessToken(): string | null {
   if (typeof window === 'undefined') return null
@@ -21,7 +21,7 @@ export function getAccessToken(): string | null {
 }
 
 /**
- * Stocke le JWT de session dans `localStorage`.
+ * Stores the session JWT in `localStorage`.
  */
 export function setAccessToken(token: string): void {
   if (typeof window === 'undefined') return
@@ -29,7 +29,7 @@ export function setAccessToken(token: string): void {
 }
 
 /**
- * Supprime le JWT de session de `localStorage`.
+ * Removes the session JWT from `localStorage`.
  */
 export function clearAccessToken(): void {
   if (typeof window === 'undefined') return
@@ -45,11 +45,11 @@ http.interceptors.request.use((config) => {
 })
 
 /**
- * Traduit une erreur axios en message bilingue générique pour l'UI.
- * Ne couvre que les cas génériques/indépendants du contexte métier (401 = session expirée,
- * 404 = ressource introuvable, etc). Les clients (`lib/[dossier]/client.ts`) doivent
- * surcharger un statut *avant* d'appeler ceci dès que sa signification dépend de l'endpoint
- * (ex: un 401 sur `/login` veut dire "identifiants invalides", pas "session expirée").
+ * Translates an axios error into a generic bilingual message for the UI.
+ * Only covers generic, business-context-independent cases (401 = session expired,
+ * 404 = resource not found, etc). Clients (`lib/[folder]/client.ts`) should
+ * override a status *before* calling this whenever its meaning depends on the endpoint
+ * (e.g. a 401 on `/login` means "invalid credentials", not "session expired").
  */
 export function toApiError(error: unknown): ApiErrorMessage {
   if (axios.isAxiosError(error)) {

@@ -23,10 +23,10 @@ const SEARCH_DEBOUNCE_MS = 300
 const GRID_COLUMNS = '1.3fr 1.6fr 0.8fr 0.8fr 1fr'
 
 /**
- * Vue admin "Gestion des utilisateurs" — liste complète des comptes plateforme (`GET /v1/users`),
- * avec recherche live, pagination et deux actions par ligne : activer/désactiver et
- * promouvoir/rétrograder admin. Le compte de l'admin connecté ne peut pas s'auto-désactiver
- * ni se retirer ses propres droits admin.
+ * Admin view "User management" — full list of platform accounts (`GET /v1/users`),
+ * with live search, pagination and two actions per row: activate/deactivate and
+ * promote/demote admin. The logged-in admin's own account cannot deactivate itself
+ * nor remove its own admin rights.
  */
 export default function AdminUsers() {
   const { lang } = useLanguage()
@@ -52,8 +52,8 @@ export default function AdminUsers() {
     return () => clearTimeout(handle)
   }, [searchInput])
 
-  // Reset la page à 1 quand la recherche change — ajustement pendant le rendu plutôt que
-  // dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
+  // Reset the page to 1 when the search changes — adjustment during render rather than
+  // in an effect (avoids a cascading re-render triggered by a `setState` inside an effect).
   const [prevSearch, setPrevSearch] = useState(search)
   if (search !== prevSearch) {
     setPrevSearch(search)
@@ -82,18 +82,20 @@ export default function AdminUsers() {
     }
   }, [page, perPage, search])
 
+  /** Updates the page size and resets to the first page. */
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
   }
 
+  /** Copies a user's email to the clipboard and briefly shows a "copied" indicator. */
   const handleCopyEmail = async (target: User) => {
     await navigator.clipboard.writeText(target.email)
     setCopiedEmailId(target.id)
     setTimeout(() => setCopiedEmailId((current) => (current === target.id ? null : current)), 2000)
   }
 
-  /** Bascule un utilisateur entre actif/inactif, optimiste avec rollback si l'API échoue. */
+  /** Toggles a user between active/inactive, optimistic with rollback if the API fails. */
   const handleToggleActive = async (target: User) => {
     setUpdatingId(target.id)
     const previous = users
@@ -107,7 +109,7 @@ export default function AdminUsers() {
     if (data) setUsers((prev) => prev.map((u) => (u.id === target.id ? data : u)))
   }
 
-  /** Bascule les droits admin d'un utilisateur, optimiste avec rollback si l'API échoue. */
+  /** Toggles a user's admin rights, optimistic with rollback if the API fails. */
   const handleToggleAdmin = async (target: User) => {
     setUpdatingId(target.id)
     const previous = users
@@ -321,6 +323,12 @@ export default function AdminUsers() {
   )
 }
 
+/**
+ * Builds the inline style for a row action icon button.
+ * @param disabled - Whether the button is disabled (dims it and swaps to a muted color).
+ * @param color - The color to use when the button is enabled.
+ * @returns A style object for the button.
+ */
 function iconButtonStyle(disabled: boolean, color: string) {
   return {
     display: 'flex',

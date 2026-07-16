@@ -25,7 +25,7 @@ import {
   linkStyle,
 } from '@/components/auth/auth-styles'
 
-/** Formulaire de vérification OTP (étape 2/2) — email (lecture seule) + code à 6 chiffres. */
+/** OTP verification form (step 2/2) — email (read-only) + 6-digit code. */
 export default function VerifyOtpForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
@@ -48,8 +48,8 @@ export default function VerifyOtpForm() {
   })
 
   /**
-   * Vérifie le code puis redirige vers `redirect` (route initialement demandée avant d'être
-   * envoyé s'authentifier) si présent et sûr, sinon vers le dashboard développeur par défaut.
+   * Verifies the code then redirects to `redirect` (route originally requested before being
+   * sent to authenticate) if present and safe, otherwise to the developer dashboard by default.
    */
   const onSubmit = async (values: VerifyOtpRequestValues) => {
     setApiError(null)

@@ -9,8 +9,10 @@ import { usePageTitle } from '@/hooks/use-page-title'
 import LandingNav from './landing-nav'
 import LandingFooter from './landing-footer'
 
+/** Billing cadence selected on the pricing toggle. */
 type Billing = 'monthly' | 'annual'
 
+/** `/pricing` page — plan cards with a monthly/annual billing toggle, a FAQ section, and a bottom CTA. */
 export default function PricingPage() {
   const { lang } = useLanguage()
   const t = DICT[lang].pricing

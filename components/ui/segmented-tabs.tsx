@@ -2,20 +2,25 @@
 
 import { accentGradient, type Accent } from '@/lib/ui/accent'
 
+/** A single selectable segment of a {@link SegmentedTabs}. */
 export interface SegmentedTabOption<T extends string> {
   value: T
   label: string
 }
 
+/** Props for {@link SegmentedTabs}. */
 export interface SegmentedTabsProps<T extends string> {
+  /** Currently selected option value. */
   value: T
+  /** Called with the new value when a segment is clicked. */
   onChange: (value: T) => void
+  /** Segments to render, in order. */
   options: SegmentedTabOption<T>[]
-  /** Accent de l'onglet actif — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent for the active tab — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
-/** Sélecteur à onglets en pilule (2 à 3 segments) — tokens du design system Step. */
+/** Pill-shaped tab selector (2 to 3 segments) — Step design system tokens. */
 export function SegmentedTabs<T extends string>({ value, onChange, options, accent = 'dev' }: SegmentedTabsProps<T>) {
   return (
     <div

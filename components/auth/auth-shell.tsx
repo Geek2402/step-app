@@ -12,8 +12,8 @@ interface AuthShellProps {
 }
 
 /**
- * Coquille visuelle partagée par toutes les pages `/auth/*` : halo, header (logo + langue),
- * carte centrale et mentions légales. Respecte le design system Step.
+ * Visual shell shared by all `/auth/*` pages: halo, header (logo + language),
+ * central card and legal notice. Follows the Step design system.
  */
 export default function AuthShell({ children }: AuthShellProps) {
   const { lang } = useLanguage()

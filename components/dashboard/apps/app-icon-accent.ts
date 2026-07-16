@@ -1,4 +1,4 @@
-/** Palette d'accents pour les icônes d'app — un ton par app, choisi de façon déterministe. */
+/** Accent palette for app icons — one shade per app, chosen deterministically. */
 const APP_ICON_ACCENTS = [
   'var(--step-accent-indigo)',
   'var(--step-accent-violet)',
@@ -7,7 +7,7 @@ const APP_ICON_ACCENTS = [
   'var(--step-accent-orange)',
 ] as const
 
-/** Choisit un accent stable pour une app à partir de son nom (même app = même couleur à chaque rendu). */
+/** Picks a stable accent for an app from its name (same app = same color on every render). */
 export function getAppIconAccent(name: string): string {
   const sum = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
   return APP_ICON_ACCENTS[sum % APP_ICON_ACCENTS.length]

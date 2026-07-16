@@ -14,13 +14,13 @@ export interface PaginationProps {
   nextLabel: string
   onPageChange: (page: number) => void
   onPerPageChange: (perPage: number) => void
-  /** Accent du badge de page courante et du select — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent for the current-page badge and the select — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
 /**
- * Barre de pagination générique — sélecteur de nombre par page, boutons précédent/suivant
- * et décompte de la page courante. Collée en bas de son conteneur (`sticky bottom-0`).
+ * Generic pagination bar — per-page count selector, previous/next buttons,
+ * and current page count. Stuck to the bottom of its container (`sticky bottom-0`).
  */
 export function Pagination({
   page,

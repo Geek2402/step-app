@@ -5,6 +5,7 @@ import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 
 import { cn } from '@/lib/utils'
 
+/** Class Variance Authority styles for `Button` — `variant` and `size` drive the Tailwind classes applied. */
 const buttonVariants = cva(
   'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-semibold outline-none select-none cursor-pointer transition-[filter,background-color,opacity] hover:brightness-110 active:brightness-95 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
@@ -34,14 +35,15 @@ const buttonVariants = cva(
 )
 
 export interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
+  /** Renders the single child element in place of a `<button>`, merging button props/classes onto it (Radix `Slot`). */
   asChild?: boolean
-  /** Icône Phosphor affichée à gauche du texte (ignorée si `asChild`, l'enfant unique doit alors l'inclure lui-même). */
+  /** Phosphor icon shown to the left of the text (ignored if `asChild`, in which case the single child must include it itself). */
   icon?: PhosphorIcon
 }
 
 /**
- * Bouton du design system Step. Variantes : `primary` (indigo, défaut — dashboard dev),
- * `primary-admin` (ambre — surfaces admin), `outline`, `ghost` et `destructive`.
+ * Step design system button. Variants: `primary` (indigo, default — dev dashboard),
+ * `primary-admin` (amber — admin surfaces), `outline`, `ghost`, and `destructive`.
  */
 function Button({ className, variant, size, asChild = false, icon: Icon, children, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : 'button'

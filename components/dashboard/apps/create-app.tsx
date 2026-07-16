@@ -16,7 +16,7 @@ import ButtonSpinner from '@/components/auth/button-spinner'
 import { TokenModal } from './token-modal'
 import { labelStyle, errorTextStyle } from './app-form-styles'
 
-/** Formulaire de création d'une app (`POST /v1/apps`), suivi d'une modale affichant le token en clair une seule fois. */
+/** Form for creating an app (`POST /v1/apps`), followed by a modal showing the plaintext token once. */
 export default function CreateApp() {
   const { lang } = useLanguage()
   const { user } = useUser()
@@ -34,7 +34,7 @@ export default function CreateApp() {
     formState: { errors },
   } = useForm<AppCreateValues>({ resolver: zodResolver(appCreateSchema) })
 
-  /** Crée l'app et ouvre la modale de succès contenant son token. */
+  /** Creates the app and opens the success modal containing its token. */
   const onSubmit = async (values: AppCreateValues) => {
     setApiError(null)
     setIsSubmitting(true)

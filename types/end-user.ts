@@ -1,8 +1,8 @@
 import { z } from 'zod'
 
 /**
- * Forme d'un end-user tel que renvoyé par le backend (`EndUserRead`).
- * Représente un utilisateur final d'une app tierce enregistrée sur Step (pas un développeur).
+ * Shape of an end user as returned by the backend (`EndUserRead`).
+ * Represents an end user of a third-party app registered on Step (not a developer).
  */
 export const endUserSchema = z.object({
   id: z.uuid(),
@@ -19,7 +19,7 @@ export const endUserSchema = z.object({
 export type EndUser = z.infer<typeof endUserSchema>
 
 /**
- * Payload d'inscription (`EndUserCreate`) — POST /v1/end-users.
+ * Registration payload (`EndUserCreate`) — POST /v1/end-users.
  */
 export const endUserCreateSchema = z.object({
   first_name: z.string().min(1),
@@ -31,7 +31,7 @@ export const endUserCreateSchema = z.object({
 export type EndUserCreateValues = z.infer<typeof endUserCreateSchema>
 
 /**
- * Payload de mise à jour (`EndUserUpdate`) — PATCH /v1/end-users/{end_user_id}. Tous les champs sont optionnels.
+ * Update payload (`EndUserUpdate`) — PATCH /v1/end-users/{end_user_id}. All fields are optional.
  */
 export const endUserUpdateSchema = z.object({
   first_name: z.string().min(1).optional(),
@@ -43,7 +43,7 @@ export const endUserUpdateSchema = z.object({
 export type EndUserUpdateValues = z.infer<typeof endUserUpdateSchema>
 
 /**
- * Enveloppe de pagination générique (`Page[EndUserRead]`) — GET /v1/end-users.
+ * Generic pagination envelope (`Page[EndUserRead]`) — GET /v1/end-users.
  */
 export const endUserPageSchema = z.object({
   items: z.array(endUserSchema),

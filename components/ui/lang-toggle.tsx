@@ -4,11 +4,13 @@ import { useLanguage } from '@/app/providers'
 import { accentColor, type Accent } from '@/lib/ui/accent'
 
 interface LangToggleProps {
+  /** Toggle size — `sm` or `md` (default). */
   size?: 'sm' | 'md'
-  /** Accent du dashboard actif — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent for the active dashboard — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
+/** Two-segment FR/EN pill toggle, persisted via `useLanguage` (`localStorage` key `step_lang`). */
 export default function LangToggle({ size = 'md', accent = 'dev' }: LangToggleProps) {
   const { lang, toggleLang } = useLanguage()
 

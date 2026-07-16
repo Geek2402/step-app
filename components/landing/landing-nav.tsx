@@ -11,6 +11,7 @@ import { useIsAuthenticated } from '@/lib/auth/use-is-authenticated'
 
 import { paths } from '@/paths'
 
+/** Landing page top navigation bar — logo, links, language toggle, auth CTAs, and a mobile menu. */
 export default function LandingNav() {
   const { lang } = useLanguage()
   const t = DICT[lang].landing

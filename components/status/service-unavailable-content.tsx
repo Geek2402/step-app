@@ -10,8 +10,8 @@ import { codeStyle } from '@/components/status/status-styles'
 import { titleStyle, subtitleStyle, ctaStyle, footNoteStyle, linkStyle } from '@/components/auth/auth-styles'
 
 /**
- * Contenu de la page 503 (`app/service-unavailable/page.tsx`) — le backend est injoignable.
- * "Réessayer" recharge la page pour retenter l'appel API à l'origine du 503.
+ * Content of the 503 page (`app/service-unavailable/page.tsx`) — the backend is unreachable.
+ * "Retry" reloads the page to retry the API call that triggered the 503.
  */
 export default function ServiceUnavailableContent() {
   const { lang } = useLanguage()

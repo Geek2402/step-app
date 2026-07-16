@@ -13,7 +13,7 @@ import ButtonSpinner from '@/components/auth/button-spinner'
 import PasswordInput from '@/components/ui/password-input'
 import { accentButtonClass } from '@/lib/ui/accent'
 
-/** Formulaire "Mot de passe" de `/dashboard/settings` — PATCH /v1/users/{id} avec `password` seul. */
+/** "Password" form on `/dashboard/settings` — PATCH /v1/users/{id} with `password` only. */
 export function SettingsPasswordForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
@@ -34,6 +34,7 @@ export function SettingsPasswordForm() {
 
   if (!user) return null
 
+  /** Submits the new password to the backend and resets the form on success. */
   const onSubmit = async (values: UserPasswordUpdateValues) => {
     setApiError(null)
     setSuccess(false)

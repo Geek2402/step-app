@@ -3,6 +3,7 @@
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 
+/** Landing page footer — copyright notice and secondary links. */
 export default function LandingFooter() {
   const { lang } = useLanguage()
   const t = DICT[lang].landing

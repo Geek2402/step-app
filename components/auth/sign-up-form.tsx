@@ -27,7 +27,7 @@ import {
   linkStyle,
 } from '@/components/auth/auth-styles'
 
-/** Formulaire d'inscription (compte développeur) — POST /v1/users. */
+/** Sign-up form (developer account) — POST /v1/users. */
 export default function SignUpForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
@@ -42,7 +42,7 @@ export default function SignUpForm() {
     formState: { errors },
   } = useForm<UserCreateValues>({ resolver: zodResolver(userCreateSchema) })
 
-  /** Crée le compte puis redirige vers la connexion. */
+  /** Creates the account then redirects to sign-in. */
   const onSubmit = async (values: UserCreateValues) => {
     setApiError(null)
     setIsSubmitting(true)

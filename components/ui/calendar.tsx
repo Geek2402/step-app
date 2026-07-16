@@ -5,43 +5,67 @@ import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
 import { accentColor, accentGradient, type Accent } from '@/lib/ui/accent'
 
+/** An inclusive date range. */
 export interface DateRange {
   from: Date
   to: Date
 }
 
+/** Props for {@link CalendarRange}. */
 export interface CalendarRangeProps {
   value: DateRange
   onChange: (range: DateRange) => void
-  /** Appelé uniquement quand une plage complète vient d'être choisie (2ème clic) — utile pour fermer un dropdown. */
+  /** Called only when a complete range has just been chosen (2nd click) — useful for closing a dropdown. */
   onRangeComplete?: (range: DateRange) => void
   locale: 'fr' | 'en'
   prevMonthLabel: string
   nextMonthLabel: string
   className?: string
-  /** Accent des jours sélectionnés — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent for selected days — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
+/**
+ * Returns the first day of the month containing `date`.
+ * @param date - Reference date.
+ * @returns The 1st of that month, at midnight.
+ */
 function startOfMonth(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), 1)
 }
 
+/**
+ * Returns the 1st of the month `delta` months away from `date`.
+ * @param date - Reference date.
+ * @param delta - Number of months to shift by (negative to go back).
+ * @returns The 1st of the shifted month.
+ */
 function addMonths(date: Date, delta: number): Date {
   return new Date(date.getFullYear(), date.getMonth() + delta, 1)
 }
 
+/**
+ * Returns a copy of `date` with the time reset to midnight, for day-only comparisons.
+ * @param date - Date to normalize.
+ * @returns A new `Date` at 00:00:00 on the same day.
+ */
 function startOfDay(date: Date): Date {
   const d = new Date(date)
   d.setHours(0, 0, 0, 0)
   return d
 }
 
+/**
+ * Checks whether two dates fall on the same calendar day.
+ * @param a - First date.
+ * @param b - Second date.
+ * @returns `true` if both dates share the same year, month, and day.
+ */
 function isSameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
 }
 
-/** Grille des jours d'un mois donné, avec `null` pour les cases vides avant le 1er (semaine commençant le lundi). */
+/** Grid of days for a given month, with `null` for the empty cells before the 1st (week starting on Monday). */
 function buildMonthDays(month: Date): (Date | null)[] {
   const year = month.getFullYear()
   const monthIndex = month.getMonth()
@@ -53,20 +77,31 @@ function buildMonthDays(month: Date): (Date | null)[] {
   return days
 }
 
+/**
+ * Builds localized short weekday labels for a Monday-first week.
+ * @param locale - BCU 47 locale tag (e.g. `'en-US'`, `'fr-FR'`).
+ * @returns Seven short weekday labels, starting with Monday.
+ */
 function getWeekdayLabels(locale: string): string[] {
   const fmt = new Intl.DateTimeFormat(locale, { weekday: 'short' })
-  // 2024-01-01 est un lundi — base pratique pour une semaine commençant le lundi.
+  // 2024-01-01 is a Monday — a convenient base for a week starting on Monday.
   return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 0, 1 + i)))
 }
 
+/**
+ * Formats a month/year label for the calendar header.
+ * @param month - Any date within the target month.
+ * @param locale - BCP 47 locale tag (e.g. `'en-US'`, `'fr-FR'`).
+ * @returns The localized "Month YYYY" string.
+ */
 function formatMonthYear(month: Date, locale: string): string {
   return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(month)
 }
 
 /**
- * Calendrier stylisé (design system Step) affichant deux mois côte à côte pour la
- * sélection d'une date ou d'une plage de dates. Un seul jeu de boutons précédent/suivant
- * fait défiler les deux mois ensemble.
+ * Styled calendar (Step design system) showing two months side by side for
+ * selecting a date or a date range. A single set of previous/next buttons
+ * scrolls both months together.
  */
 export function CalendarRange({
   value,

@@ -2,6 +2,7 @@
 
 import { accentColor, type Accent } from '@/lib/ui/accent'
 
+/** Identifies which section of the settings page is currently displayed. */
 export type SettingsSection = 'general' | 'password' | 'delete'
 
 export interface SettingsSidebarProps {
@@ -12,17 +13,18 @@ export interface SettingsSidebarProps {
     password: string
     delete: string
   }
-  /** Accent de la section active (hors "Supprimer mon compte", toujours rouge) — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the active section (except "Delete my account", always red) — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
+/** Ordered list of settings sidebar sections with the label key used to look up their display text. */
 const SECTIONS: { value: SettingsSection; labelKey: keyof SettingsSidebarProps['labels'] }[] = [
   { value: 'general', labelKey: 'general' },
   { value: 'password', labelKey: 'password' },
   { value: 'delete', labelKey: 'delete' },
 ]
 
-/** Colonne de gauche (1/3) de `/dashboard/settings` : les 3 sections du compte. */
+/** Left column (1/3) of `/dashboard/settings`: the 3 account sections. */
 export function SettingsSidebar({ section, onSectionChange, labels, accent = 'dev' }: SettingsSidebarProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>

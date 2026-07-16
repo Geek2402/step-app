@@ -8,10 +8,11 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import ButtonSpinner from '@/components/auth/button-spinner'
 import { CheckCircleIcon, XCircleIcon } from '@phosphor-icons/react'
 
+/** Lifecycle state of the delete confirmation dialog. */
 type DeleteStatus = 'confirm' | 'submitting' | 'success' | 'error'
 
 export interface DeleteAppDialogProps {
-  /** App à supprimer — la modale est ouverte tant que cette valeur est non nulle. */
+  /** App to delete — the modal stays open as long as this value is non-null. */
   app: App | null
   lang: 'fr' | 'en'
   title: string
@@ -21,15 +22,15 @@ export interface DeleteAppDialogProps {
   confirmLabel: string
   submittingLabel: string
   successLabel: string
-  /** Appelé quand l'utilisateur annule (bouton, clic extérieur, Échap) — uniquement possible avant confirmation. */
+  /** Called when the user cancels (button, outside click, Escape) — only possible before confirmation. */
   onCancel: () => void
-  /** Appelé 800ms après un succès ou une erreur, pour fermer la modale et rafraîchir la liste. */
+  /** Called 800ms after a success or error, to close the modal and refresh the list. */
   onDeleted: () => void
 }
 
 /**
- * Modale de confirmation de suppression d'une app — gère elle-même l'appel
- * `DELETE /v1/apps/{id}` et l'affichage du résultat (succès/erreur) avant de se refermer.
+ * Confirmation modal for deleting an app — handles the
+ * `DELETE /v1/apps/{id}` call itself and displays the result (success/error) before closing.
  */
 export function DeleteAppDialog({
   app,
@@ -55,11 +56,13 @@ export function DeleteAppDialog({
     }
   }, [])
 
+  /** Cancels the dialog, only allowed while still in the confirmation step. */
   const handleCancel = () => {
     if (status !== 'confirm') return
     onCancel()
   }
 
+  /** Submits the delete request and transitions the dialog to success/error before closing. */
   const handleConfirm = async () => {
     if (!app) return
     setStatus('submitting')

@@ -15,14 +15,15 @@ import { DeleteAppDialog } from './delete-app-dialog'
 import { TokenModal } from './token-modal'
 import ButtonSpinner from '@/components/auth/button-spinner'
 
+/** Props for {@link AppSettings}. */
 export interface AppSettingsProps {
   id: string
 }
 
 /**
- * Page de paramètres d'une app — infos, activation, rotation de token, modification et suppression.
- * Verrouillée au propriétaire : un admin qui accède directement à l'app d'un autre développeur
- * est renvoyé vers `/dashboard/apps` (la vue admin "Toutes les apps" n'autorise que le disable).
+ * App settings page — info, activation, token rotation, editing, and deletion.
+ * Locked to the owner: an admin who navigates directly to another developer's app
+ * is redirected to `/dashboard/apps` (the admin "All apps" view only allows disabling).
  */
 export default function AppSettings({ id }: AppSettingsProps) {
   const { lang } = useLanguage()
@@ -60,7 +61,7 @@ export default function AppSettings({ id }: AppSettingsProps) {
     }
   }, [id, router, user])
 
-  /** Bascule l'app entre actif/inactif. */
+  /** Toggles the app between active/inactive. */
   const handleToggleActive = async () => {
     if (!app) return
     setIsToggling(true)
@@ -74,7 +75,7 @@ export default function AppSettings({ id }: AppSettingsProps) {
     if (data) setApp(data)
   }
 
-  /** Régénère le token secret et ouvre la modale de succès. */
+  /** Regenerates the secret token and opens the success modal. */
   const handleRotateToken = async () => {
     if (!app) return
     setIsRotating(true)
@@ -299,13 +300,14 @@ export default function AppSettings({ id }: AppSettingsProps) {
   )
 }
 
+/** Props for {@link SettingsRow}. */
 interface SettingsRowProps {
   label: string
   value: string
   mono?: boolean
 }
 
-/** Ligne "label / valeur" en lecture seule dans la carte d'informations. */
+/** Read-only "label / value" row in the info card. */
 function SettingsRow({ label, value, mono }: SettingsRowProps) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'baseline' }}>

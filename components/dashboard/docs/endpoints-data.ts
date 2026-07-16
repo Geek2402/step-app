@@ -1,12 +1,14 @@
 /**
- * Catalogue des endpoints `/v1/end-users*` (gestion + auth) documentés dans l'onglet
- * "Documentation" de `/dashboard/docs`. Source de vérité unique : les échantillons de code
- * Node/Python/HTTP brut sont générés à partir de ces métadonnées (voir `endpoint-code-samples.tsx`),
- * pas écrits à la main pour chaque endpoint.
+ * Catalog of `/v1/end-users*` endpoints (management + auth) documented in the
+ * "Documentation" tab of `/dashboard/docs`. Single source of truth: the raw
+ * Node/Python/HTTP code samples are generated from this metadata (see `endpoint-code-samples.tsx`),
+ * not hand-written for each endpoint.
  */
 
+/** HTTP methods used by the documented endpoints. */
 export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE'
 
+/** A piece of text provided in both French and English. */
 export interface Bilingual {
   fr: string
   en: string
@@ -17,32 +19,33 @@ export interface EndpointParam {
   type: string
   required: boolean
   description: Bilingual
-  /** Valeur d'exemple — `string | number | boolean`, jamais `null`/`undefined` (params optionnels omis des échantillons). */
+  /** Example value — `string | number | boolean`, never `null`/`undefined` (optional params omitted from samples). */
   example: string | number | boolean
 }
 
 export interface EndpointDoc {
   id: string
   method: HttpMethod
-  /** Chemin relatif à la racine de l'API, ex. `/v1/end-users/{end_user_id}`. */
+  /** Path relative to the API root, e.g. `/v1/end-users/{end_user_id}`. */
   path: string
   category: 'users' | 'auth'
   title: Bilingual
   description: Bilingual
-  /** Nécessite le header `X-App-Token` (token secret de l'app). */
+  /** Requires the `X-App-Token` header (the app's secret token). */
   appTokenHeader: boolean
-  /** Nécessite le header `Authorization: Bearer <token>` — le token de session de l'end-user lui-même. */
+  /** Requires the `Authorization: Bearer <token>` header — the end-user's own session token. */
   authHeader: boolean
   pathParams: EndpointParam[]
   queryParams: EndpointParam[]
   bodyParams: EndpointParam[]
-  /** Nom de la méthode dans le SDK simulé, ex. `endUsers.register` (Node) / `end_users.register` (Python). */
+  /** Method name in the simulated SDK, e.g. `endUsers.register` (Node) / `end_users.register` (Python). */
   sdkMethod: { node: string; python: string }
   responseStatus: number
-  /** Exemple de corps de réponse — `null` pour les réponses sans contenu (204). */
+  /** Example response body — `null` for responses with no content (204). */
   responseExample: unknown
 }
 
+/** Example end-user object reused across responses that return an end-user's profile. */
 const endUserReadExample = {
   id: 'e6a1c2d4-1234-4a5b-9c3d-abcdef123456',
   app_id: 'a1b2c3d4-5678-4e9f-8a1b-1234567890ab',
@@ -55,6 +58,7 @@ const endUserReadExample = {
   last_active: '2026-07-10T17:45:00Z',
 }
 
+/** Full catalog of documented `/v1/end-users*` endpoints, grouped by `users` and `auth` categories. */
 export const ENDPOINTS: EndpointDoc[] = [
   {
     id: 'register',

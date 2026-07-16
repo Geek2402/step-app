@@ -17,6 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
+/** Global site metadata (title, description, manifest, favicons). */
 export const metadata: Metadata = {
   title: 'Step — Auth-as-a-Service',
   description: 'Lightweight authentication platform for developers. One-time code login, no passwords.',
@@ -33,10 +34,16 @@ export const metadata: Metadata = {
   },
 }
 
+/** Global viewport configuration (theme color for browser UI). */
 export const viewport: Viewport = {
   themeColor: '#0a0b0f',
 }
 
+/**
+ * Root HTML layout — sets the fonts, hardcodes the dark theme on `<html>`,
+ * and wraps the app in `Providers`.
+ * @param children - The page/route content to render inside `<body>`.
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html

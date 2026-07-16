@@ -7,14 +7,16 @@ import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import DashboardApps from './dashboard-apps'
 import { AdminAllApps } from './admin-all-apps'
 
+/** Which apps list an admin is viewing: their own apps, or every app on the platform. */
 type AppsTab = 'mine' | 'all'
 
+/** Delay (ms) before the search input value is committed and triggers a fetch. */
 const SEARCH_DEBOUNCE_MS = 300
 
 /**
- * Page `/dashboard/apps` pour un admin — bascule entre "Mes apps" (mêmes composants et actions
- * qu'un développeur, `DashboardApps`) et "Toutes les apps" (liste complète, action "disable" seule).
- * La recherche live par nom d'app n'est câblée que sur le mode "Toutes les apps".
+ * `/dashboard/apps` page for an admin — toggles between "My apps" (same components and actions
+ * as a developer, `DashboardApps`) and "All apps" (full list, "disable" action only).
+ * Live search by app name is only wired up in "All apps" mode.
  */
 export default function AdminApps() {
   const { lang } = useLanguage()
@@ -87,12 +89,12 @@ export default function AdminApps() {
       </div>
 
       {/*
-        `minHeight: 0` est indispensable ici : ce wrapper est un flex item du conteneur
-        flex-column ci-dessus. Par défaut un flex item a `min-height: auto` (= la taille de
-        son contenu), ce qui l'empêche de vraiment épouser l'espace donné par `flex: 1`
-        (flexbug #1 : https://github.com/philipwalton/flexbugs#flexbug-1). Sans ce reset,
-        `DashboardApps`/`AdminAllApps` — qui comptent sur `minHeight: '100%'` pour pousser
-        leur pagination en bas — ne trouvent jamais de hauteur définie à quoi se raccrocher.
+        `minHeight: 0` is essential here: this wrapper is a flex item of the
+        flex-column container above. By default a flex item has `min-height: auto` (= the size of
+        its content), which prevents it from truly filling the space given by `flex: 1`
+        (flexbug #1: https://github.com/philipwalton/flexbugs#flexbug-1). Without this reset,
+        `DashboardApps`/`AdminAllApps` — which rely on `minHeight: '100%'` to push
+        their pagination to the bottom — never find a defined height to latch onto.
       */}
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
         {tab === 'mine' ? <DashboardApps /> : <AdminAllApps search={search} />}
@@ -101,6 +103,11 @@ export default function AdminApps() {
   )
 }
 
+/**
+ * Style for a tab toggle button.
+ * @param active - Whether this tab is the currently selected one.
+ * @returns Inline style object for the button.
+ */
 function tabButtonStyle(active: boolean): CSSProperties {
   return {
     padding: '9px 16px',

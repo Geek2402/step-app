@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
 
 interface CodeBlockProps {
+  /** Code/text content to render inside the block. */
   children: ReactNode
 }
 
+/** Monospace code/data block styled with the Step design system. */
 export default function CodeBlock({ children }: CodeBlockProps) {
   return (
     <div

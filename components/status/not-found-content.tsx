@@ -9,7 +9,7 @@ import StatusShell from '@/components/status/status-shell'
 import { codeStyle } from '@/components/status/status-styles'
 import { titleStyle, subtitleStyle, ctaStyle } from '@/components/auth/auth-styles'
 
-/** Contenu de la page 404 — route inexistante (`app/not-found.tsx`). */
+/** Content of the 404 page — nonexistent route (`app/not-found.tsx`). */
 export default function NotFoundContent() {
   const { lang } = useLanguage()
   const t = DICT[lang].status

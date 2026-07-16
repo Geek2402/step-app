@@ -11,19 +11,19 @@ import {
 } from '@/types/user'
 
 interface ListUsersParams {
-  /** Recherche par nom, prénom ou email. */
+  /** Search by first name, last name, or email. */
   search?: string
   limit?: number
   offset?: number
 }
 
 /**
- * Client CRUD pour `/v1/users*`. Chaque méthode valide la réponse avec le schéma Zod
- * correspondant et ne lève jamais — les erreurs sont renvoyées en `{ error }` bilingue.
+ * CRUD client for `/v1/users*`. Each method validates the response with the matching
+ * Zod schema and never throws — errors are returned as a bilingual `{ error }`.
  */
 class UserClient {
   /**
-   * Inscrit un nouveau développeur. POST /v1/users.
+   * Registers a new developer. POST /v1/users.
    */
   async register(values: UserCreateValues): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {
@@ -38,7 +38,7 @@ class UserClient {
   }
 
   /**
-   * Liste les utilisateurs (admin). GET /v1/users.
+   * Lists users (admin). GET /v1/users.
    */
   async list(params: ListUsersParams = {}): Promise<{ data?: UserPage; error?: ApiErrorMessage }> {
     try {
@@ -50,7 +50,7 @@ class UserClient {
   }
 
   /**
-   * Récupère l'utilisateur actuellement connecté. GET /v1/users/me.
+   * Retrieves the currently authenticated user. GET /v1/users/me.
    */
   async me(): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {
@@ -62,7 +62,7 @@ class UserClient {
   }
 
   /**
-   * Récupère un utilisateur par id (admin). GET /v1/users/{user_id}.
+   * Retrieves a user by id (admin). GET /v1/users/{user_id}.
    */
   async get(userId: string): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {
@@ -74,7 +74,7 @@ class UserClient {
   }
 
   /**
-   * Met à jour un utilisateur. PATCH /v1/users/{user_id}.
+   * Updates a user. PATCH /v1/users/{user_id}.
    */
   async update(userId: string, values: UserUpdateValues): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {
@@ -89,7 +89,7 @@ class UserClient {
   }
 
   /**
-   * Supprime un utilisateur (admin). DELETE /v1/users/{user_id}.
+   * Deletes a user (admin). DELETE /v1/users/{user_id}.
    */
   async delete(userId: string): Promise<{ error?: ApiErrorMessage }> {
     try {
@@ -101,7 +101,7 @@ class UserClient {
   }
 
   /**
-   * Réactive un utilisateur (admin). POST /v1/users/{user_id}/activate.
+   * Reactivates a user (admin). POST /v1/users/{user_id}/activate.
    */
   async activate(userId: string): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {
@@ -113,7 +113,7 @@ class UserClient {
   }
 
   /**
-   * Désactive un utilisateur (admin). POST /v1/users/{user_id}/deactivate.
+   * Deactivates a user (admin). POST /v1/users/{user_id}/deactivate.
    */
   async deactivate(userId: string): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {
@@ -125,7 +125,7 @@ class UserClient {
   }
 
   /**
-   * Promeut un utilisateur admin (admin). POST /v1/users/{user_id}/promote-admin.
+   * Promotes a user to admin (admin). POST /v1/users/{user_id}/promote-admin.
    */
   async promoteAdmin(userId: string): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {
@@ -137,7 +137,7 @@ class UserClient {
   }
 
   /**
-   * Retire les droits admin d'un utilisateur (admin). POST /v1/users/{user_id}/demote-admin.
+   * Removes admin rights from a user (admin). POST /v1/users/{user_id}/demote-admin.
    */
   async demoteAdmin(userId: string): Promise<{ data?: User; error?: ApiErrorMessage }> {
     try {

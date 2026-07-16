@@ -6,6 +6,7 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { CalendarRange, type DateRange } from '@/components/ui/calendar'
 import type { Accent } from '@/lib/ui/accent'
 
+/** Props for {@link DateRangePicker}. */
 export interface DateRangePickerProps {
   value: DateRange
   onChange: (range: DateRange) => void
@@ -13,18 +14,24 @@ export interface DateRangePickerProps {
   label: string
   prevMonthLabel: string
   nextMonthLabel: string
-  /** Accent du calendrier — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the calendar — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
+/**
+ * Formats a date range as a short localized string, e.g. "Jan 1, 2026 – Jan 2, 2026".
+ * @param range - The date range to format.
+ * @param localeTag - BCP 47 locale tag (e.g. `'fr-FR'`, `'en-US'`).
+ * @returns The formatted range string.
+ */
 function formatRange(range: DateRange, localeTag: string): string {
   const fmt = new Intl.DateTimeFormat(localeTag, { day: 'numeric', month: 'short', year: 'numeric' })
   return `${fmt.format(range.from)} – ${fmt.format(range.to)}`
 }
 
 /**
- * Bouton déclencheur affichant la plage de dates sélectionnée, ouvrant le calendrier
- * (`CalendarRange`) dans un dropdown. Se referme automatiquement une fois la plage complète choisie.
+ * Trigger button displaying the selected date range, opening the calendar
+ * (`CalendarRange`) in a dropdown. Closes automatically once the full range is chosen.
  */
 export function DateRangePicker({ value, onChange, locale, label, prevMonthLabel, nextMonthLabel, accent = 'dev' }: DateRangePickerProps) {
   const [open, setOpen] = useState(false)

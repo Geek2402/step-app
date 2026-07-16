@@ -1,4 +1,4 @@
-/** Spinner affiché dans les boutons submit pendant l'envoi d'un formulaire (`isSubmitting`). */
+/** Spinner shown in submit buttons while a form is being sent (`isSubmitting`). */
 export default function ButtonSpinner() {
   return (
     <span

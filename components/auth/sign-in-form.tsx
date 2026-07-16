@@ -26,7 +26,7 @@ import {
   linkStyle,
 } from '@/components/auth/auth-styles'
 
-/** Formulaire de connexion (étape 1/2) — email + mot de passe, déclenche l'envoi d'un OTP. */
+/** Sign-in form (step 1/2) — email + password, triggers sending an OTP. */
 export default function SignInForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
@@ -46,7 +46,7 @@ export default function SignInForm() {
     formState: { errors },
   } = useForm<LoginRequestValues>({ resolver: zodResolver(loginRequestSchema) })
 
-  /** Soumet email + mot de passe puis redirige vers la page de vérification OTP. */
+  /** Submits email + password then redirects to the OTP verification page. */
   const onSubmit = async (values: LoginRequestValues) => {
     setApiError(null)
     setIsSubmitting(true)

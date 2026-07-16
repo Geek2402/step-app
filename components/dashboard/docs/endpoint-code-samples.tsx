@@ -2,7 +2,7 @@ import CodeBlock from '@/components/ui/code-block'
 import { accentColor, type Accent } from '@/lib/ui/accent'
 import type { EndpointDoc, HttpMethod } from './endpoints-data'
 
-/** Couleur sémantique associée à une méthode HTTP (convention REST : GET succès, POST accent, ...). */
+/** Semantic color associated with an HTTP method (REST convention: GET success, POST accent, ...). */
 export function getMethodColor(method: HttpMethod, accent: Accent = 'dev'): string {
   if (method === 'GET') return 'var(--step-status-success)'
   if (method === 'POST') return accentColor(accent)
@@ -10,18 +10,18 @@ export function getMethodColor(method: HttpMethod, accent: Accent = 'dev'): stri
   return 'var(--step-status-error)'
 }
 
-/** `end_user_id` → `endUserId` — nom d'argument JS/TS idiomatique à partir d'un nom de champ snake_case. */
+/** `end_user_id` → `endUserId` — idiomatic JS/TS argument name from a snake_case field name. */
 function toCamelArgName(name: string): string {
   return name.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase())
 }
 
-/** Représentation Python d'une valeur d'exemple (`True`/`False`/`None` au lieu de `true`/`false`/`null`). */
+/** Python representation of an example value (`True`/`False`/`None` instead of `true`/`false`/`null`). */
 function toPyLiteral(value: string | number | boolean): string {
   if (typeof value === 'boolean') return value ? 'True' : 'False'
   return JSON.stringify(value)
 }
 
-/** Génère l'appel Node du SDK simulé (`@step/auth`) pour un endpoint, à partir de ses métadonnées. */
+/** Generates the Node call of the simulated SDK (`@step/auth`) for an endpoint, from its metadata. */
 export function buildNodeSample(ep: EndpointDoc): string {
   const lines: string[] = []
   const args: string[] = []
@@ -43,7 +43,7 @@ export function buildNodeSample(ep: EndpointDoc): string {
   return lines.join('\n')
 }
 
-/** Génère l'appel Python du SDK simulé (`step-auth`) pour un endpoint, à partir de ses métadonnées. */
+/** Generates the Python call of the simulated SDK (`step-auth`) for an endpoint, from its metadata. */
 export function buildPythonSample(ep: EndpointDoc): string {
   const lines: string[] = []
   const args: string[] = []
@@ -63,6 +63,7 @@ export function buildPythonSample(ep: EndpointDoc): string {
   return lines.join('\n')
 }
 
+/** Shape of a raw HTTP request built from an endpoint's metadata (method, URL, headers, body, curl). */
 export interface RawHttpSample {
   method: HttpMethod
   url: string
@@ -71,7 +72,7 @@ export interface RawHttpSample {
   curl: string
 }
 
-/** Construit la requête HTTP brute (méthode, URL, headers, corps JSON, `curl`) pour un endpoint. */
+/** Builds the raw HTTP request (method, URL, headers, JSON body, `curl`) for an endpoint. */
 export function buildRawSample(ep: EndpointDoc, backendUrl: string): RawHttpSample {
   let path: string = ep.path
   for (const p of ep.pathParams) {
@@ -97,7 +98,7 @@ export function buildRawSample(ep: EndpointDoc, backendUrl: string): RawHttpSamp
   return { method: ep.method, url, headers, body, curl }
 }
 
-/** Bloc de code affichant un échantillon multi-lignes (Node ou Python) dans la police mono du design system. */
+/** Code block displaying a multi-line sample (Node or Python) in the design system's mono font. */
 export function CodeSample({ code }: { code: string }) {
   return (
     <CodeBlock>

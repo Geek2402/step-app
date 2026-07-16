@@ -7,21 +7,24 @@ import type { App } from '@/types/app'
 import type { ApiErrorMessage } from '@/types/auth'
 
 /**
- * Message renvoyé quand le token résout une app qui n'appartient pas à l'utilisateur —
- * volontairement identique à celui d'un token inconnu, pour ne pas révéler l'existence
- * d'une app appartenant à quelqu'un d'autre.
+ * Message returned when the token resolves to an app that doesn't belong to the user —
+ * intentionally identical to the one for an unknown token, so as not to reveal the existence
+ * of an app belonging to someone else.
  */
 const APP_NOT_FOUND_ERROR: ApiErrorMessage = { fr: 'Token invalide ou introuvable.', en: 'Invalid or unknown token.' }
 
 interface AppTokenContextValue {
-  /** App résolue à partir du token, ou `null` tant qu'aucun token valide n'a été fourni. */
+  /** App resolved from the token, or `null` as long as no valid token has been provided. */
   app: App | null
+  /** Raw token currently resolved, or `null` if none. */
   token: string | null
+  /** Whether a `lookup` call is in flight. */
   isLoading: boolean
+  /** Bilingual error from the last failed `lookup` call, or `null`. */
   error: ApiErrorMessage | null
-  /** Résout une app à partir de son token (`GET /v1/apps/by-token`) et la stocke dans le contexte. */
+  /** Resolves an app from its token (`GET /v1/apps/by-token`) and stores it in the context. */
   lookup: (token: string) => Promise<void>
-  /** Oublie l'app/le token courants pour revenir au formulaire de saisie. */
+  /** Forgets the current app/token to go back to the input form. */
   reset: () => void
 }
 
@@ -34,15 +37,15 @@ const AppTokenContext = createContext<AppTokenContextValue>({
   reset: () => {},
 })
 
-/** Donne accès à l'app résolue via son token sur la page `/dashboard/users`. */
+/** Gives access to the app resolved via its token on the `/dashboard/users` page. */
 export function useAppToken() {
   return useContext(AppTokenContext)
 }
 
 /**
- * Fournit l'app dont un développeur souhaite gérer les end-users, résolue via son token
- * secret (`X-App-Token`) plutôt que via son id — ce token n'est jamais persisté (ni
- * `localStorage`, ni cookie), il ne vit qu'en mémoire pour la durée de la session de navigation.
+ * Provides the app whose end-users a developer wants to manage, resolved via its
+ * secret token (`X-App-Token`) rather than its id — this token is never persisted (neither
+ * `localStorage` nor a cookie), it only lives in memory for the duration of the browsing session.
  */
 export function AppTokenProvider({ children }: { children: React.ReactNode }) {
   const { user } = useUser()
@@ -51,6 +54,11 @@ export function AppTokenProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<ApiErrorMessage | null>(null)
 
+  /**
+   * Resolves the app matching `candidateToken` and stores it in state, rejecting apps that
+   * don't belong to the current user (unless the user is an admin).
+   * @param candidateToken - App token to resolve.
+   */
   const lookup = useCallback(
     async (candidateToken: string) => {
       setIsLoading(true)
@@ -76,6 +84,7 @@ export function AppTokenProvider({ children }: { children: React.ReactNode }) {
     [user]
   )
 
+  /** Clears the resolved app, token, and error, returning to the token input state. */
   const reset = useCallback(() => {
     setApp(null)
     setToken(null)

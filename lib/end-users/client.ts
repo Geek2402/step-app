@@ -11,30 +11,30 @@ import {
 } from '@/types/end-user'
 
 interface ListEndUsersParams {
-  /** Recherche live par prénom, nom ou email. */
+  /** Live search by first name, last name, or email. */
   search?: string
   limit?: number
   offset?: number
 }
 
 /**
- * Construit les headers `X-App-Token` requis par chaque route `/v1/end-users*` — le backend
- * identifie l'app concernée via ce token plutôt que via l'URL.
+ * Builds the `X-App-Token` headers required by every `/v1/end-users*` route — the backend
+ * identifies the relevant app via this token rather than via the URL.
  */
 function appTokenHeaders(appToken: string) {
   return { headers: { 'X-App-Token': appToken } }
 }
 
 /**
- * Client CRUD pour `/v1/end-users*` (les utilisateurs finaux d'une app développeur, pas les
- * développeurs eux-mêmes — voir `lib/user/client.ts`). Chaque route exige le token secret de
- * l'app (`X-App-Token`) en plus, pour les routes de gestion, du JWT du développeur propriétaire
- * ou d'un admin. Chaque méthode valide la réponse avec le schéma Zod correspondant et ne lève
- * jamais — les erreurs sont renvoyées en `{ error }` bilingue.
+ * CRUD client for `/v1/end-users*` (a developer app's end-users, not the
+ * developers themselves — see `lib/user/client.ts`). Every route requires the app's
+ * secret token (`X-App-Token`) in addition to, for management routes, the JWT of the owning
+ * developer or an admin. Every method validates the response with the matching Zod schema and never
+ * throws — errors are returned as a bilingual `{ error }`.
  */
 class EndUsersClient {
   /**
-   * Inscrit un nouvel end-user pour l'app. POST /v1/end-users.
+   * Registers a new end-user for the app. POST /v1/end-users.
    */
   async register(
     appToken: string,
@@ -57,7 +57,7 @@ class EndUsersClient {
   }
 
   /**
-   * Récupère l'end-user actuellement connecté (JWT end-user). GET /v1/end-users/me.
+   * Retrieves the currently signed-in end-user (end-user JWT). GET /v1/end-users/me.
    */
   async me(appToken: string): Promise<{ data?: EndUser; error?: ApiErrorMessage }> {
     try {
@@ -69,7 +69,7 @@ class EndUsersClient {
   }
 
   /**
-   * Liste les end-users d'une app (propriétaire de l'app ou admin). GET /v1/end-users.
+   * Lists an app's end-users (app owner or admin). GET /v1/end-users.
    */
   async list(
     appToken: string,
@@ -84,7 +84,7 @@ class EndUsersClient {
   }
 
   /**
-   * Récupère un end-user par id (l'end-user lui-même, le propriétaire de l'app, ou un admin).
+   * Retrieves an end-user by id (the end-user themselves, the app owner, or an admin).
    * GET /v1/end-users/{end_user_id}.
    */
   async get(appToken: string, endUserId: string): Promise<{ data?: EndUser; error?: ApiErrorMessage }> {
@@ -100,7 +100,7 @@ class EndUsersClient {
   }
 
   /**
-   * Met à jour un end-user. PATCH /v1/end-users/{end_user_id}.
+   * Updates an end-user. PATCH /v1/end-users/{end_user_id}.
    */
   async update(
     appToken: string,
@@ -130,7 +130,7 @@ class EndUsersClient {
   }
 
   /**
-   * Supprime définitivement un end-user. DELETE /v1/end-users/{end_user_id}.
+   * Permanently deletes an end-user. DELETE /v1/end-users/{end_user_id}.
    */
   async delete(appToken: string, endUserId: string): Promise<{ error?: ApiErrorMessage }> {
     try {
@@ -145,7 +145,7 @@ class EndUsersClient {
   }
 
   /**
-   * Réactive un end-user (propriétaire de l'app ou admin). POST /v1/end-users/{end_user_id}/activate.
+   * Re-activates an end-user (app owner or admin). POST /v1/end-users/{end_user_id}/activate.
    */
   async activate(appToken: string, endUserId: string): Promise<{ data?: EndUser; error?: ApiErrorMessage }> {
     try {
@@ -160,7 +160,7 @@ class EndUsersClient {
   }
 
   /**
-   * Désactive un end-user (propriétaire de l'app ou admin). POST /v1/end-users/{end_user_id}/deactivate.
+   * Deactivates an end-user (app owner or admin). POST /v1/end-users/{end_user_id}/deactivate.
    */
   async deactivate(appToken: string, endUserId: string): Promise<{ data?: EndUser; error?: ApiErrorMessage }> {
     try {

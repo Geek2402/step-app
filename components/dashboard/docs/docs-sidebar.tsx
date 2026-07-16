@@ -6,6 +6,7 @@ import { accentColor, type Accent } from '@/lib/ui/accent'
 import { ENDPOINTS } from './endpoints-data'
 import { getMethodColor } from './endpoint-code-samples'
 
+/** Identifies which section of the docs page is currently displayed. */
 export type DocsSection = 'prerequisites' | 'installation' | 'documentation'
 
 export interface DocsSidebarProps {
@@ -21,17 +22,18 @@ export interface DocsSidebarProps {
     groupUsers: string
     groupAuth: string
   }
-  /** Accent de la section active et des badges de méthode HTTP — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the active section and HTTP method badges — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
+/** Ordered list of sidebar sections with the label key used to look up their display text. */
 const SECTIONS: { value: DocsSection; labelKey: keyof DocsSidebarProps['labels'] }[] = [
   { value: 'prerequisites', labelKey: 'prerequisites' },
   { value: 'installation', labelKey: 'installation' },
   { value: 'documentation', labelKey: 'documentation' },
 ]
 
-/** Colonne de gauche (1/3) : les 3 sections, "Documentation" se déplie sur la liste des endpoints. */
+/** Left column (1/3): the 3 sections, "Documentation" expands into the list of endpoints. */
 export function DocsSidebar({
   section,
   onSectionChange,
@@ -110,6 +112,7 @@ export function DocsSidebar({
   )
 }
 
+/** Titled list of endpoint buttons (e.g. "Users" or "Auth") within the documentation section. */
 function EndpointGroup({
   title,
   endpoints,

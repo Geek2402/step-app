@@ -9,19 +9,19 @@ import DashboardSidebar from '../layout/dashboard-sidebar'
 import DashboardViewportGate from '../layout/dashboard-viewport-gate'
 
 /**
- * Coquille du dashboard : redirige vers `/auth/sign-in` si `GET /users/me` renvoie 401
- * (l'utilisateur reste `null` après le chargement), sinon affiche la sidebar + le contenu.
+ * Dashboard shell: redirects to `/auth/sign-in` if `GET /users/me` returns 401
+ * (the user stays `null` after loading), otherwise renders the sidebar + content.
  *
- * `authClient.logout()` est appelé avant la redirection pour nettoyer le cookie
- * `step_authenticated` (posé lors d'une session désormais invalide) : sans ça, `proxy.ts`
- * verrait encore ce cookie et renverrait la navigation vers `/dashboard`, provoquant une
- * boucle de redirection et une page bloquée blanche.
+ * `authClient.logout()` is called before the redirect to clear the `step_authenticated`
+ * cookie (set during a session that's now invalid): without this, `proxy.ts` would still
+ * see that cookie and redirect navigation back to `/dashboard`, causing a redirect
+ * loop and a blank stuck page.
  *
- * Le dashboard est desktop-first : en dessous de `lg` (1024px), `DashboardViewportGate`
- * est affiché à la place de la sidebar/du contenu. Les deux blocs restent montés en
- * permanence et sont juste basculés en CSS (`hidden`/`flex` + `lg:`) plutôt que détectés
- * en JS — ça évite tout flash au chargement, au prix de laisser `children` monté (donc son
- * éventuel data-fetching actif) même quand l'écran est trop petit pour l'afficher.
+ * The dashboard is desktop-first: below `lg` (1024px), `DashboardViewportGate` is shown
+ * in place of the sidebar/content. Both blocks stay permanently mounted and are just
+ * toggled via CSS (`hidden`/`flex` + `lg:`) rather than detected in JS — this avoids any
+ * flash on load, at the cost of leaving `children` mounted (so its data-fetching, if any,
+ * stays active) even when the screen is too small to display it.
  */
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useUser()

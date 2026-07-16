@@ -1,7 +1,7 @@
 import type { Lang } from '../types'
 import type { AuditEventType } from '@/types/audit-log'
 
-/** Libellé bilingue (fr/en) de chaque `AuditEventType` du catalogue d'audit. */
+/** Bilingual label (fr/en) of each `AuditEventType` in the audit catalog. */
 const AUDIT_EVENT_LABELS: Record<AuditEventType, Record<Lang, string>> = {
   user_registered: { fr: 'Utilisateur inscrit', en: 'User registered' },
   user_login_failed: { fr: 'Échec de connexion (utilisateur)', en: 'User login failed' },
@@ -58,7 +58,7 @@ const AUDIT_EVENT_LABELS: Record<AuditEventType, Record<Lang, string>> = {
   audit_log_list: { fr: "Liste des logs d'audit consultée", en: 'Audit log list viewed' },
 }
 
-/** Traduit un `AuditEventType` brut ("user_login_success") en libellé lisible et bilingue. */
+/** Translates a raw `AuditEventType` ("user_login_success") into a readable, bilingual label. */
 export function formatEventType(eventType: AuditEventType, lang: Lang): string {
   return AUDIT_EVENT_LABELS[eventType][lang]
 }

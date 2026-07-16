@@ -11,16 +11,17 @@ import { authClient } from '@/lib/auth/client'
 import LangToggle from '@/components/ui/lang-toggle'
 
 /**
- * Écran affiché à la place du dashboard en dessous du breakpoint `lg` (1024px) — le
- * dashboard est desktop-first et n'est pas pensé pour les petits écrans (cf. dashboards
- * type back-office : Stripe, AWS Console...). Monté en permanence par `DashboardShell` et
- * juste basculé en CSS (`flex lg:hidden`), donc pas de flash ni de détection JS de largeur.
+ * Screen shown in place of the dashboard below the `lg` breakpoint (1024px) — the
+ * dashboard is desktop-first and isn't designed for small screens (cf. back-office
+ * dashboards like Stripe, AWS Console...). Permanently mounted by `DashboardShell` and
+ * just toggled via CSS (`flex lg:hidden`), so there's no flash or JS width detection.
  */
 export default function DashboardViewportGate() {
   const { lang } = useLanguage()
   const router = useRouter()
   const t = DICT[lang].sidebar
 
+  /** Logs the current user out and redirects to the sign-in page. */
   async function handleLogout() {
     await authClient.logout()
     router.push(paths.auth.signIn)

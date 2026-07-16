@@ -25,7 +25,7 @@ import {
   linkStyle,
 } from '@/components/auth/auth-styles'
 
-/** Formulaire de demande de réinitialisation de mot de passe. */
+/** Password reset request form. */
 export default function ForgotPasswordForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
@@ -41,7 +41,7 @@ export default function ForgotPasswordForm() {
     formState: { errors },
   } = useForm<ForgotPasswordRequestValues>({ resolver: zodResolver(forgotPasswordRequestSchema) })
 
-  /** Envoie l'email de réinitialisation puis redirige vers la connexion. */
+  /** Sends the reset email then redirects to sign-in. */
   const onSubmit = async (values: ForgotPasswordRequestValues) => {
     setApiError(null)
     setIsSubmitting(true)

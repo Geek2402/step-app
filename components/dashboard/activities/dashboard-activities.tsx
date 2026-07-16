@@ -6,7 +6,7 @@ import { AppTokenProvider, useAppToken } from '@/contexts/app/app-token-context'
 import AppTokenForm from '@/components/dashboard/users/app-token-form'
 import ActivityLogList from './activity-log-list'
 
-/** Bascule entre le formulaire de token et la liste des activités, selon l'app résolue dans le contexte. */
+/** Switches between the token form and the activities list, depending on the app resolved in the context. */
 function DashboardActivitiesContent() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
@@ -14,7 +14,7 @@ function DashboardActivitiesContent() {
   return app ? <ActivityLogList /> : <AppTokenForm title={t.activitiesTokenFormTitle} subtitle={t.activitiesTokenFormSubtitle} />
 }
 
-/** Page `/dashboard/activities` (non-admin) : activités des end-users d'une app, résolue via son token secret. */
+/** Page `/dashboard/activities` (non-admin): activities of an app's end-users, resolved via its secret token. */
 export default function DashboardActivities() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>

@@ -3,11 +3,14 @@
 import { Popover as PopoverPrimitive } from 'radix-ui'
 import { cn } from '@/lib/utils'
 
+/** Root popover state/context provider (Radix `Popover.Root`). */
 export const Popover = PopoverPrimitive.Root
+/** Element that opens the popover when activated (Radix `Popover.Trigger`). */
 export const PopoverTrigger = PopoverPrimitive.Trigger
+/** Element the popover content positions itself against (Radix `Popover.Anchor`). */
 export const PopoverAnchor = PopoverPrimitive.Anchor
 
-/** Contenu de popover stylé aux tokens du design system Step. */
+/** Popover content styled with the Step design system tokens. */
 export function PopoverContent({
   className,
   style,

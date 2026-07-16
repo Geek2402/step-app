@@ -12,27 +12,27 @@ import {
   type AppUpdateValues,
 } from '@/types/app'
 
-/** Construit le header `X-App-Token` attendu par `GET /v1/apps/by-token`. */
+/** Builds the `X-App-Token` header expected by `GET /v1/apps/by-token`. */
 function appTokenHeaders(appToken: string) {
   return { headers: { 'X-App-Token': appToken } }
 }
 
 interface ListAppsParams {
   mine?: boolean
-  /** Recherche live par nom d'app (admin uniquement). */
+  /** Live search by app name (admin only). */
   search?: string
   limit?: number
   offset?: number
 }
 
 /**
- * Client CRUD pour `/v1/apps*`. Chaque méthode valide la réponse avec le schéma Zod
- * correspondant et ne lève jamais — les erreurs sont renvoyées en `{ error }` bilingue.
+ * CRUD client for `/v1/apps*`. Each method validates the response with the matching
+ * Zod schema and never throws — errors are returned as a bilingual `{ error }`.
  */
 class AppsClient {
   /**
-   * Crée une nouvelle app et génère son token secret. POST /v1/apps.
-   * Le `token` retourné n'est visible qu'une seule fois — ne jamais le stocker en clair.
+   * Creates a new app and generates its secret token. POST /v1/apps.
+   * The returned `token` is visible only once — never store it in plaintext.
    */
   async create(values: AppCreateValues): Promise<{ data?: AppCreated; error?: ApiErrorMessage }> {
     try {
@@ -44,9 +44,9 @@ class AppsClient {
   }
 
   /**
-   * Liste les apps. GET /v1/apps.
-   * Un admin voit toutes les apps par défaut, `mine: true` restreint aux siennes.
-   * Un développeur non-admin ne voit toujours que ses propres apps.
+   * Lists apps. GET /v1/apps.
+   * An admin sees all apps by default, `mine: true` restricts to their own.
+   * A non-admin developer always sees only their own apps.
    */
   async list(params: ListAppsParams = {}): Promise<{ data?: AppPage; error?: ApiErrorMessage }> {
     try {
@@ -58,10 +58,10 @@ class AppsClient {
   }
 
   /**
-   * Récupère une app par id. GET /v1/apps/{app_id}.
-   * Renvoie 404 aussi bien si l'app n'existe pas que si elle appartient à un autre
-   * développeur (non-admin), pour ne pas révéler son existence — `notFound: true` permet
-   * à l'appelant de distinguer ce cas (ex: pour rediriger) d'une erreur générique.
+   * Fetches an app by id. GET /v1/apps/{app_id}.
+   * Returns 404 both when the app does not exist and when it belongs to another
+   * developer (non-admin), so as not to reveal its existence — `notFound: true` lets
+   * the caller distinguish this case (e.g. to redirect) from a generic error.
    */
   async get(appId: string): Promise<{ data?: App; error?: ApiErrorMessage; notFound?: true }> {
     try {
@@ -76,10 +76,10 @@ class AppsClient {
   }
 
   /**
-   * Récupère une app à partir de son token secret. GET /v1/apps/by-token.
-   * Utilisé par la page `/dashboard/users` pour retrouver l'app dont on veut gérer les
-   * end-users. Renvoie 401 si le token est manquant, invalide ou inactif — `notFound: true`
-   * permet à l'appelant de distinguer ce cas d'une erreur générique.
+   * Fetches an app from its secret token. GET /v1/apps/by-token.
+   * Used by the `/dashboard/users` page to find the app whose end users are to be
+   * managed. Returns 401 if the token is missing, invalid, or inactive — `notFound: true`
+   * lets the caller distinguish this case from a generic error.
    */
   async getByToken(appToken: string): Promise<{ data?: App; error?: ApiErrorMessage; notFound?: true }> {
     try {
@@ -94,7 +94,7 @@ class AppsClient {
   }
 
   /**
-   * Met à jour le nom et/ou l'URL frontend d'une app. PATCH /v1/apps/{app_id}.
+   * Updates an app's name and/or frontend URL. PATCH /v1/apps/{app_id}.
    */
   async update(appId: string, values: AppUpdateValues): Promise<{ data?: App; error?: ApiErrorMessage }> {
     try {
@@ -109,8 +109,8 @@ class AppsClient {
   }
 
   /**
-   * Régénère le token secret d'une app. POST /v1/apps/{app_id}/rotate-token.
-   * L'ancien token est immédiatement invalidé ; le nouveau n'est visible qu'une seule fois.
+   * Regenerates an app's secret token. POST /v1/apps/{app_id}/rotate-token.
+   * The old token is immediately invalidated; the new one is visible only once.
    */
   async rotateToken(appId: string): Promise<{ data?: AppCreated; error?: ApiErrorMessage }> {
     try {
@@ -125,7 +125,7 @@ class AppsClient {
   }
 
   /**
-   * Supprime définitivement une app. DELETE /v1/apps/{app_id}.
+   * Permanently deletes an app. DELETE /v1/apps/{app_id}.
    */
   async delete(appId: string): Promise<{ error?: ApiErrorMessage }> {
     try {
@@ -140,7 +140,7 @@ class AppsClient {
   }
 
   /**
-   * Réactive une app désactivée. POST /v1/apps/{app_id}/activate.
+   * Reactivates a deactivated app. POST /v1/apps/{app_id}/activate.
    */
   async activate(appId: string): Promise<{ data?: App; error?: ApiErrorMessage }> {
     try {
@@ -155,7 +155,7 @@ class AppsClient {
   }
 
   /**
-   * Désactive une app (ses tokens deviennent invalides). POST /v1/apps/{app_id}/deactivate.
+   * Deactivates an app (its tokens become invalid). POST /v1/apps/{app_id}/deactivate.
    */
   async deactivate(appId: string): Promise<{ data?: App; error?: ApiErrorMessage }> {
     try {

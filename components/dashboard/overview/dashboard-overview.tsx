@@ -8,8 +8,10 @@ import { paths } from '@/paths'
 import StatCard from '@/components/ui/stat-card'
 import BarChart from '@/components/ui/bar-chart'
 
+/** Indigo/violet gradient used for the developer logins bar chart. */
 const DEV_GRADIENT = 'linear-gradient(180deg, oklch(68% 0.19 275), oklch(50% 0.15 280))'
 
+/** Developer dashboard "Overview" page: account stats, logins chart, and a preview of the user's apps. */
 export default function DashboardOverview() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev

@@ -5,15 +5,15 @@ import { Eye, EyeOff } from 'lucide-react'
 import { inputStyle } from '@/components/auth/auth-styles'
 
 interface PasswordInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  /** Libellé accessible bilingue du bouton quand le mot de passe est masqué. */
+  /** Bilingual accessible label for the button when the password is hidden. */
   showLabel: string
-  /** Libellé accessible bilingue du bouton quand le mot de passe est affiché. */
+  /** Bilingual accessible label for the button when the password is shown. */
   hideLabel: string
 }
 
 /**
- * Champ mot de passe avec bouton afficher/masquer, utilisé par les formulaires `/auth/*`.
- * Transmet le `ref` de `react-hook-form` (`register(...)`) au champ natif.
+ * Password field with a show/hide button, used by the `/auth/*` forms.
+ * Forwards the `react-hook-form` `ref` (`register(...)`) to the native field.
  */
 const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(function PasswordInput(
   { showLabel, hideLabel, style, ...props },

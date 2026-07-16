@@ -1,6 +1,6 @@
 import NotFoundContent from '@/components/status/not-found-content'
 
-/** Page 404 globale — déclenchée automatiquement par Next.js pour toute route inconnue. */
+/** Global 404 page — automatically triggered by Next.js for any unknown route. */
 export default function NotFound() {
   return <NotFoundContent />
 }

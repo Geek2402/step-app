@@ -10,19 +10,19 @@ import ButtonSpinner from '@/components/auth/button-spinner'
 import { accentButtonClass, type Accent } from '@/lib/ui/accent'
 
 export interface AppTokenFormProps {
-  /** Titre du formulaire — par défaut, la copie orientée "utilisateurs" (page `/dashboard/users`). */
+  /** Form title — defaults to the "users"-oriented copy (`/dashboard/users` page). */
   title?: string
-  /** Sous-titre du formulaire — par défaut, la copie orientée "utilisateurs". */
+  /** Form subtitle — defaults to the "users"-oriented copy. */
   subtitle?: string
-  /** Accent du bouton de soumission — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the submit button — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
 /**
- * Formulaire de saisie du token secret d'une app — résout l'app correspondante via le
- * contexte `AppTokenProvider`. Reste affiché tant qu'aucune app n'a été résolue.
- * Réutilisé par les pages `/dashboard/users` et `/dashboard/activities` avec des copies
- * différentes via `title`/`subtitle`.
+ * Form for entering an app's secret token — resolves the matching app via the
+ * `AppTokenProvider` context. Stays displayed as long as no app has been resolved.
+ * Reused by the `/dashboard/users` and `/dashboard/activities` pages with different
+ * copy via `title`/`subtitle`.
  */
 export default function AppTokenForm({ title, subtitle, accent = 'dev' }: AppTokenFormProps) {
   const { lang } = useLanguage()
@@ -35,6 +35,7 @@ export default function AppTokenForm({ title, subtitle, accent = 'dev' }: AppTok
     formState: { errors },
   } = useForm<AppTokenLookupValues>({ resolver: zodResolver(appTokenLookupSchema) })
 
+  /** Submits the entered token to the `AppTokenProvider` context to resolve the matching app. */
   const onSubmit = async (values: AppTokenLookupValues) => {
     await lookup(values.token)
   }

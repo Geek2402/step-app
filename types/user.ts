@@ -1,8 +1,8 @@
 import { z } from 'zod'
 
 /**
- * Forme d'un utilisateur telle que renvoyée par le backend (`UserRead`).
- * Représente un développeur (compte plateforme), pas un end-user d'une app tierce.
+ * Shape of a user as returned by the backend (`UserRead`).
+ * Represents a developer (platform account), not an end user of a third-party app.
  */
 export const userSchema = z.object({
   id: z.uuid(),
@@ -17,7 +17,7 @@ export const userSchema = z.object({
 export type User = z.infer<typeof userSchema>
 
 /**
- * Payload d'inscription (`UserCreate`) — POST /v1/users.
+ * Registration payload (`UserCreate`) — POST /v1/users.
  */
 export const userCreateSchema = z.object({
   first_name: z.string().min(1),
@@ -29,7 +29,7 @@ export const userCreateSchema = z.object({
 export type UserCreateValues = z.infer<typeof userCreateSchema>
 
 /**
- * Payload de mise à jour (`UserUpdate`) — PATCH /v1/users/{user_id}. Tous les champs sont optionnels.
+ * Update payload (`UserUpdate`) — PATCH /v1/users/{user_id}. All fields are optional.
  */
 export const userUpdateSchema = z.object({
   first_name: z.string().min(1).optional(),
@@ -41,8 +41,8 @@ export const userUpdateSchema = z.object({
 export type UserUpdateValues = z.infer<typeof userUpdateSchema>
 
 /**
- * Sous-ensemble du formulaire "Informations générales" de `/dashboard/settings`
- * (PATCH /v1/users/{user_id} avec uniquement ces champs).
+ * Subset of the "General information" form on `/dashboard/settings`
+ * (PATCH /v1/users/{user_id} with only these fields).
  */
 export const userGeneralInfoSchema = z.object({
   first_name: z.string().min(1),
@@ -53,8 +53,8 @@ export const userGeneralInfoSchema = z.object({
 export type UserGeneralInfoValues = z.infer<typeof userGeneralInfoSchema>
 
 /**
- * Sous-ensemble du formulaire "Mot de passe" de `/dashboard/settings`
- * (PATCH /v1/users/{user_id} avec uniquement `password`) — `confirmPassword` reste local au formulaire.
+ * Subset of the "Password" form on `/dashboard/settings`
+ * (PATCH /v1/users/{user_id} with only `password`) — `confirmPassword` stays local to the form.
  */
 export const userPasswordUpdateSchema = z
   .object({
@@ -69,7 +69,7 @@ export const userPasswordUpdateSchema = z
 export type UserPasswordUpdateValues = z.infer<typeof userPasswordUpdateSchema>
 
 /**
- * Enveloppe de pagination générique (`Page[UserRead]`) — GET /v1/users.
+ * Generic pagination envelope (`Page[UserRead]`) — GET /v1/users.
  */
 export const userPageSchema = z.object({
   items: z.array(userSchema),

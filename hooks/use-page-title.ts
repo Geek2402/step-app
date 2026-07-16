@@ -3,8 +3,8 @@
 import { useEffect } from 'react'
 
 /**
- * Définit `document.title` côté client. Les pages `app/*` restent server-only, donc un titre
- * bilingue qui réagit au changement de langue (état client, sans navigation) doit être posé ici.
+ * Sets `document.title` on the client. `app/*` pages remain server-only, so a bilingual
+ * title that reacts to a language change (client-side state, no navigation) must be set here.
  */
 export function usePageTitle(title: string) {
   useEffect(() => {

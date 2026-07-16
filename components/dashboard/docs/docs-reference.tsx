@@ -30,11 +30,11 @@ export interface DocsReferenceProps {
   endpoint: EndpointDoc | undefined
   lang: Lang
   labels: DocsReferenceLabels
-  /** Accent des onglets Node/Python/HTTP brut et du badge de méthode — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the Node/Python/raw HTTP tabs and the method badge — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
-/** Contenu de la section "Documentation" : détail complet d'un endpoint, sous 3 angles (Node/Python/HTTP brut). */
+/** Content of the "Documentation" section: full detail of an endpoint, from 3 angles (Node/Python/raw HTTP). */
 export function DocsReference({ endpoint, lang, labels, accent = 'dev' }: DocsReferenceProps) {
   const [tab, setTab] = useState<RefTab>('node')
 
@@ -108,6 +108,7 @@ export function DocsReference({ endpoint, lang, labels, accent = 'dev' }: DocsRe
   )
 }
 
+/** Small pill showing a required HTTP header name (e.g. `X-App-Token`, `Authorization`). */
 function HeaderChip({ name }: { name: string }) {
   return (
     <span
@@ -127,6 +128,7 @@ function HeaderChip({ name }: { name: string }) {
   )
 }
 
+/** Renders a titled table of endpoint parameters (path/query/body), or nothing when the list is empty. */
 function ParamTable({
   title,
   params,
@@ -183,6 +185,7 @@ function ParamTable({
   )
 }
 
+/** Raw HTTP view of an endpoint: request line, headers, body, and an equivalent curl command. */
 function RawSample({ endpoint, labels, accent }: { endpoint: EndpointDoc; labels: DocsReferenceLabels; accent: Accent }) {
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL ?? ''
   const sample = buildRawSample(endpoint, backendUrl)

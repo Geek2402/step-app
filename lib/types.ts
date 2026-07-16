@@ -1,5 +1,7 @@
+/** Supported UI language codes. */
 export type Lang = 'fr' | 'en'
 
+/** Shape of a developer app row used by the prototype/mock UI. */
 export interface AppData {
   id: string
   name: string
@@ -12,6 +14,7 @@ export interface AppData {
   isTest: boolean
 }
 
+/** Shape of an end-user row used by the prototype/mock UI. */
 export interface UserData {
   email: string
   app: string
@@ -23,6 +26,7 @@ export interface UserData {
   joined: string
 }
 
+/** Shape of a login history row used by the prototype/mock UI. */
 export interface LoginEvent {
   user: string
   app: string

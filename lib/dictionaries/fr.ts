@@ -1,4 +1,4 @@
-/** Dictionnaire de traduction français. */
+/** French translation dictionary. */
 export const fr = {
   landing: {
     navProduct: 'Produit',

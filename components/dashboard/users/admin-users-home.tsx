@@ -8,12 +8,13 @@ import AppTokenForm from './app-token-form'
 import EndUsersList from './end-users-list'
 import AdminUsers from './admin-users'
 
+/** Which sub-view of the admin users page is currently displayed. */
 type AdminUsersView = 'app' | 'platform'
 
 /**
- * Contenu affiché tant que la vue "app" est active : le formulaire de token (une fois l'app
- * résolue, `EndUsersList` prend le relais), avec à côté une card invitant à basculer vers la
- * gestion des utilisateurs de la plateforme plutôt que ceux d'une app tierce.
+ * Content shown while the "app" view is active: the token form (once the app is
+ * resolved, `EndUsersList` takes over), with a card next to it inviting the user to switch to
+ * managing the platform's own users rather than a third-party app's.
  */
 function AdminAppUsers({ onSwitchToPlatform }: { onSwitchToPlatform: () => void }) {
   const { lang } = useLanguage()
@@ -48,9 +49,9 @@ function AdminAppUsers({ onSwitchToPlatform }: { onSwitchToPlatform: () => void 
 }
 
 /**
- * Page `/dashboard/users` pour un admin — bascule entre la gestion des utilisateurs d'une app
- * tierce (mêmes composants que la vue développeur, `AppTokenForm`/`EndUsersList`, accent ambre)
- * et la gestion des comptes de la plateforme Step elle-même (`AdminUsers`).
+ * `/dashboard/users` page for an admin — toggles between managing a third-party app's users
+ * (same components as the developer view, `AppTokenForm`/`EndUsersList`, amber accent)
+ * and managing the Step platform's own accounts (`AdminUsers`).
  */
 export default function AdminUsersHome() {
   const { lang } = useLanguage()

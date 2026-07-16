@@ -1,4 +1,4 @@
-/** Dictionnaire de traduction anglais. */
+/** English translation dictionary. */
 export const en = {
   landing: {
     navProduct: 'Product',

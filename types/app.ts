@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 /**
- * Forme d'une app telle que renvoyée par le backend (`AppRead`).
+ * Shape of an app as returned by the backend (`AppRead`).
  */
 export const appSchema = z.object({
   id: z.uuid(),
@@ -16,8 +16,8 @@ export const appSchema = z.object({
 export type App = z.infer<typeof appSchema>
 
 /**
- * Forme d'une app juste après création ou rotation de token (`AppCreated`).
- * `token` est le secret en clair, montré une seule fois — jamais stocké côté client.
+ * Shape of an app right after creation or token rotation (`AppCreated`).
+ * `token` is the plaintext secret, shown only once — never stored client-side.
  */
 export const appCreatedSchema = appSchema.extend({
   token: z.string().min(1),
@@ -26,7 +26,7 @@ export const appCreatedSchema = appSchema.extend({
 export type AppCreated = z.infer<typeof appCreatedSchema>
 
 /**
- * Payload de création (`AppCreate`) — POST /v1/apps.
+ * Creation payload (`AppCreate`) — POST /v1/apps.
  */
 export const appCreateSchema = z.object({
   name: z.string().min(1),
@@ -36,7 +36,7 @@ export const appCreateSchema = z.object({
 export type AppCreateValues = z.infer<typeof appCreateSchema>
 
 /**
- * Payload de mise à jour (`AppUpdate`) — PATCH /v1/apps/{app_id}. Tous les champs sont optionnels.
+ * Update payload (`AppUpdate`) — PATCH /v1/apps/{app_id}. All fields are optional.
  */
 export const appUpdateSchema = z.object({
   name: z.string().min(1).optional(),
@@ -46,7 +46,7 @@ export const appUpdateSchema = z.object({
 export type AppUpdateValues = z.infer<typeof appUpdateSchema>
 
 /**
- * Enveloppe de pagination générique (`Page[AppRead]`) — GET /v1/apps.
+ * Generic pagination envelope (`Page[AppRead]`) — GET /v1/apps.
  */
 export const appPageSchema = z.object({
   items: z.array(appSchema),
@@ -58,8 +58,8 @@ export const appPageSchema = z.object({
 export type AppPage = z.infer<typeof appPageSchema>
 
 /**
- * Payload du formulaire de recherche d'une app par son token (`X-App-Token`) — page
- * `/dashboard/users`, avant de basculer sur la liste des end-users de cette app.
+ * Payload of the form for looking up an app by its token (`X-App-Token`) — `/dashboard/users`
+ * page, before switching to the list of that app's end users.
  */
 export const appTokenLookupSchema = z.object({
   token: z.string().min(1),

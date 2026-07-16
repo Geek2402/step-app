@@ -14,10 +14,11 @@ export interface NavItem {
   href: string
   icon: Icon
   labelKey: keyof DictType['fr']['sidebar']
-  /** Route réservée aux admins — sécurisée côté serveur par `proxy.ts`. Aucun item n'est concerné pour l'instant. */
+  /** Route reserved for admins — secured server-side by `proxy.ts`. No item is affected for now. */
   adminOnly: boolean
 }
 
+/** Ordered list of dashboard sidebar navigation items. */
 export const NAV_ITEMS: NavItem[] = [
   { href: paths.dashboard.overview, icon: HouseIcon, labelKey: 'navOverview', adminOnly: false },
   { href: paths.dashboard.apps, icon: SquaresFourIcon, labelKey: 'navApps', adminOnly: false },

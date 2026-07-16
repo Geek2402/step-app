@@ -14,6 +14,10 @@ import { DeleteAppDialog } from './delete-app-dialog'
 
 const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
+/**
+ * Page `/dashboard/apps` — paginated list of the current developer's apps
+ * (or, for an admin, their own apps too), with create/edit/delete actions.
+ */
 export default function DashboardApps() {
   const { lang } = useLanguage()
   const { user } = useUser()
@@ -47,7 +51,7 @@ export default function DashboardApps() {
     }
   }, [page, perPage, isAdmin])
 
-  /** Rafraîchit la page courante depuis GET /v1/apps (appelé après une suppression). */
+  /** Refreshes the current page from GET /v1/apps (called after a deletion). */
   const refetchApps = async () => {
     const mine = isAdmin ? { mine: true } : {}
     const { data } = await appsClient.list({ ...mine, limit: perPage, offset: (page - 1) * perPage })
@@ -56,12 +60,15 @@ export default function DashboardApps() {
     setTotal(data.total)
   }
 
+  /** Updates the page size and resets pagination to the first page. */
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
   }
 
+  /** Returns the localized status label ("Active"/"Inactive") for an app. */
   const getStatusLabel = (app: App) => (app.is_active ? t.statActif : t.statInactif)
+  /** Returns the status color token for an app depending on its active state. */
   const getStatusColor = (app: App) => (app.is_active ? 'var(--step-status-success)' : 'var(--step-status-error)')
 
   return (

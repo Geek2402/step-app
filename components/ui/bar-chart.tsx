@@ -1,8 +1,11 @@
 interface BarChartProps {
+  /** Bars to render, each with a CSS height (e.g. `'60%'`) and an axis label. */
   bars: { height: string; label: string }[]
+  /** CSS `background` value applied to every bar (e.g. a gradient). */
   gradient: string
 }
 
+/** Simple bottom-aligned bar chart with a label under each bar. */
 export default function BarChart({ bars, gradient }: BarChartProps) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', height: '160px' }}>

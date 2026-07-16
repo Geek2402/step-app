@@ -5,13 +5,14 @@ import Image from 'next/image'
 import { paths } from '@/paths'
 import LangToggle from '@/components/ui/lang-toggle'
 
+/** Props for {@link StatusShell}. */
 interface StatusShellProps {
   children: React.ReactNode
 }
 
 /**
- * Coquille visuelle partagée par les pages d'état (404, 503...) — même halo, header
- * (logo + langue) et carte centrale que `AuthShell`, sans le pied de page légal.
+ * Visual shell shared by the status pages (404, 503...) — same halo, header
+ * (logo + language) and central card as `AuthShell`, without the legal footer.
  */
 export default function StatusShell({ children }: StatusShellProps) {
   return (

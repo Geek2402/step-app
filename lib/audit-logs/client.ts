@@ -22,12 +22,12 @@ interface ListAppAuditLogsParams {
 }
 
 /**
- * Client de lecture pour `/v1/audit-logs*`. Ne lève jamais — les erreurs sont
- * renvoyées en `{ error }` bilingue.
+ * Read client for `/v1/audit-logs*`. Never throws — errors are
+ * returned as a bilingual `{ error }`.
  */
 class AuditLogClient {
   /**
-   * Liste l'historique complet, tous acteurs et toutes apps confondus (admin). GET /v1/audit-logs.
+   * Lists the full history, across all actors and all apps combined (admin). GET /v1/audit-logs.
    */
   async list(params: ListAuditLogsParams = {}): Promise<{ data?: AuditLogPage; error?: ApiErrorMessage }> {
     try {
@@ -39,7 +39,7 @@ class AuditLogClient {
   }
 
   /**
-   * Liste l'historique d'une app précise, réservé à son créateur ou à un admin.
+   * Lists the history of a specific app, restricted to its creator or an admin.
    * GET /v1/audit-logs/apps/{app_id}.
    */
   async listForApp(

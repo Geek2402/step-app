@@ -1,3 +1,8 @@
+/**
+ * Centralized, typed registry of every route in the app. Every `<Link>` href,
+ * `router.push(...)`, and redirect target must reference this object rather than a
+ * hardcoded route string.
+ */
 export const paths = {
   root: '/',
   pricing: '/pricing',

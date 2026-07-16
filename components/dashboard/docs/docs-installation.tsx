@@ -17,11 +17,11 @@ export interface DocsInstallationProps {
   stepInstallLabel: string
   stepInitLabel: string
   stepCreateLabel: string
-  /** Accent des onglets Node/Python — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the Node/Python tabs — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
-/** Contenu de la section "Installation" : node/python — package, init du client, premier appel. */
+/** Content of the "Installation" section: node/python — package, client init, first call. */
 export function DocsInstallation({
   tabNodeLabel,
   tabPythonLabel,

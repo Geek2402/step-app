@@ -15,14 +15,15 @@ import type { ApiErrorMessage } from '@/types/auth'
 import ButtonSpinner from '@/components/auth/button-spinner'
 import { labelStyle, errorTextStyle } from './app-form-styles'
 
+/** Props for {@link AppUpdateForm}. */
 export interface AppUpdateFormProps {
   id: string
 }
 
 /**
- * Formulaire de mise à jour d'une app (`PATCH /v1/apps/{id}`), préchargé avec ses infos actuelles.
- * Verrouillé au propriétaire — un admin arrivant ici pour l'app d'un autre développeur est
- * renvoyé vers `/dashboard/apps`.
+ * Form for updating an app (`PATCH /v1/apps/{id}`), pre-filled with its current info.
+ * Locked to the owner — an admin landing here for another developer's app is
+ * redirected to `/dashboard/apps`.
  */
 export default function AppUpdateForm({ id }: AppUpdateFormProps) {
   const { lang } = useLanguage()
@@ -61,7 +62,7 @@ export default function AppUpdateForm({ id }: AppUpdateFormProps) {
     }
   }, [id, router, reset, user])
 
-  /** Met à jour l'app puis revient à sa page de paramètres. */
+  /** Updates the app then returns to its settings page. */
   const onSubmit = async (values: AppUpdateValues) => {
     setApiError(null)
     setIsSubmitting(true)

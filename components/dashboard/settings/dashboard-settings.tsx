@@ -9,7 +9,7 @@ import { SettingsGeneralForm } from './settings-general-form'
 import { SettingsPasswordForm } from './settings-password-form'
 import { SettingsDeleteAccount } from './settings-delete-account'
 
-/** Page `/dashboard/settings` : deux colonnes (1/3 sections, 2/3 contenu), même principe que `/dashboard/docs`. */
+/** Page `/dashboard/settings`: two columns (1/3 sections, 2/3 content), same principle as `/dashboard/docs`. */
 export default function DashboardSettings() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev

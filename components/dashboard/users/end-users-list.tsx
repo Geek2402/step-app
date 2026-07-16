@@ -14,7 +14,7 @@ import { EndUsersTable } from './end-users-table'
 const PER_PAGE_OPTIONS = [80, 150, 200] as const
 const SEARCH_DEBOUNCE_MS = 300
 
-/** Page `/dashboard/users` (une fois l'app résolue) : recherche live, tableau et pagination des end-users. */
+/** `/dashboard/users` page (once the app is resolved): live search, table, and pagination for end-users. */
 export default function EndUsersList() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
@@ -40,16 +40,16 @@ export default function EndUsersList() {
     return () => clearTimeout(handle)
   }, [searchInput])
 
-  // Reset la page à 1 quand la recherche change — ajustement pendant le rendu plutôt que
-  // dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
+  // Reset the page to 1 when the search changes — adjustment during render rather than
+  // in an effect (avoids a cascading re-render triggered by a `setState` inside an effect).
   const [prevSearch, setPrevSearch] = useState(search)
   if (search !== prevSearch) {
     setPrevSearch(search)
     setPage(1)
   }
 
-  // Idem pour le loader : dès que les paramètres de la requête changent, on le réaffiche
-  // immédiatement pendant le rendu ; le fetch et son résultat restent dans l'effet ci-dessous.
+  // Same for the loader: as soon as the request parameters change, it is shown again
+  // immediately during render; the fetch and its result stay in the effect below.
   const requestKey = token ? `${token}:${page}:${perPage}:${search}` : null
   const [pendingKey, setPendingKey] = useState(requestKey)
   if (requestKey !== pendingKey) {
@@ -75,17 +75,24 @@ export default function EndUsersList() {
     }
   }, [token, page, perPage, search])
 
+  /** Updates the page size and resets to the first page. */
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
   }
 
+  /** Copies an end-user's email to the clipboard and briefly shows a "copied" indicator. */
   const handleCopyEmail = async (endUser: EndUser) => {
     await navigator.clipboard.writeText(endUser.email)
     setCopiedEmailId(endUser.id)
     setTimeout(() => setCopiedEmailId((current) => (current === endUser.id ? null : current)), 2000)
   }
 
+  /**
+   * Formats an ISO date string for display in the current language, or a "never" label if null.
+   * @param iso - The ISO date string, or `null`.
+   * @returns The localized, formatted date string.
+   */
   const formatDate = (iso: string | null) => {
     if (!iso) return t.neverLabel
     return new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
@@ -95,6 +102,7 @@ export default function EndUsersList() {
     })
   }
 
+  /** Returns the localized active/inactive label for an end-user. */
   const statusLabel = (endUser: EndUser) => (endUser.is_active ? t.statActif : t.statInactif)
 
   if (!app) return null

@@ -3,16 +3,18 @@
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { cn } from '@/lib/utils'
 
+/** Root dialog state/context provider (Radix `Dialog.Root`). */
 export const Dialog = DialogPrimitive.Root
+/** Element that opens the dialog when activated (Radix `Dialog.Trigger`). */
 export const DialogTrigger = DialogPrimitive.Trigger
 
 /**
- * Contenu de dialog stylé aux tokens du design system Step.
- * Par défaut (`preventClose`), n'affiche pas de bouton de fermeture et bloque la fermeture
- * via clic extérieur ou touche Échap — utile pour les modales qui ne doivent se fermer que
- * via une action explicite (ex: bouton "Continuer"). Passer `preventClose={false}` pour une
- * modale de confirmation classique, fermable via clic extérieur / Échap (piloté par
- * `onOpenChange` sur le `Dialog` parent).
+ * Dialog content styled with the Step design system tokens.
+ * By default (`preventClose`), does not show a close button and blocks closing
+ * via outside click or Escape key — useful for modals that should only close
+ * via an explicit action (e.g. a "Continue" button). Pass `preventClose={false}` for a
+ * classic confirmation modal, closable via outside click / Escape (driven by
+ * `onOpenChange` on the parent `Dialog`).
  */
 export function DialogContent({
   className,
@@ -44,5 +46,7 @@ export function DialogContent({
   )
 }
 
+/** Accessible dialog title (Radix `Dialog.Title`). */
 export const DialogTitle = DialogPrimitive.Title
+/** Accessible dialog description (Radix `Dialog.Description`). */
 export const DialogDescription = DialogPrimitive.Description

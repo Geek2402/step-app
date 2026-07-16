@@ -12,7 +12,7 @@ import type { ApiErrorMessage } from '@/types/auth'
 import ButtonSpinner from '@/components/auth/button-spinner'
 import { accentButtonClass } from '@/lib/ui/accent'
 
-/** Formulaire "Informations générales" de `/dashboard/settings` — préchargé, PATCH /v1/users/{id}. */
+/** "General information" form for `/dashboard/settings` — pre-filled, PATCH /v1/users/{id}. */
 export function SettingsGeneralForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
@@ -35,6 +35,7 @@ export function SettingsGeneralForm() {
 
   if (!user) return null
 
+  /** Submits the updated general info to the backend and refreshes the current user on success. */
   const onSubmit = async (values: UserGeneralInfoValues) => {
     setApiError(null)
     setSuccess(false)

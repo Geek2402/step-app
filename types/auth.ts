@@ -2,8 +2,8 @@ import { z } from 'zod'
 import { userSchema } from './user'
 
 /**
- * Payload de connexion (`LoginRequest`) — POST /v1/users/auth/login.
- * Déclenche l'envoi d'un OTP par email ; ne renvoie pas encore de session.
+ * Login payload (`LoginRequest`) — POST /v1/users/auth/login.
+ * Triggers sending an OTP by email; does not yet return a session.
  */
 export const loginRequestSchema = z.object({
   email: z.email(),
@@ -13,7 +13,7 @@ export const loginRequestSchema = z.object({
 export type LoginRequestValues = z.infer<typeof loginRequestSchema>
 
 /**
- * Payload de vérification OTP (`VerifyOtpRequest`) — POST /v1/users/auth/verify-otp.
+ * OTP verification payload (`VerifyOtpRequest`) — POST /v1/users/auth/verify-otp.
  */
 export const verifyOtpRequestSchema = z.object({
   email: z.email(),
@@ -23,7 +23,7 @@ export const verifyOtpRequestSchema = z.object({
 export type VerifyOtpRequestValues = z.infer<typeof verifyOtpRequestSchema>
 
 /**
- * Réponse de connexion réussie (`UserTokenResponse`) — contient le JWT et l'utilisateur.
+ * Successful login response (`UserTokenResponse`) — contains the JWT and the user.
  */
 export const userTokenResponseSchema = z.object({
   access_token: z.string().min(1),
@@ -34,7 +34,7 @@ export const userTokenResponseSchema = z.object({
 export type UserTokenResponse = z.infer<typeof userTokenResponseSchema>
 
 /**
- * Réponse générique à message (`MessageResponse`) — login, logout, forgot/reset password.
+ * Generic message response (`MessageResponse`) — login, logout, forgot/reset password.
  */
 export const messageResponseSchema = z.object({
   message: z.string(),
@@ -43,7 +43,7 @@ export const messageResponseSchema = z.object({
 export type MessageResponse = z.infer<typeof messageResponseSchema>
 
 /**
- * Payload de demande de réinitialisation de mot de passe (`ForgotPasswordRequest`).
+ * Password reset request payload (`ForgotPasswordRequest`).
  */
 export const forgotPasswordRequestSchema = z.object({
   email: z.email(),
@@ -52,7 +52,7 @@ export const forgotPasswordRequestSchema = z.object({
 export type ForgotPasswordRequestValues = z.infer<typeof forgotPasswordRequestSchema>
 
 /**
- * Payload de réinitialisation de mot de passe (`ResetPasswordRequest`).
+ * Password reset payload (`ResetPasswordRequest`).
  */
 export const resetPasswordRequestSchema = z.object({
   email: z.email(),
@@ -63,7 +63,7 @@ export const resetPasswordRequestSchema = z.object({
 export type ResetPasswordRequestValues = z.infer<typeof resetPasswordRequestSchema>
 
 /**
- * Message d'erreur API bilingue renvoyé par les clients `lib/[dossier]/client.ts`.
+ * Bilingual API error message returned by the `lib/[folder]/client.ts` clients.
  */
 export interface ApiErrorMessage {
   fr: string

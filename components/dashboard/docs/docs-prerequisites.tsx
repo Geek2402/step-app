@@ -9,11 +9,11 @@ export interface DocsPrerequisitesProps {
   bodyPrefix: string
   linkLabel: string
   bodySuffix: string
-  /** Accent du lien vers la création d'app — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the link to app creation — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
-/** Contenu de la section "Prérequis" : il faut une app (et son token secret) avant d'intégrer Step. */
+/** Content of the "Prerequisites" section: you need an app (and its secret token) before integrating Step. */
 export function DocsPrerequisites({ title, bodyPrefix, linkLabel, bodySuffix, accent = 'dev' }: DocsPrerequisitesProps) {
   return (
     <div className="step-card">

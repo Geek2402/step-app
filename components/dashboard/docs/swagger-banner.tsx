@@ -8,8 +8,8 @@ export interface SwaggerBannerProps {
 }
 
 /**
- * Bannière visible en permanence sur `/dashboard/docs`, pointant vers la doc Swagger complète
- * du backend (`${NEXT_PUBLIC_BACKEND_URL}/docs`) pour qui préfère l'explorer directement.
+ * Banner permanently visible on `/dashboard/docs`, pointing to the backend's full Swagger
+ * doc (`${NEXT_PUBLIC_BACKEND_URL}/docs`) for anyone who prefers to explore it directly.
  */
 export function SwaggerBanner({ text, ctaLabel }: SwaggerBannerProps) {
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL ?? ''

@@ -27,7 +27,7 @@ import {
   linkStyle,
 } from '@/components/auth/auth-styles'
 
-/** Schéma du formulaire — étend `ResetPasswordRequest` avec une confirmation de mot de passe. */
+/** Form schema — extends `ResetPasswordRequest` with a password confirmation. */
 const resetPasswordFormSchema = resetPasswordRequestSchema
   .extend({ confirm_password: z.string().min(8) })
   .refine((data) => data.new_password === data.confirm_password, {
@@ -37,7 +37,7 @@ const resetPasswordFormSchema = resetPasswordRequestSchema
 
 type ResetPasswordFormValues = z.infer<typeof resetPasswordFormSchema>
 
-/** Formulaire de réinitialisation de mot de passe — email + token lus depuis l'URL de l'email. */
+/** Password reset form — email + token read from the email URL. */
 export default function ResetPasswordForm() {
   const { lang } = useLanguage()
   const t = DICT[lang].auth
@@ -59,7 +59,7 @@ export default function ResetPasswordForm() {
     defaultValues: { email, token, new_password: '', confirm_password: '' },
   })
 
-  /** Applique le nouveau mot de passe puis redirige vers la connexion. */
+  /** Applies the new password then redirects to sign-in. */
   const onSubmit = async (values: ResetPasswordFormValues) => {
     setApiError(null)
     setIsSubmitting(true)

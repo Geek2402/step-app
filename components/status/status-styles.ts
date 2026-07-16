@@ -1,5 +1,8 @@
-/** Styles partagés par les pages d'état (`components/status/*-content.tsx`). */
+/**
+ * Styles shared by the status pages (`components/status/*-content.tsx`).
+ */
 
+/** Large gradient-filled status code display (e.g. "404", "503") shown atop a status page. */
 export const codeStyle: React.CSSProperties = {
   fontFamily: 'var(--font-jetbrains-mono)',
   fontSize: 'clamp(40px, 9vw, 56px)',

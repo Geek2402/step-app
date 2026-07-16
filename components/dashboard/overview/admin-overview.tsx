@@ -6,8 +6,10 @@ import { CHART_DATA_ADMIN } from '@/lib/mock-data'
 import StatCard from '@/components/ui/stat-card'
 import BarChart from '@/components/ui/bar-chart'
 
+/** Amber/orange gradient used for the admin API activity bar chart. */
 const ADMIN_GRADIENT = 'linear-gradient(180deg, oklch(65% 0.18 30), oklch(45% 0.13 30))'
 
+/** Dot colors for the recent activity feed, one per activity entry. */
 const ACTIVITY_COLORS = [
   'oklch(70% 0.15 145)',
   'oklch(65% 0.18 30)',
@@ -15,6 +17,7 @@ const ACTIVITY_COLORS = [
   'oklch(70% 0.15 145)',
 ]
 
+/** Admin dashboard "Overview" page: platform-wide stats, API activity chart, and recent activity feed. */
 export default function AdminOverview() {
   const { lang } = useLanguage()
   const t = DICT[lang].admin

@@ -7,9 +7,11 @@ import { clearAuthCookie } from '@/lib/auth/client'
 import type { User } from '@/types/user'
 
 interface UserContextValue {
+  /** Currently signed-in user, or `null` if not signed in. */
   user: User | null
+  /** Whether the initial `GET /v1/users/me` check (or a `refetch`) is in flight. */
   isLoading: boolean
-  /** Recharge l'utilisateur courant via GET /v1/users/me. */
+  /** Reloads the current user via GET /v1/users/me. */
   refetch: () => Promise<void>
 }
 
@@ -19,20 +21,21 @@ const UserContext = createContext<UserContextValue>({
   refetch: async () => {},
 })
 
-/** Donne accès à l'utilisateur courant (ou `null` si non connecté). */
+/** Gives access to the current user (or `null` if not signed in). */
 export function useUser() {
   return useContext(UserContext)
 }
 
 /**
- * Vérifie si un utilisateur est connecté en appelant GET /v1/users/me au montage.
- * Utilisé sur les routes `/auth/*` (voir `app/auth/layout.tsx`) — le verrouillage
- * effectif des routes est géré côté serveur par `proxy.ts`.
+ * Checks whether a user is signed in by calling GET /v1/users/me on mount.
+ * Used on `/auth/*` routes (see `app/auth/layout.tsx`) — the actual
+ * route locking is handled server-side by `proxy.ts`.
  */
 export function UserProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
+  /** Reloads the current user and clears the local session if it's no longer valid. */
   const refetch = useCallback(async () => {
     setIsLoading(true)
     const { data } = await userClient.me()

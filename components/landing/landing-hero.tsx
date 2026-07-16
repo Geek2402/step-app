@@ -13,16 +13,23 @@ const DELETE_SPEED = 30
 const HOLD_MS = 1600
 const GAP_MS = 400
 
+/**
+ * Custom hook that types out and deletes a rotating list of phrases, like a typewriter.
+ * Resets whenever the language changes.
+ * @param phrases - The phrases to cycle through.
+ * @param lang - Current language, used to detect a language change and reset the animation.
+ * @returns The currently displayed (partial) text.
+ */
 function useTypewriter(phrases: string[], lang: string) {
   const [text, setText] = useState('')
   const [phraseIdx, setPhraseIdx] = useState(0)
   const [deleting, setDeleting] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Reset le typewriter quand la langue change — ajustement pendant le rendu plutôt que
-  // dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
-  // Le timer en cours est nettoyé par le cleanup de l'effet principal ci-dessous, puisque
-  // `phrases` (donc ses deps) change forcément en même temps que `lang`.
+  // Reset the typewriter when the language changes — adjustment during render rather than
+  // in an effect (avoids a cascading re-render triggered by a `setState` inside an effect).
+  // The current timer is cleaned up by the main effect's cleanup below, since
+  // `phrases` (and thus its deps) necessarily changes at the same time as `lang`.
   const [prevLang, setPrevLang] = useState(lang)
   if (lang !== prevLang) {
     setPrevLang(lang)
@@ -61,6 +68,7 @@ function useTypewriter(phrases: string[], lang: string) {
   return text
 }
 
+/** Landing page hero section — animated typewriter headline, subtitle, and primary CTAs. */
 export default function LandingHero() {
   const { lang } = useLanguage()
   const t = DICT[lang].landing

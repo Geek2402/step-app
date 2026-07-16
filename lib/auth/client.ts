@@ -14,8 +14,8 @@ import {
 const AUTH_COOKIE = 'step_authenticated'
 
 /**
- * Pose le cookie lisible côté serveur par `proxy.ts` pour indiquer qu'une session existe.
- * Le JWT lui-même reste uniquement en `localStorage`.
+ * Sets the cookie readable server-side by `proxy.ts` to indicate a session exists.
+ * The JWT itself stays only in `localStorage`.
  */
 export function setAuthCookie(): void {
   if (typeof document === 'undefined') return
@@ -23,7 +23,7 @@ export function setAuthCookie(): void {
 }
 
 /**
- * Supprime le cookie de session posé par `setAuthCookie`.
+ * Removes the session cookie set by `setAuthCookie`.
  */
 export function clearAuthCookie(): void {
   if (typeof document === 'undefined') return
@@ -31,12 +31,12 @@ export function clearAuthCookie(): void {
 }
 
 /**
- * Client d'authentification pour `/v1/users/auth/*`. Ne lève jamais — les erreurs
- * sont renvoyées en `{ error }` bilingue.
+ * Authentication client for `/v1/users/auth/*`. Never throws — errors
+ * are returned as a bilingual `{ error }`.
  */
 class AuthClient {
   /**
-   * Étape 1 : email + mot de passe. Déclenche l'envoi d'un OTP par email. POST /v1/users/auth/login.
+   * Step 1: email + password. Triggers sending an OTP by email. POST /v1/users/auth/login.
    */
   async login(values: LoginRequestValues): Promise<{ message?: string; error?: ApiErrorMessage }> {
     try {
@@ -57,8 +57,8 @@ class AuthClient {
   }
 
   /**
-   * Étape 2 : vérifie le code OTP et ouvre la session. POST /v1/users/auth/verify-otp.
-   * Stocke le JWT en `localStorage` et pose le cookie `step_authenticated`.
+   * Step 2: verifies the OTP code and opens the session. POST /v1/users/auth/verify-otp.
+   * Stores the JWT in `localStorage` and sets the `step_authenticated` cookie.
    */
   async verifyOtp(values: VerifyOtpRequestValues): Promise<{ data?: UserTokenResponse; error?: ApiErrorMessage }> {
     try {
@@ -76,8 +76,8 @@ class AuthClient {
   }
 
   /**
-   * Déconnecte l'utilisateur. POST /v1/users/auth/logout.
-   * Nettoie le JWT local et le cookie de session, même en cas d'erreur réseau.
+   * Logs the user out. POST /v1/users/auth/logout.
+   * Clears the local JWT and the session cookie, even on a network error.
    */
   async logout(): Promise<{ error?: ApiErrorMessage }> {
     try {
@@ -92,7 +92,7 @@ class AuthClient {
   }
 
   /**
-   * Envoie un email de réinitialisation de mot de passe. POST /v1/users/auth/forgot-password.
+   * Sends a password reset email. POST /v1/users/auth/forgot-password.
    */
   async forgotPassword(values: ForgotPasswordRequestValues): Promise<{ message?: string; error?: ApiErrorMessage }> {
     try {
@@ -104,7 +104,7 @@ class AuthClient {
   }
 
   /**
-   * Applique le nouveau mot de passe à partir du token reçu par email. POST /v1/users/auth/reset-password.
+   * Applies the new password using the token received by email. POST /v1/users/auth/reset-password.
    */
   async resetPassword(values: ResetPasswordRequestValues): Promise<{ message?: string; error?: ApiErrorMessage }> {
     try {

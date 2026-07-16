@@ -2,15 +2,15 @@
 
 import { useState } from 'react'
 
-/** Lit le cookie `step_authenticated` (posé par `authClient.verifyOtp`) sans appel réseau. */
+/** Reads the `step_authenticated` cookie (set by `authClient.verifyOtp`) without a network call. */
 function readAuthCookie(): boolean {
   if (typeof document === 'undefined') return false
   return document.cookie.split('; ').some((entry) => entry === 'step_authenticated=true')
 }
 
 /**
- * Indique si une session existe côté client, à partir du cookie `step_authenticated` —
- * utilisé sur les pages publiques (landing) pour adapter les CTAs sans requête réseau.
+ * Indicates whether a session exists client-side, based on the `step_authenticated` cookie —
+ * used on public pages (landing) to adapt CTAs without a network request.
  */
 export function useIsAuthenticated(): boolean {
   const [isAuthenticated] = useState(readAuthCookie)

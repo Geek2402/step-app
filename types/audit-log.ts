@@ -1,15 +1,15 @@
 import { z } from 'zod'
 
 /**
- * Qui a déclenché un évènement d'audit (`ActorType`).
+ * Who triggered an audit event (`ActorType`).
  */
 export const actorTypeSchema = z.enum(['user', 'end_user', 'app', 'system'])
 
 export type ActorType = z.infer<typeof actorTypeSchema>
 
 /**
- * Catalogue complet des évènements tracés dans l'AuditLog (`AuditEventType`).
- * Utilisé pour valider les réponses et pour peupler les filtres de recherche.
+ * Full catalog of events tracked in the AuditLog (`AuditEventType`).
+ * Used to validate responses and to populate the search filters.
  */
 export const auditEventTypeSchema = z.enum([
   'user_registered',
@@ -61,26 +61,26 @@ export const auditEventTypeSchema = z.enum([
 export type AuditEventType = z.infer<typeof auditEventTypeSchema>
 
 /**
- * Sous-ensemble de `AuditEventType` excluant les évènements `end_user_*` (utilisateurs finaux
- * des apps tierces, actor_type `end_user`) — le backend n'exposant pas de filtre `actor_type != x`,
- * cette exclusion se fait ici, côté catalogue d'évènements proposés. Utilisé pour peupler le
- * filtre de type d'évènement de la vue admin "Logs des utilisateurs de la plateforme".
+ * Subset of `AuditEventType` excluding `end_user_*` events (end users of third-party apps,
+ * actor_type `end_user`) — since the backend does not expose an `actor_type != x` filter,
+ * this exclusion is done here, on the proposed event catalog side. Used to populate the
+ * event-type filter of the admin "Platform users logs" view.
  */
 export const SYSTEM_AUDIT_EVENT_TYPES = auditEventTypeSchema.options.filter(
   (eventType) => !eventType.startsWith('end_user_')
 )
 
 /**
- * Sous-ensemble de `AuditEventType` concernant uniquement les end-users d'une app (`end_user_*`).
- * Utilisé pour peupler le filtre de type d'évènement de la vue "logs des utilisateurs d'une app"
- * (`ActivityLogList`), par opposition aux logs des comptes de la plateforme elle-même.
+ * Subset of `AuditEventType` concerning only the end users of an app (`end_user_*`).
+ * Used to populate the event-type filter of the "logs of an app's users" view
+ * (`ActivityLogList`), as opposed to the logs of the platform's own accounts.
  */
 export const END_USER_AUDIT_EVENT_TYPES = auditEventTypeSchema.options.filter((eventType) =>
   eventType.startsWith('end_user_')
 )
 
 /**
- * Forme d'une entrée d'audit telle que renvoyée par le backend (`AuditLogRead`).
+ * Shape of an audit entry as returned by the backend (`AuditLogRead`).
  */
 export const auditLogSchema = z.object({
   id: z.uuid(),
@@ -96,7 +96,7 @@ export const auditLogSchema = z.object({
 export type AuditLog = z.infer<typeof auditLogSchema>
 
 /**
- * Enveloppe de pagination générique (`Page[AuditLogRead]`) — GET /v1/audit-logs et
+ * Generic pagination envelope (`Page[AuditLogRead]`) — GET /v1/audit-logs and
  * GET /v1/audit-logs/apps/{app_id}.
  */
 export const auditLogPageSchema = z.object({

@@ -1,10 +1,15 @@
 interface StatCardProps {
+  /** Card label (e.g. "Active users"). */
   label: string
+  /** Main stat value, rendered in monospace. */
   value: string
+  /** Delta/trend text shown under the value (e.g. "+12% this week"). */
   delta: string
+  /** CSS color applied to the `delta` text. */
   deltaColor: string
 }
 
+/** Dashboard stat card — label, monospace value, and a colored delta line. */
 export default function StatCard({ label, value, delta, deltaColor }: StatCardProps) {
   return (
     <div

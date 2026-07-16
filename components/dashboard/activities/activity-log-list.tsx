@@ -16,7 +16,7 @@ import { ActivityLogTable } from './activity-log-table'
 
 const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
-/** Plage par défaut au chargement initial : la veille et aujourd'hui. */
+/** Default range on initial load: yesterday and today. */
 function getDefaultRange(): DateRange {
   const now = new Date()
   const from = new Date(now)
@@ -27,7 +27,7 @@ function getDefaultRange(): DateRange {
   return { from, to }
 }
 
-/** Page `/dashboard/activities` (une fois l'app résolue) : plage de dates, tableau et pagination des activités. */
+/** Page `/dashboard/activities` (once the app is resolved): date range, table and pagination of activities. */
 export default function ActivityLogList() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev
@@ -46,17 +46,17 @@ export default function ActivityLogList() {
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
-  // Reset la page à 1 quand la plage de dates ou le type d'évènement change — ajustement pendant
-  // le rendu plutôt que dans un effet (évite un re-render en cascade déclenché par un `setState`
-  // dans un effet).
+  // Reset the page to 1 when the date range or event type changes — adjustment during
+  // render rather than in an effect (avoids a cascading re-render triggered by a `setState`
+  // inside an effect).
   const [prevFilters, setPrevFilters] = useState({ range, eventType })
   if (prevFilters.range !== range || prevFilters.eventType !== eventType) {
     setPrevFilters({ range, eventType })
     setPage(1)
   }
 
-  // Idem pour le loader : dès que les paramètres de la requête changent, on le réaffiche
-  // immédiatement pendant le rendu ; le fetch et son résultat restent dans l'effet ci-dessous.
+  // Same for the loader: as soon as the request params change, we show it again
+  // immediately during render; the fetch and its result stay in the effect below.
   const requestKey =
     token && app
       ? `${token}:${app.id}:${page}:${perPage}:${range.from.getTime()}:${range.to.getTime()}:${eventType}`
@@ -91,11 +91,13 @@ export default function ActivityLogList() {
     }
   }, [token, app, page, perPage, range, eventType])
 
+  /** Updates the page size and resets pagination to the first page. */
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
   }
 
+  /** Copies a log's actor email to the clipboard and briefly shows a "copied" state for that row. */
   const handleCopyEmail = async (log: AuditLog) => {
     if (!log.actor_email) return
     await navigator.clipboard.writeText(log.actor_email)
@@ -103,6 +105,11 @@ export default function ActivityLogList() {
     setTimeout(() => setCopiedLogId((current) => (current === log.id ? null : current)), 2000)
   }
 
+  /**
+   * Formats an ISO date string for display using the current language's locale.
+   * @param iso - ISO 8601 date string.
+   * @returns Localized, human-readable date/time string.
+   */
   const formatDate = (iso: string) =>
     new Date(iso).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', {
       day: 'numeric',

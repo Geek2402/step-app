@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import ButtonSpinner from '@/components/auth/button-spinner'
 import { CheckCircleIcon, XCircleIcon } from '@phosphor-icons/react'
 
+/** Lifecycle of the delete-account confirmation flow. */
 type DeleteStatus = 'confirm' | 'submitting' | 'success' | 'error'
 
 export interface AccountDeleteDialogProps {
@@ -21,15 +22,15 @@ export interface AccountDeleteDialogProps {
   confirmLabel: string
   submittingLabel: string
   successLabel: string
-  /** Appelé quand l'utilisateur annule (bouton, clic extérieur, Échap) — uniquement possible avant confirmation. */
+  /** Called when the user cancels (button, outside click, Escape) — only possible before confirmation. */
   onCancel: () => void
 }
 
 /**
- * Modale de confirmation de suppression du compte courant — gère elle-même l'appel
- * `DELETE /v1/users/{id}`. En cas de succès, appelle `refetch()` (qui, ne trouvant plus
- * d'utilisateur, nettoie le JWT et le cookie de session) puis `router.refresh()` pour laisser
- * `proxy.ts` rediriger vers `/auth/sign-in` au prochain rendu serveur.
+ * Confirmation modal for deleting the current account — handles the
+ * `DELETE /v1/users/{id}` call itself. On success, calls `refetch()` (which, finding no more
+ * user, clears the JWT and the session cookie) then `router.refresh()` to let
+ * `proxy.ts` redirect to `/auth/sign-in` on the next server render.
  */
 export function AccountDeleteDialog({
   open,
@@ -56,11 +57,13 @@ export function AccountDeleteDialog({
     }
   }, [])
 
+  /** Closes the dialog via `onCancel`, but only while still on the initial confirmation step. */
   const handleCancel = () => {
     if (status !== 'confirm') return
     onCancel()
   }
 
+  /** Submits the account deletion request and, on success, refetches the user and refreshes the route. */
   const handleConfirm = async () => {
     if (!user) return
     setStatus('submitting')

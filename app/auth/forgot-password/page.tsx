@@ -1,6 +1,6 @@
 import ForgotPasswordForm from '@/components/auth/forgot-password-form'
 
-/** Page de demande de réinitialisation — server component pur, la logique vit dans `ForgotPasswordForm`. */
+/** Forgot password request page — pure server component, logic lives in `ForgotPasswordForm`. */
 export default function ForgotPasswordPage() {
   return <ForgotPasswordForm />
 }

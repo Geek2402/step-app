@@ -3,6 +3,7 @@
 import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 
+/** Landing page "How it works" section — three-step explanation next to a code sample. */
 export default function LandingHowItWorks() {
   const { lang } = useLanguage()
   const t = DICT[lang].landing

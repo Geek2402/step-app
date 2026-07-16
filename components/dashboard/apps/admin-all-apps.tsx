@@ -12,14 +12,15 @@ import ButtonSpinner from '@/components/auth/button-spinner'
 
 const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
+/** Props for {@link AdminAllApps}. */
 export interface AdminAllAppsProps {
-  /** Terme de recherche live par nom d'app (debouncé par le parent). */
+  /** Live search term by app name (debounced by the parent). */
   search: string
 }
 
 /**
- * Vue admin "Toutes les apps" — liste complète des apps de la plateforme (`GET /v1/apps`),
- * avec l'email du propriétaire de chaque app et une seule action possible : activer/désactiver.
+ * Admin view "All apps" — full list of platform apps (`GET /v1/apps`),
+ * with each app's owner email and a single possible action: activate/deactivate.
  */
 export function AdminAllApps({ search }: AdminAllAppsProps) {
   const { lang } = useLanguage()
@@ -36,8 +37,8 @@ export function AdminAllApps({ search }: AdminAllAppsProps) {
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
-  // Reset la page à 1 quand la recherche change — ajustement pendant le rendu plutôt que
-  // dans un effet (évite un re-render en cascade déclenché par un `setState` dans un effet).
+  // Reset the page to 1 when the search changes — adjustment during render rather than
+  // in an effect (avoids a cascading re-render triggered by a `setState` inside an effect).
   const [prevSearch, setPrevSearch] = useState(search)
   if (search !== prevSearch) {
     setPrevSearch(search)
@@ -66,7 +67,7 @@ export function AdminAllApps({ search }: AdminAllAppsProps) {
     }
   }, [page, perPage, search])
 
-  // Résout l'email des propriétaires des apps affichées, une seule fois par owner_id.
+  // Resolves the email of the owners of the displayed apps, once per owner_id.
   useEffect(() => {
     const missingIds = [...new Set(apps.map((app) => app.owner_id))].filter((id) => !(id in ownerEmails))
     if (missingIds.length === 0) return
@@ -92,15 +93,18 @@ export function AdminAllApps({ search }: AdminAllAppsProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apps])
 
+  /** Updates the page size and resets pagination to the first page. */
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
   }
 
+  /** Returns the localized status label ("Active"/"Deactivated") for an app. */
   const getStatusLabel = (app: App) => (app.is_active ? t.statActive : t.statDesactivee)
+  /** Returns the status color token for an app depending on its active state. */
   const getStatusColor = (app: App) => (app.is_active ? 'var(--step-status-success)' : 'var(--step-status-error)')
 
-  /** Bascule l'app entre actif/inactif, optimiste avec rollback si l'API échoue. */
+  /** Toggles the app between active/inactive, optimistic with rollback if the API fails. */
   const handleToggleActive = async (app: App) => {
     setTogglingId(app.id)
     const previous = apps

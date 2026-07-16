@@ -3,8 +3,10 @@
 import type { EndUser } from '@/types/end-user'
 import { CopyIcon, CheckIcon } from '@phosphor-icons/react'
 
+/** Shared CSS Grid column template for the end-users table header and rows. */
 export const END_USERS_GRID_COLUMNS = '1.3fr 1.6fr 1fr 1fr 0.8fr'
 
+/** Props for {@link EndUserRow}. */
 export interface EndUserRowProps {
   endUser: EndUser
   statusText: string
@@ -15,7 +17,7 @@ export interface EndUserRowProps {
   onCopyEmail: (endUser: EndUser) => void
 }
 
-/** Ligne d'un end-user dans le tableau — nom et email tronqués s'ils sont trop longs. */
+/** Row of an end-user in the table — name and email truncated if too long. */
 export function EndUserRow({
   endUser,
   statusText,

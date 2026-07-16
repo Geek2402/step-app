@@ -1,6 +1,6 @@
 import ServiceUnavailableContent from '@/components/status/service-unavailable-content'
 
-/** Page 503 — affichée quand le backend est injoignable. */
+/** 503 page — shown when the backend is unreachable. */
 export default function ServiceUnavailablePage() {
   return <ServiceUnavailableContent />
 }

@@ -2,13 +2,14 @@
 
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 
+/** Props for {@link EndUsersSearch}. */
 export interface EndUsersSearchProps {
   value: string
   onChange: (value: string) => void
   placeholder: string
 }
 
-/** Barre de recherche live (prénom, nom ou email) au-dessus de la liste des end-users. */
+/** Live search bar (first name, last name, or email) above the end-users list. */
 export function EndUsersSearch({ value, onChange, placeholder }: EndUsersSearchProps) {
   return (
     <div style={{ position: 'relative', marginBottom: '20px', maxWidth: '360px' }}>

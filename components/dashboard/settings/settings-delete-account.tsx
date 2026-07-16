@@ -5,7 +5,7 @@ import { useLanguage } from '@/app/providers'
 import { DICT } from '@/lib/dictionaries/dictionary'
 import { AccountDeleteDialog } from './account-delete-dialog'
 
-/** Section "Supprimer mon compte" — avertissement d'irréversibilité + bouton avec modale de confirmation. */
+/** "Delete my account" section — irreversibility warning + button with confirmation modal. */
 export function SettingsDeleteAccount() {
   const { lang } = useLanguage()
   const t = DICT[lang].dev

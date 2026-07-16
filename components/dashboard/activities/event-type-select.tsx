@@ -4,22 +4,23 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@
 import { type Accent } from '@/lib/ui/accent'
 import type { AuditEventType } from '@/types/audit-log'
 
+/** Props for {@link EventTypeSelect}. */
 export interface EventTypeSelectProps {
-  /** Type d'évènement sélectionné, ou `'all'` — dans ce cas aucun paramètre `event_type` n'est envoyé au backend. */
+  /** Selected event type, or `'all'` — in that case no `event_type` parameter is sent to the backend. */
   value: AuditEventType | 'all'
   onChange: (value: AuditEventType | 'all') => void
-  /** Types d'évènement proposés (en plus de l'option "Tous"). */
+  /** Event types offered (in addition to the "All" option). */
   options: readonly AuditEventType[]
   allLabel: string
-  /** Libellé bilingue d'un type d'évènement. */
+  /** Bilingual label of an event type. */
   formatLabel: (eventType: AuditEventType) => string
-  /** Accent du select — `dev` (indigo, défaut) ou `admin` (ambre). */
+  /** Accent of the select — `dev` (indigo, default) or `admin` (amber). */
   accent?: Accent
 }
 
 /**
- * Select de filtrage par type d'évènement d'audit — option "Tous" (aucun filtre) + un type précis.
- * Le panneau déroulant est limité en hauteur et scrolle (voir `SelectContent`).
+ * Filter select by audit event type — "All" option (no filter) + a specific type.
+ * The dropdown panel is height-limited and scrolls (see `SelectContent`).
  */
 export function EventTypeSelect({ value, onChange, options, allLabel, formatLabel, accent = 'dev' }: EventTypeSelectProps) {
   return (

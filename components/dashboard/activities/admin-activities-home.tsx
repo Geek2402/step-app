@@ -8,12 +8,13 @@ import AppTokenForm from '@/components/dashboard/users/app-token-form'
 import ActivityLogList from './activity-log-list'
 import AdminUserAuditLogs from './admin-user-audit-logs'
 
+/** Which activities view the admin is currently looking at: a third-party app's logs, or the platform's own user logs. */
 type AdminActivitiesView = 'app' | 'platform'
 
 /**
- * Contenu affiché tant que la vue "app" est active : le formulaire de token (une fois l'app
- * résolue, `ActivityLogList` prend le relais), avec à côté une card invitant à basculer vers les
- * logs des utilisateurs de la plateforme plutôt que ceux d'une app tierce.
+ * Content shown while the "app" view is active: the token form (once the app is
+ * resolved, `ActivityLogList` takes over), with a card next to it inviting the user to switch to
+ * the platform's own user logs rather than a third-party app's.
  */
 function AdminAppActivities({ onSwitchToPlatform }: { onSwitchToPlatform: () => void }) {
   const { lang } = useLanguage()
@@ -49,9 +50,9 @@ function AdminAppActivities({ onSwitchToPlatform }: { onSwitchToPlatform: () => 
 }
 
 /**
- * Page `/dashboard/activities` pour un admin — bascule entre les logs d'une app tierce (mêmes
- * composants que la vue développeur, `AppTokenForm`/`ActivityLogList`, accent ambre) et les logs
- * des utilisateurs de la plateforme Step elle-même (`AdminUserAuditLogs`).
+ * `/dashboard/activities` page for an admin — toggles between a third-party app's logs (same
+ * components as the developer view, `AppTokenForm`/`ActivityLogList`, amber accent) and the
+ * Step platform's own user logs (`AdminUserAuditLogs`).
  */
 export default function AdminActivitiesHome() {
   const { lang } = useLanguage()

@@ -14,7 +14,7 @@ import { ActivityLogTable } from './activity-log-table'
 
 const PER_PAGE_OPTIONS = [5, 10, 20, 50] as const
 
-/** Plage par défaut au chargement initial : la veille et aujourd'hui. */
+/** Default range on initial load: yesterday and today. */
 function getDefaultRange(): DateRange {
   const now = new Date()
   const from = new Date(now)
@@ -26,10 +26,10 @@ function getDefaultRange(): DateRange {
 }
 
 /**
- * Vue admin "Logs des utilisateurs de la plateforme" — historique complet (`GET /v1/audit-logs`,
- * tous acteurs et toutes apps), avec le catalogue de types d'évènements réduit à ceux ne concernant
- * pas les end-users des apps tierces (le backend n'exposant pas de filtre `actor_type != end_user`,
- * l'exclusion se fait sur les évènements `end_user_*` proposés dans le select — voir
+ * Admin view "Platform users logs" — full history (`GET /v1/audit-logs`,
+ * all actors and all apps), with the event type catalog reduced to those not concerning
+ * end-users of third-party apps (since the backend doesn't expose an `actor_type != end_user`
+ * filter, the exclusion is done on the `end_user_*` events offered in the select — see
  * `SYSTEM_AUDIT_EVENT_TYPES`).
  */
 export default function AdminUserAuditLogs() {
@@ -47,17 +47,17 @@ export default function AdminUserAuditLogs() {
 
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
-  // Reset la page à 1 quand la plage de dates ou le type d'évènement change — ajustement pendant
-  // le rendu plutôt que dans un effet (évite un re-render en cascade déclenché par un `setState`
-  // dans un effet).
+  // Reset the page to 1 when the date range or event type changes — adjustment during
+  // render rather than in an effect (avoids a cascading re-render triggered by a `setState`
+  // inside an effect).
   const [prevFilters, setPrevFilters] = useState({ range, eventType })
   if (prevFilters.range !== range || prevFilters.eventType !== eventType) {
     setPrevFilters({ range, eventType })
     setPage(1)
   }
 
-  // Idem pour le loader : dès que les paramètres de la requête changent, on le réaffiche
-  // immédiatement pendant le rendu ; le fetch et son résultat restent dans l'effet ci-dessous.
+  // Same for the loader: as soon as the request params change, we show it again
+  // immediately during render; the fetch and its result stay in the effect below.
   const requestKey = `${page}:${perPage}:${range.from.getTime()}:${range.to.getTime()}:${eventType}`
   const [pendingKey, setPendingKey] = useState(requestKey)
   if (requestKey !== pendingKey) {
@@ -78,10 +78,10 @@ export default function AdminUserAuditLogs() {
       .then(({ data }) => {
         if (cancelled) return
         if (data) {
-          // Le backend n'expose pas de filtre `actor_type != end_user` : le catalogue d'évènements
-          // proposé exclut déjà les `end_user_*`, mais certains évènements génériques (rate limit,
-          // accès refusé...) peuvent aussi être déclenchés par un end-user — on les écarte ici en
-          // complément, les deux filtres devant s'appliquer ensemble.
+          // The backend doesn't expose an `actor_type != end_user` filter: the event catalog
+          // offered already excludes `end_user_*`, but some generic events (rate limit,
+          // access denied...) can also be triggered by an end-user — we filter them out here as
+          // a complement, since both filters need to apply together.
           setLogs(data.items.filter((log) => log.actor_type !== 'end_user'))
           setTotal(data.total)
         }
@@ -92,11 +92,13 @@ export default function AdminUserAuditLogs() {
     }
   }, [page, perPage, range, eventType])
 
+  /** Updates the page size and resets pagination to the first page. */
   const handlePerPageChange = (value: number) => {
     setPerPage(value)
     setPage(1)
   }
 
+  /** Copies a log's actor email to the clipboard and briefly shows a "copied" state for that row. */
   const handleCopyEmail = async (log: AuditLog) => {
     if (!log.actor_email) return
     await navigator.clipboard.writeText(log.actor_email)
@@ -104,6 +106,11 @@ export default function AdminUserAuditLogs() {
     setTimeout(() => setCopiedLogId((current) => (current === log.id ? null : current)), 2000)
   }
 
+  /**
+   * Formats an ISO date string for display using the current language's locale.
+   * @param iso - ISO 8601 date string.
+   * @returns Localized, human-readable date/time string.
+   */
   const formatDate = (iso: string) =>
     new Date(iso).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', {
       day: 'numeric',

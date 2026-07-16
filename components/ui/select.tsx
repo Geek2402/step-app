@@ -5,11 +5,14 @@ import { CaretDownIcon, CaretUpIcon, CheckIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
 import { accentColor, type Accent } from '@/lib/ui/accent'
 
+/** Root select state/context provider (Radix `Select.Root`). */
 export const Select = SelectPrimitive.Root
+/** Displays the currently selected value, or the placeholder (Radix `Select.Value`). */
 export const SelectValue = SelectPrimitive.Value
+/** Groups related `SelectItem`s together (Radix `Select.Group`). */
 export const SelectGroup = SelectPrimitive.Group
 
-/** Déclencheur du select — mêmes tokens que `.step-input` (fond, bordure, radius, taille de texte). */
+/** Select trigger — same tokens as `.step-input` (background, border, radius, text size). */
 export function SelectTrigger({
   className,
   children,
@@ -39,7 +42,7 @@ export function SelectTrigger({
   )
 }
 
-/** Panneau déroulant du select — mêmes tokens que `PopoverContent`/`DialogContent`. */
+/** Select dropdown panel — same tokens as `PopoverContent`/`DialogContent`. */
 export function SelectContent({
   className,
   children,
@@ -76,7 +79,7 @@ export function SelectContent({
   )
 }
 
-/** Option du select — texte en mono (valeurs numériques), coché en accent `dev` (indigo, défaut) ou `admin` (ambre). */
+/** Select option — mono text (numeric values), checked in accent `dev` (indigo, default) or `admin` (amber). */
 export function SelectItem({
   className,
   children,
