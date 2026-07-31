@@ -56,6 +56,8 @@ The sidebar itself also adapts: same 240px shell, but the admin sees an amber ac
 
 No state-management library (Redux/Zustand/etc.) — state is local `useState`/`useEffect` plus a handful of small React Contexts (see §4).
 
+The app's **full design system** — colors, type scale, radii, layout patterns and utility classes — is documented in [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) at the repo root; read it first for anything visual.
+
 ---
 
 ## 3. Getting started
@@ -132,7 +134,7 @@ paths.ts                → typed registry of every route — always import rout
                            hardcode a path string in a <Link>/router.push/redirect
 proxy.ts                → Next.js middleware (this Next version's convention, not middleware.ts) —
                            gates /auth/* vs /dashboard/* using the step_authenticated cookie
-DESIGN_SYSTEM.md         → full design token reference (colors, type scale, radii, layout patterns)
+DESIGN_SYSTEM.md         → the app's full design system (colors, type scale, radii, layout patterns)
 ```
 
 ### Data flow, end to end
@@ -172,7 +174,12 @@ These are enforced project-wide:
 - **Contexts**: `contexts/[section]/file.tsx`.
 - **JSDoc**: every function, class, and exported member gets a JSDoc comment, in English.
 - **No `<table>`** for data — use CSS Grid rows (see any `*-table.tsx`/`*-row.tsx` pair for the pattern).
+- **Monospace for all data** — emails, IPs, API keys and numeric stats always use `font-mono` (JetBrains Mono); Space Grotesk is for everything else.
+- **Optimistic UI** for table-row mutations (block / delete / disable) — reflect the change immediately and roll back on an API error.
+- **Real routes over client-side page state** — use `<Link>` and Next.js App Router segments, never in-page view switching.
+- **Bilingual UI text** — all user-facing copy, including API error messages, ships in both `fr`/`en` via the `DICT`/`t()` dictionary; never a hardcoded string.
 - **No light mode** — `class="dark"` is fixed on `<html>`.
+- **OTP mock:** `123456` is the valid code in prototypes — to be replaced with real backend verification.
 - Secret keys (`sk_live_…`) are generated server-side and must never be persisted client-side beyond the one-time reveal.
 
 ---
