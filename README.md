@@ -2,7 +2,7 @@
 
 Step is a lightweight authentication-as-a-service platform for developers. Developers register **apps** and receive API keys; the **end-users** of those apps sign in with a one-time code (OTP) emailed to them — no passwords to manage on the third-party side. A single dashboard lets a developer manage their own apps, end-users and activity logs, and doubles as an **admin console** (same routes, different content) for the small team operating the Step platform itself.
 
-This repository is the **frontend only** — a Next.js app that talks to a separate backend over a REST API described in [`openapi.json`](./openapi.json).
+This repository is the **frontend only** — a Next.js app that talks to a separate backend over a REST API.
 
 ---
 
@@ -132,8 +132,6 @@ paths.ts                → typed registry of every route — always import rout
                            hardcode a path string in a <Link>/router.push/redirect
 proxy.ts                → Next.js middleware (this Next version's convention, not middleware.ts) —
                            gates /auth/* vs /dashboard/* using the step_authenticated cookie
-openapi.json             → source of truth for backend routes/shapes — consult before touching
-                           any type or client method
 DESIGN_SYSTEM.md         → full design token reference (colors, type scale, radii, layout patterns)
 ```
 
@@ -168,7 +166,7 @@ lib/dictionaries (DICT[lang], fr.ts / en.ts)
 These are enforced project-wide:
 
 - **Routes**: always reference `paths.ts`, never a hardcoded string, in a `<Link href>`, `router.push`, or redirect.
-- **Types**: one file per backend resource in `types/`, Zod v4 schema + `z.infer` exported type, matching `openapi.json`.
+- **Types**: one file per backend resource in `types/`, Zod v4 schema + `z.infer` exported type, matching the backend's schemas.
 - **API clients**: one file per backend route group in `lib/[group]/client.ts`, parse every response with its Zod schema, never throw — return `{ data?, error? }` with bilingual `{ fr, en }` error messages.
 - **Forms**: always `react-hook-form` + the matching Zod schema, no exceptions.
 - **Contexts**: `contexts/[section]/file.tsx`.
